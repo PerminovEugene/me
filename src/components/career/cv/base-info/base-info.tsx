@@ -35,7 +35,7 @@ const BaseInfo = () => {
           />
           <ContactWebsite
             address="https://dev.to/evgeniiperminov"
-            text="dev.to"
+            text="dev.to/evgeniiperminov"
           />
         </div>
       </div>

@@ -69,6 +69,8 @@ export enum Technologies {
   Docker = "Docker",
   DockerCompose = "Docker Compose",
   Kubernetes = "Kubernetes",
+  GitOps = "GitOps",
+  ArgoCd = "ArgoCd",
   AWS = "AWS",
   GithubActions = "Github actions",
   Aptible = "Aptible",
@@ -215,6 +217,8 @@ export const technologyToType: { [key in Technologies]: TechType } = {
   [Technologies.Debezium]: TechType.DevOps,
   [Technologies.Heroku]: TechType.DevOps,
   [Technologies.DockerCompose]: TechType.DevOps,
+  [Technologies.GitOps]: TechType.DevOps,
+  [Technologies.ArgoCd]: TechType.DevOps,
 
   // Blockchain
   [Technologies.Ethereum]: TechType.Blockchain,

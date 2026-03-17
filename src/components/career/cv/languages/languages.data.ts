@@ -4,7 +4,7 @@ export const allLanguages: Languages = [
   {
     name: "English",
     level: 4,
-    description: "Fluent",
+    description: "Advanced",
   },
   {
     name: "Russian",

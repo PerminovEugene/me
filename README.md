@@ -50,7 +50,7 @@ Visit `https://www.evgeniiperminov.dev` and explore.
 1. `/career/CV` page
 2. Print as PDF
 3. Check that everything is ok in PDF file
-4. Put new PDF to `/public/files/Evgenii_Perminov_CV.pdf`
+4. Put new PDF to `/public/files/Evgenii_Perminov_CV_2026.pdf`
 
 P.S. I know it would be nice to use AWS and S3 especially, but this solution is fine for now.
 
