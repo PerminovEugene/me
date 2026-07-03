@@ -31,6 +31,10 @@ export const routes = {
         link: "/career/CV",
         text: "CV",
       },
+      cvV2: {
+        link: "/career/CV-v2",
+        text: "CV · Node.js & AI",
+      },
       allStack: {
         link: "/career/all-stack",
         text: "All Stack",

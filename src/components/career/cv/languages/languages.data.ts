@@ -11,4 +11,9 @@ export const allLanguages: Languages = [
     level: 5,
     description: "Native",
   },
+  {
+    name: "Estonian",
+    level: 1,
+    description: "Beginner",
+  },
 ];

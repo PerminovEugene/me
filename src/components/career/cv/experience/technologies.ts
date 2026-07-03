@@ -9,6 +9,7 @@ export enum Technologies {
   SQL = "SQL",
   GraphQL = "GraphQL",
   Rust = "Rust",
+  Python = "Python",
 
   // Front-end
   React = "React",
@@ -55,6 +56,7 @@ export enum Technologies {
   // Elasticsearch = "Elasticsearch",
   Kafka = "Kafka",
   RabbitMQ = "RabbitMQ",
+  Qdrant = "Qdrant",
 
   // Testing
   Jest = "Jest",
@@ -72,6 +74,7 @@ export enum Technologies {
   GitOps = "GitOps",
   ArgoCd = "ArgoCd",
   AWS = "AWS",
+  CICD = "CI/CD",
   GithubActions = "Github actions",
   Aptible = "Aptible",
   Okteto = "Okteto",
@@ -123,6 +126,11 @@ export enum Technologies {
 
   // AI
   Ollama = "Ollama",
+  RAG = "RAG",
+  MCP = "MCP",
+  LLM = "LLM",
+  // Claude = "Claude Code",
+  AiAssistedDev = "AI-assisted development",
 }
 
 export enum TechType {
@@ -264,4 +272,8 @@ export const technologyToType: { [key in Technologies]: TechType } = {
 
   // AI
   [Technologies.Ollama]: TechType.AI,
+  [Technologies.RAG]: TechType.AI,
+  [Technologies.AiAssistedDev]: TechType.AI,
+  [Technologies.MCP]: TechType.AI,
+  [Technologies.LLM]: TechType.AI,
 };

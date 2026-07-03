@@ -19,3 +19,16 @@ body {
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* CV v2: single-column document that flows to a clean 2-page A4 print */
+@media print {
+  .cvv2-root {
+    max-width: none;
+    box-shadow: none !important;
+  }
+  /* Avoid awkward splits mid-entry across the page boundary */
+  .cvv2-root .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

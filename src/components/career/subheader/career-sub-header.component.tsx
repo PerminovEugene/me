@@ -25,13 +25,19 @@ const CVSubHeader = () => {
   );
 };
 
-const { cv, allStack } = routes.career.next;
+const { cv, cvV2, allStack } = routes.career.next;
 export const careerSubHeaderConfig: HeaderConfig = [
   {
     link: cv.link,
     text: cv.text,
     path: "CV",
     subHeaderComponent: CVSubHeader,
+  },
+  {
+    link: cvV2.link,
+    text: cvV2.text,
+    path: "CV-v2",
+    subHeaderComponent: null,
   },
   {
     link: allStack.link,

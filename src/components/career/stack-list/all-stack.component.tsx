@@ -24,7 +24,7 @@ const PlaceWhereItWasUsed = ({ experience }: { experience: Experience }) => {
       <h3 className="text-md font-semibold mb-2">{experience.title}</h3>
       <p className="text-sm text-gray-400 mb-2">{company}</p>
       <p className="text-sm text-gray-400 mb-2">
-        {experience.startDate} - {experience.endDate}
+        {experience.endDate ? experience.endDate : "current time"}
       </p>
     </div>
   );
@@ -32,14 +32,14 @@ const PlaceWhereItWasUsed = ({ experience }: { experience: Experience }) => {
 
 const getAllExperiencesWithTechnology = (
   experiences: Experience[],
-  technology: Technologies
+  technology: Technologies,
 ): Experience[] => {
   const result: Experience[] = [];
 
   const traverse = (list: Experience[]) => {
     list.forEach((experience) => {
       const hasTechnology = experience.stack?.some(
-        (t: UsedTechnology) => t.technology === technology
+        (t: UsedTechnology) => t.technology === technology,
       );
 
       if (hasTechnology) {
@@ -74,10 +74,10 @@ const TechnologyExperience = ({ technology }: { technology: Technologies }) => {
   };
 
   const commercialExperienceMonths = calculateExperience(
-    ExperienceType.Commercial
+    ExperienceType.Commercial,
   );
   const petProjectExperienceMonths = calculateExperience(
-    ExperienceType.PetProject
+    ExperienceType.PetProject,
   );
 
   const formatExperience = (months: number) => {
@@ -100,7 +100,7 @@ const TechnologyExperience = ({ technology }: { technology: Technologies }) => {
         </h2>
         <div className="bg-gray-800 p-6 rounded-lg shadow-lg">
           {formatExperience(
-            commercialExperienceMonths + petProjectExperienceMonths
+            commercialExperienceMonths + petProjectExperienceMonths,
           )}
         </div>
       </div>
@@ -215,7 +215,7 @@ const AllStackComponent = () => {
 
   const handleTechnologyClick = (technology: Technologies) => {
     setSelectedTechnology(
-      selectedTechnology === technology ? null : technology
+      selectedTechnology === technology ? null : technology,
     );
   };
 
@@ -230,7 +230,7 @@ const AllStackComponent = () => {
                 id={`tech-${index}`}
                 className={classNames(
                   "hidden",
-                  selectedTechnology === technology && "checked"
+                  selectedTechnology === technology && "checked",
                 )}
                 checked={selectedTechnology === technology}
                 onChange={() => handleTechnologyClick(technology)}
@@ -244,7 +244,7 @@ const AllStackComponent = () => {
                   ],
                   {
                     "font-bold": selectedTechnology === technology,
-                  }
+                  },
                 )}
               >
                 {technology}

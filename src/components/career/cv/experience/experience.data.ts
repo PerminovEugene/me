@@ -38,21 +38,21 @@ const principles = [
 
 const allExperience: AllExperience = [
   {
-    title: "CTO",
-    company: "Offer Inspector",
+    title: "Stuff Engineer",
+    company: "Clairbytes OÜ",
     location: "Remote",
     link: "https://offer-inspector.com/",
     startDate: "May 2025",
-    endDate: "March 2026",
+    endDate: "",
     responsibilities: [
       "Built and deployed a containerized platform on a VPS using Kubernetes, GitOps, and Argo CD, enabling automated delivery workflows and zero-downtime releases.",
-      "Designed and implemented a tax calculation engine based on AST-driven rules, allowing flexible support for complex compensation and taxation logic.",
+      "Designed and implemented a tax calculation engine based on AST-driven rules.",
       "Designed a scalable PostgreSQL data model and optimized critical queries for performance and maintainability.",
       "Built the frontend state architecture with Zustand, focusing on predictable state management and scalable UI flows.",
       "Set up a full observability stack with Prometheus, Loki, Tempo, Grafana, and exporters for metrics, logs, and tracing.",
-      "Owned product and technical execution across the full lifecycle: research, roadmap, architecture, implementation, and release management.",
+      "Built Python RAG pipeline using RabbitMQ/Dramatiq actors, PostgreSQL, and Qdrant to process documents, persist chunks and metadata, generate embeddings, and upsert vectors for search.",
     ],
-    months: calculateMonths("May 2025", "March 2026"),
+    months: calculateMonths("May 2025", ""),
     stack: [
       { technology: Technologies.NodeJs },
       { technology: Technologies.TypeScript },
@@ -76,6 +76,11 @@ const allExperience: AllExperience = [
       { technology: Technologies.Loki },
       { technology: Technologies.Caddy },
       { technology: Technologies.Tempo },
+      { technology: Technologies.Ollama },
+      { technology: Technologies.RabbitMQ },
+      { technology: Technologies.RAG },
+      { technology: Technologies.Python },
+      { technology: Technologies.MCP },
       ...principles,
     ],
     type: ExperienceType.Commercial,
@@ -452,6 +457,7 @@ const allExperience: AllExperience = [
     location: "Remote",
     startDate: "August 2024",
     endDate: "November 2024",
+    visibleOnCv: false,
     responsibilities: [],
     months: 3,
     stack: [
@@ -485,7 +491,6 @@ const allExperience: AllExperience = [
       { technology: Technologies.SQL },
     ],
     type: ExperienceType.PetProject,
-    visibleOnCv: true,
   },
 ];
 
