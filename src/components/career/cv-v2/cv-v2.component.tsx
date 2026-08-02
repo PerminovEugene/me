@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {
   FaGithub,
   FaLinkedin,
@@ -6,7 +7,7 @@ import {
   FaGlobe,
 } from "react-icons/fa";
 import { MdOutlineEmail } from "react-icons/md";
-import { cvData, CvExperience, CvProject } from "./cv.data";
+import { cvData, CvExperience } from "./cv.data";
 
 const contactIcon = {
   email: MdOutlineEmail,
@@ -25,10 +26,10 @@ const SectionLabel = ({
   children: React.ReactNode;
 }) => (
   <div className="mb-4 flex items-center gap-3">
-    <span className="font-mono text-[11px] font-semibold text-teal-600">
+    <span className="font-mono text-[13px] font-semibold text-teal-600">
       {index}
     </span>
-    <h2 className="text-[13px] font-bold uppercase tracking-[0.22em] text-slate-900">
+    <h2 className="text-[15px] font-bold uppercase tracking-[0.2em] text-slate-900">
       {children}
     </h2>
     <span className="h-px flex-1 bg-slate-200" />
@@ -36,59 +37,60 @@ const SectionLabel = ({
 );
 
 const Chip = ({ text }: { text: string }) => (
-  <span className="rounded-full border border-slate-300 px-2 py-[1px] font-mono text-[10.5px] leading-tight text-slate-600">
+  <span className="rounded-full border border-slate-300 px-2.5 py-[2px] font-mono text-[12px] leading-tight text-slate-700">
     {text}
   </span>
 );
 
 const Role = ({ item, last }: { item: CvExperience; last: boolean }) => (
-  <div
-    className={`relative break-inside-avoid pl-6 ${last ? "" : "pb-5"}`}
-  >
+  <div className={`relative pl-7 ${last ? "" : "pb-6"}`}>
     {/* timeline rail + node */}
     {!last && (
-      <span className="absolute left-[5px] top-2 bottom-0 w-px bg-slate-200 print:bg-slate-300" />
+      <span className="absolute left-[6px] top-2.5 bottom-0 w-[2px] bg-slate-200 print:bg-slate-300" />
     )}
-    <span className="absolute left-0 top-[5px] h-[11px] w-[11px] rounded-full border-2 border-teal-500 bg-white" />
+    <span className="absolute left-0 top-[6px] h-[13px] w-[13px] rounded-full border-2 border-teal-500 bg-white" />
 
-    <div className="flex items-baseline justify-between gap-3">
-      <h3 className="text-[14px] font-bold text-slate-900">
-        {item.role}
-        <span className="text-slate-400"> · </span>
-        {item.link ? (
-          <a
-            href={item.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-bold text-teal-700 hover:underline"
-          >
-            {item.company}
-          </a>
-        ) : (
-          <span className="font-bold text-slate-700">{item.company}</span>
-        )}
-      </h3>
-      <span className="shrink-0 font-mono text-[11px] text-slate-500">
-        {item.period}
-      </span>
+    <div className="break-inside-avoid">
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="text-[16.5px] font-bold text-slate-900">
+          {item.role}
+          <span className="text-slate-400"> · </span>
+          {item.link ? (
+            <a
+              href={item.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-teal-700 hover:underline"
+            >
+              {item.company}
+            </a>
+          ) : (
+            <span className="font-bold text-slate-700">{item.company}</span>
+          )}
+        </h3>
+        <span className="shrink-0 font-mono text-[13px] text-slate-600">
+          {item.period}
+        </span>
+      </div>
+
+      <div className="font-mono text-[12px] uppercase tracking-wide text-slate-500">
+        {item.location}
+      </div>
     </div>
+    <div className="h-2" />
 
-    <div className="mb-1.5 font-mono text-[10.5px] uppercase tracking-wide text-slate-400">
-      {item.location}
-    </div>
-
-    <ul className="space-y-1">
+    <ul className="space-y-2">
       {item.bullets.map((b, i) => (
         <li
           key={i}
-          className="relative pl-3.5 text-[12px] leading-snug text-slate-700 before:absolute before:left-0 before:top-[8px] before:h-[3px] before:w-[3px] before:rounded-full before:bg-teal-500"
+          className="relative pl-4 text-[14px] leading-relaxed text-slate-700 before:absolute before:left-0 before:top-[9px] before:h-[5px] before:w-[5px] before:rounded-full before:bg-teal-500"
         >
           {b}
         </li>
       ))}
     </ul>
 
-    <div className="mt-2 flex flex-wrap gap-1.5">
+    <div className="mt-3 flex flex-wrap gap-2">
       {item.skills.map((s) => (
         <Chip key={s} text={s} />
       ))}
@@ -96,43 +98,22 @@ const Role = ({ item, last }: { item: CvExperience; last: boolean }) => (
   </div>
 );
 
-const Project = ({ item }: { item: CvProject }) => (
-  <div className="break-inside-avoid">
-    <div className="flex items-baseline gap-2">
-      <a
-        href={item.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-[12.5px] font-semibold text-teal-700 hover:underline"
-      >
-        {item.name}
-      </a>
-      <span className="font-mono text-[10px] uppercase tracking-wide text-slate-400">
-        {item.stack}
-      </span>
-    </div>
-    <p className="text-[11.5px] leading-snug text-slate-600">
-      {item.description}
-    </p>
-  </div>
-);
-
 const CvV2 = () => {
   return (
-    <div className="cvv2-root mx-auto w-full max-w-3xl bg-white px-8 py-8 text-slate-800 shadow-md sm:px-10 print:px-0 print:py-0 print:shadow-none">
+    <div className="cvv2-root mx-auto w-full max-w-3xl bg-white px-8 py-8 text-slate-800 shadow-md sm:px-10 print:px-10 print:py-10 print:shadow-none">
       {/* ---------- Header ---------- */}
       <header className="border-b-2 border-slate-900 pb-4">
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-          <h1 className="text-[34px] font-extrabold leading-none tracking-tight text-slate-900">
+          <h1 className="text-[36px] font-extrabold leading-none tracking-tight text-slate-900">
             {cvData.name}
           </h1>
-          <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-teal-600">
+          <p className="font-mono text-[14px] font-medium uppercase tracking-[0.16em] text-teal-600">
             {cvData.title}
           </p>
         </div>
-        <p className="mt-2 text-[12px] text-slate-500">{cvData.tagline}</p>
+        <p className="mt-2 text-[14px] text-slate-600">{cvData.tagline}</p>
 
-        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[11.5px]">
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[13.5px]">
           {cvData.contacts.map((c) => {
             const Icon = contactIcon[c.icon];
             return (
@@ -152,15 +133,15 @@ const CvV2 = () => {
       </header>
 
       {/* ---------- Summary ---------- */}
-      <section className="mt-5">
-        <p className="text-[12.5px] leading-relaxed text-slate-700">
+      <section className="mt-6">
+        <p className="text-[14.5px] leading-relaxed text-slate-700">
           {cvData.summary}
         </p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        <div className="mt-3 flex flex-wrap gap-2">
           {cvData.focus.map((f) => (
             <span
               key={f}
-              className="rounded bg-teal-50 px-2 py-[2px] font-mono text-[10.5px] font-medium text-teal-800"
+              className="rounded bg-teal-50 px-2.5 py-[3px] font-mono text-[12px] font-medium text-teal-800"
             >
               {f}
             </span>
@@ -169,47 +150,35 @@ const CvV2 = () => {
       </section>
 
       {/* ---------- Experience ---------- */}
-      <section className="mt-7">
+      <section className="mt-8">
         <SectionLabel index="01">Experience</SectionLabel>
         {cvData.experience.map((item, i) => (
-          <Role
-            key={item.company}
-            item={item}
-            last={i === cvData.experience.length - 1}
-          />
+          <Fragment key={item.company}>
+            {/* Print-only spacing between the Katana and Huawei roles */}
+            {i === 2 && <div className="hidden print:block print:h-6" />}
+            <Role item={item} last={i === cvData.experience.length - 1} />
+          </Fragment>
         ))}
       </section>
 
-      {/* ---------- Projects ---------- */}
-      <section className="mt-6 break-inside-avoid">
-        <SectionLabel index="02">Selected Projects</SectionLabel>
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 print:grid-cols-3">
-          {cvData.projects.map((p) => (
-            <Project key={p.name} item={p} />
-          ))}
-        </div>
-      </section>
-
       {/* ---------- Education & Languages ---------- */}
-      <section className="mt-6 break-inside-avoid">
-        <SectionLabel index="03">Education &amp; Languages</SectionLabel>
+      <section className="mt-7 break-inside-avoid">
+        <SectionLabel index="02">Education &amp; Languages</SectionLabel>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between print:flex-row print:justify-between">
           <div>
             <a
               href={cvData.education.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[12.5px] font-semibold text-teal-700 hover:underline"
+              className="text-[14px] font-semibold text-teal-700 hover:underline"
             >
               {cvData.education.place}
             </a>
-            <div className="text-[11.5px] text-slate-600">
+            <div className="text-[13px] text-slate-600">
               {cvData.education.line}
             </div>
           </div>
-          <div className="text-[11.5px] text-slate-600">
-            {cvData.languages}
-          </div>
+          <div className="text-[13px] text-slate-600">{cvData.languages}</div>
         </div>
       </section>
     </div>

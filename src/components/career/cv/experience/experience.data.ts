@@ -38,7 +38,7 @@ const principles = [
 
 const allExperience: AllExperience = [
   {
-    title: "Stuff Engineer",
+    title: "Staff Engineer",
     company: "Clairbytes OÜ",
     location: "Remote",
     link: "https://offer-inspector.com/",

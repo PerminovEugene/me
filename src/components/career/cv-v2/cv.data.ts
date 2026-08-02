@@ -1,4 +1,4 @@
-// Role-targeted content for CV v2 — Senior Node.js & AI Engineer.
+// Role-targeted content for CV v2 — Staff Full-stack Engineer.
 // Single-column timeline layout: every role carries its own tech stack inline.
 // Wording is impact-first (action verb -> what -> outcome), truthful to the
 // source data in ../cv/experience/experience.data.ts.
@@ -19,16 +19,9 @@ export type CvExperience = {
   skills: string[]; // shown as chips right next to the role
 };
 
-export type CvProject = {
-  name: string;
-  link: string;
-  stack: string;
-  description: string;
-};
-
 export const cvData = {
   name: "Evgenii Perminov",
-  title: "Senior Node.js & AI Engineer",
+  title: "Staff Full-stack Engineer",
   tagline: "Backend & distributed systems · RAG / LLM pipelines · Cloud-native",
 
   contacts: [
@@ -61,7 +54,7 @@ export const cvData = {
   ] as CvContact[],
 
   summary:
-    "Senior engineer, 10 years building scalable Node.js / TypeScript backends and event-driven distributed systems — now shipping production AI: RAG pipelines, LLM integrations, MCP tooling and vector search. I own features end-to-end, from PostgreSQL data modeling and Kafka messaging to Kubernetes / GitOps delivery and observability.",
+    "Staff engineer, 10 years building scalable Node.js / TypeScript backends and event-driven distributed systems — now shipping production AI: RAG pipelines, LLM integrations, MCP tooling and vector search. I own features end-to-end, from PostgreSQL data modeling and Kafka messaging to Kubernetes / GitOps delivery and observability.",
 
   // Compact ATS-friendly headline of the strongest signals.
   focus: [
@@ -101,8 +94,13 @@ export const cvData = {
         "MCP",
         "PostgreSQL",
         "RabbitMQ",
+        "Next.js",
+        "React",
+        "Zustand",
+        "Nest.js",
         "Kubernetes",
         "Argo CD",
+        "Grafana",
       ],
     },
     {
@@ -123,10 +121,17 @@ export const cvData = {
         "Kafka",
         "PostgreSQL",
         "Microservices",
+        "REST",
+        "React",
+        "Redux",
+        "Redux Saga",
+        "Material UI",
+        "Jest",
+        "Cypress",
+        "Docker",
+        "Kubernetes",
         "Redis",
         "AWS",
-        "Datadog",
-        "REST",
       ],
     },
     {
@@ -138,7 +143,17 @@ export const cvData = {
       bullets: [
         "Built a VS Code IDE for C/C++ developers (VS Code API, Node.js, TypeScript, Svelte) with a gRPC remote-debugging server and packaging CI/CD.",
       ],
-      skills: ["Node.js", "TypeScript", "Svelte", "gRPC", "VS Code API"],
+      skills: [
+        "Node.js",
+        "TypeScript",
+        "Svelte",
+        "VS Code API",
+        "gRPC",
+        "Webpack",
+        "HTML5",
+        "CSS3",
+        "Mocha",
+      ],
     },
     {
       role: "Full-stack Developer",
@@ -152,11 +167,17 @@ export const cvData = {
       skills: [
         "Node.js",
         "Nest.js",
+        "Express",
         "PostgreSQL",
         "React",
         "Redux",
+        "Redux Saga",
         "GraphQL",
+        "Apollo Client",
+        "Material UI",
+        "Tailwind",
         "WebSockets",
+        "Socket.io",
         "Docker",
         "AWS",
       ],
@@ -170,7 +191,17 @@ export const cvData = {
       bullets: [
         "Built a TypeScript, RabbitMQ-based integration layer syncing the platform with Shopify, Magento and WooCommerce.",
       ],
-      skills: ["TypeScript", "Node.js", "RabbitMQ", "MongoDB", "Microservices"],
+      skills: [
+        "TypeScript",
+        "Node.js",
+        "Angular 2",
+        "React",
+        "Redux",
+        "Material UI",
+        "RabbitMQ",
+        "MongoDB",
+        "Microservices",
+      ],
     },
     {
       role: "Junior Software Engineer",
@@ -180,31 +211,21 @@ export const cvData = {
       bullets: [
         "Shipped Node.js and React features for banking, medical and chatbot products (incl. a Facebook chatbot with Stripe) under senior mentorship.",
       ],
-      skills: ["Node.js", "React", "Express", "PostgreSQL", "MongoDB"],
+      skills: [
+        "Node.js",
+        "Express",
+        "React",
+        "Redux",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "jQuery",
+        "Webpack",
+        "PostgreSQL",
+        "MongoDB",
+      ],
     },
   ] as CvExperience[],
-
-  projects: [
-    {
-      name: "messy-folder-reorganizer-ai",
-      link: "https://github.com/PerminovEugene/messy-folder-reorganizer-ai",
-      stack: "Rust · Ollama · Embeddings",
-      description:
-        "AI CLI that tidies messy folders using local LLM embeddings and semantic matching.",
-    },
-    {
-      name: "Real One Chess King",
-      link: "https://github.com/Real-One-Chess-King/monorepo",
-      stack: "Nest.js · WebSockets · MongoDB",
-      description: "Real-time chess platform with custom rules and game modes.",
-    },
-    {
-      name: "NFT Open Marketplace",
-      link: "https://github.com/PerminovEugene/nft-open-marketplace",
-      stack: "Node.js · Go · Solidity",
-      description: "Ethereum NFT marketplace with a custom node-indexing backend.",
-    },
-  ] as CvProject[],
 
   education: {
     place: "Dostoevsky Omsk State University",

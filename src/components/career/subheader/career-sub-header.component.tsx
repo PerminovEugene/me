@@ -25,6 +25,23 @@ const CVSubHeader = () => {
   );
 };
 
+const CVv2SubHeader = () => {
+  return (
+    <HeaderEntity>
+      <div className="border-b-2 border-dotted border-white text-center">
+        Actions
+      </div>
+      <button
+        type="button"
+        onClick={() => window.print()}
+        className="bg-blue-500 hover:bg-blue-700 text-center p-2 text-white font-bold rounded mt-2 w-full"
+      >
+        Save as PDF
+      </button>
+    </HeaderEntity>
+  );
+};
+
 const { cv, cvV2, allStack } = routes.career.next;
 export const careerSubHeaderConfig: HeaderConfig = [
   {
@@ -37,7 +54,7 @@ export const careerSubHeaderConfig: HeaderConfig = [
     link: cvV2.link,
     text: cvV2.text,
     path: "CV-v2",
-    subHeaderComponent: null,
+    subHeaderComponent: CVv2SubHeader,
   },
   {
     link: allStack.link,
