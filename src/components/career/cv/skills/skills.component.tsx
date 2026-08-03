@@ -4,10 +4,10 @@ import { Skill } from "./skills.types";
 
 const SkillDirrection = ({ skill }: { skill: Skill }) => {
   return (
-    <div className="mb-3 text-black last:mb-0">
-      <h4 className="text-md font-semibold">{skill.title}:</h4>
-      <div className="mt-2">
-        <div className="flex flex-wrap gap-2">
+    <div className="mb-2 text-black last:mb-0">
+      <h4 className="text-sm font-semibold">{skill.title}:</h4>
+      <div className="mt-1">
+        <div className="flex flex-wrap gap-1">
           {skill.technologies.map((tech, index) => (
             <Skillbox key={index} text={tech} />
           ))}

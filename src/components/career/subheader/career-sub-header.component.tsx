@@ -4,45 +4,44 @@ import { routes } from "@/routing/routing";
 import React from "react";
 import { HeaderLevel } from "@/components/header/header-level.component";
 import { HeaderConfig, HeaderConfigItem } from "@/components/header/config";
-import { HeaderEntity } from "@/components/header/design";
+import { Pane } from "@/components/header/design";
 
-const CVSubHeader = () => {
-  return (
-    <HeaderEntity>
-      <div className="border-b-2 border-dotted border-white text-center">
-        Actions
-      </div>
-      <div className="bg-blue-500 hover:bg-blue-700 text-center p-2 text-white font-bold rounded mt-2">
-        <a
-          href="/files/Evgenii_Perminov_CV_2026.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Download CV
-        </a>
-      </div>
-    </HeaderEntity>
-  );
-};
+/** Terminal-plain action control: a command, not a pill button. */
+const actionClasses =
+  "flex w-full items-center justify-center gap-2 border border-teal/50 bg-teal/10 px-3 py-2 " +
+  "font-mono text-[12px] text-teal transition-colors hover:bg-teal hover:text-bg";
 
-const CVv2SubHeader = () => {
-  return (
-    <HeaderEntity>
-      <div className="border-b-2 border-dotted border-white text-center">
-        Actions
-      </div>
-      <button
-        type="button"
-        onClick={() => window.print()}
-        className="bg-blue-500 hover:bg-blue-700 text-center p-2 text-white font-bold rounded mt-2 w-full"
-      >
-        Save as PDF
-      </button>
-    </HeaderEntity>
-  );
-};
+const CVSubHeader = () => (
+  <Pane title="Actions" className="paint w-full p-3">
+    <a
+      href="/files/Evgenii_Perminov_CV_2026.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      className={actionClasses}
+    >
+      <span aria-hidden="true">↓</span> Download PDF
+    </a>
+  </Pane>
+);
 
-const { cv, cvV2, allStack } = routes.career.next;
+/**
+ * Shared by the print-rendered CVs (v2, v3): the page itself is the document,
+ * so the browser's print dialog produces the PDF. Same label as the static-file
+ * CV — from the reader's side the outcome is identical.
+ */
+const PrintCVSubHeader = () => (
+  <Pane title="Actions" className="paint w-full p-3">
+    <button
+      type="button"
+      onClick={() => window.print()}
+      className={actionClasses}
+    >
+      <span aria-hidden="true">↓</span> Download PDF
+    </button>
+  </Pane>
+);
+
+const { cv, cvV2, cvV3, allStack } = routes.career.next;
 export const careerSubHeaderConfig: HeaderConfig = [
   {
     link: cv.link,
@@ -54,7 +53,13 @@ export const careerSubHeaderConfig: HeaderConfig = [
     link: cvV2.link,
     text: cvV2.text,
     path: "CV-v2",
-    subHeaderComponent: CVv2SubHeader,
+    subHeaderComponent: PrintCVSubHeader,
+  },
+  {
+    link: cvV3.link,
+    text: cvV3.text,
+    path: "CV-v3",
+    subHeaderComponent: PrintCVSubHeader,
   },
   {
     link: allStack.link,
@@ -68,18 +73,13 @@ const CareerSubHeader = ({
   onSelected,
 }: {
   onSelected: (item: HeaderConfigItem) => void;
-}) => {
-  return (
-    <div className="flex justify-between">
-      <div className="flex-1 flex flex-col items-start">
-        <HeaderLevel
-          headerConfig={careerSubHeaderConfig}
-          text="Career"
-          level={2}
-          onSelected={onSelected}
-        />
-      </div>
-    </div>
-  );
-};
+}) => (
+  <HeaderLevel
+    headerConfig={careerSubHeaderConfig}
+    text="Career"
+    level={2}
+    onSelected={onSelected}
+  />
+);
+
 export default CareerSubHeader;

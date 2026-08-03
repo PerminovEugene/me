@@ -8,56 +8,79 @@ import Languages from "@/components/career/cv/languages/languages.component";
 import Summary from "@/components/career/cv/summary/summary.component";
 import PetProjects from "@/components/career/cv/pet-projects/pet-projects.component";
 import Content from "@/components/career/cv/content-block/content-block.component";
+import Sheet, { SheetPageRule } from "@/components/career/cv-sheet.component";
 
 export const metadata: Metadata = {
   ...metadataBase,
   title: "Evgenii Perminov: CV",
 };
 
+/** Two columns of the printed sheet: experience runs wide, skills run narrow. */
+const Columns = ({
+  main,
+  side,
+}: {
+  main: React.ReactNode;
+  side: React.ReactNode;
+}) => (
+  <div className="flex flex-row gap-4">
+    <div className="w-4/6">{main}</div>
+    <div className="w-2/6">{side}</div>
+  </div>
+);
+
 const CVPage = () => {
   return (
-    <div className="p-4 print:p-0">
-      <div className="bg-white p-4 rounded shadow-md w-full max-w-4xl print:mb-0 mb-8 print:min-h-screen">
+    // The sheets are a fixed pixel size, so a narrow viewport scrolls the
+    // paper rather than reflowing it — the layout on screen is the layout
+    // that prints.
+    <div className="overflow-x-auto print:overflow-visible print:p-0">
+      <SheetPageRule />
+      <Sheet className="p-6">
         <BaseInfo />
         <Content title="Summary">
           <Summary />
         </Content>
-        <div className="flex flex-col lg:flex-row space-y-4 lg:space-y-0 lg:space-x-4 print:flex-row print:space-x-4">
-          <div className="w-full lg:w-3/5 print:w-4/6">
+        <Columns
+          main={
             <Content title="Experience">
               <Experience page={0} />
             </Content>
-          </div>
-          <div className="w-full lg:w-2/5 print:w-2/6">
+          }
+          side={
             <Content title="Skills">
               <Skills page={0} />
             </Content>
-          </div>
-        </div>
-      </div>
-      <div className="bg-white p-4 rounded shadow-md w-full max-w-4xl print:min-h-screen">
-        <div className="flex flex-col lg:flex-row space-y-4 lg:space-y-0 lg:space-x-4 print:flex-row print:space-x-4">
-          <div className="w-full lg:w-3/5 print:w-4/6">
-            <Content title="Experience">
-              <Experience page={1} />
-            </Content>
-            <Content title="Education">
-              <Education />
-            </Content>
-          </div>
-          <div className="w-full lg:w-2/5 print:w-2/6">
-            <Content title="Skills">
-              <Skills page={1} />
-            </Content>
-            <Content title="Languages">
-              <Languages />
-            </Content>
-            <Content title="Pet Projects">
-              <PetProjects />
-            </Content>
-          </div>
-        </div>
-      </div>
+          }
+        />
+      </Sheet>
+      <Sheet className="p-6" last>
+        <Columns
+          main={
+            <>
+              <Content title="Experience">
+                <Experience page={1} />
+              </Content>
+              <Content title="Education">
+                <Education />
+              </Content>
+            </>
+          }
+          side={
+            <>
+              <Content title="Skills">
+                <Skills page={1} />
+              </Content>
+              <Content title="Languages">
+                <Languages />
+              </Content>
+              <Content title="Pet Projects">
+                <PetProjects />
+              </Content>
+            </>
+          }
+        />
+      </Sheet>
     </div>
   );
 };

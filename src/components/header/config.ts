@@ -1,5 +1,7 @@
 import { routes } from "@/routing/routing";
 import CareerSubHeader from "../career/subheader/career-sub-header.component";
+import ArticlesSubHeader from "../articles/subheader/articles-sub-header.component";
+import ContactsSubHeader from "../contacts/subheader/contacts-sub-header.component";
 // import HobbiesSubHeader from "../hobbies/subheader/sub-header.component";
 
 export type HeaderConfigItem = {
@@ -34,7 +36,7 @@ export const headerConfig: HeaderConfig = [
     path: "articles",
     link: routes.articles.link,
     text: "Articles",
-    subHeaderComponent: null,
+    subHeaderComponent: ArticlesSubHeader,
   },
   // {
   //   path: "hobbies",
@@ -46,6 +48,6 @@ export const headerConfig: HeaderConfig = [
     path: "contacts",
     link: routes.contacts.link,
     text: "Contacts",
-    subHeaderComponent: null,
+    subHeaderComponent: ContactsSubHeader,
   },
 ];

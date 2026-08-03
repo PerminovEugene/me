@@ -31,20 +31,27 @@ const CookieConsentBanner = () => {
   if (!showBanner) return null;
 
   return (
-    <div className="z-50 fixed bottom-5 left-1/2 -translate-x-1/2 bg-gray-800 text-white p-4 rounded-lg shadow-lg flex items-center space-x-2 flex-col lg:flex-row">
-      <p className="mb-2">
-        I use cookies to track the number of visitors and enhance your
-        experience. Do you accept?
+    <div
+      role="dialog"
+      aria-label="Cookie consent"
+      className="fixed bottom-bar right-0 z-50 m-3 max-w-sm border border-rule bg-pane p-4 shadow-2xl print:hidden"
+    >
+      <p className="font-mono text-[12px] leading-relaxed text-fg">
+        <span className="text-muted">analytics:</span> I use cookies to count
+        visitors. Nothing is sold or shared.
       </p>
-      <div className="flex">
+      <div className="mt-3 flex gap-2">
         <button
           onClick={handleAccept}
-          className="mr-2 p-2 bg-green-500 rounded"
+          className="flex-1 border border-teal/50 bg-teal/10 min-h-[40px] px-3 py-2 font-mono text-[12px] text-teal transition-colors hover:bg-teal hover:text-bg"
         >
           Accept
         </button>
-        <button onClick={handleRefuse} className="p-2 bg-red-500 rounded">
-          Refuse
+        <button
+          onClick={handleRefuse}
+          className="flex-1 border border-rule min-h-[40px] px-3 py-2 font-mono text-[12px] text-muted transition-colors hover:border-fg hover:text-fg"
+        >
+          Decline
         </button>
       </div>
     </div>

@@ -27,69 +27,81 @@ const ContactsForm = () => {
       });
 
       if (response.ok) {
-        setSuccess("Your message has been sent successfully!");
+        setSuccess("Message sent.");
         setEmail("");
         setMessage("");
         router.push("/contacts/thank-you");
       } else {
-        setError("Failed to send your message. Please try again.");
+        setError("The message did not send. Check your connection and try again.");
       }
     } catch (error) {
       setError(
-        "An error occurred. Please try again. " + (error as Error).message
+        "The message did not send: " + (error as Error).message
       );
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  // 16px on phones: anything smaller makes iOS Safari zoom the page in when
+  // the field takes focus, and it never zooms back out.
+  const fieldClasses =
+    "mt-1.5 block w-full border border-rule bg-pane-2 px-3 py-2.5 font-mono text-[16px] " +
+    "sm:py-2 sm:text-[13px] " +
+    "text-fg placeholder:text-muted/60 transition-colors focus:border-teal";
+
+  const labelClasses = "chrome block text-muted";
+
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-[#1A2332] p-6 rounded-lg w-full border border-gray-700"
-    >
+    <form onSubmit={handleSubmit} className="w-full">
       {/* Email Input */}
       <div className="mb-5">
-        <label
-          htmlFor="email"
-          className="block text-sm font-medium text-gray-300"
-        >
-          Your Email
+        <label htmlFor="email" className={labelClasses}>
+          Your email
         </label>
         <input
           type="email"
           id="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="mt-1 block w-full px-4 py-2 bg-[#2A3548] text-white border border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+          placeholder="you@example.com"
+          className={fieldClasses}
           required
         />
       </div>
 
       {/* Message Input */}
       <div className="mb-5">
-        <label
-          htmlFor="message"
-          className="block text-sm font-medium text-gray-300"
-        >
-          Your Message
+        <label htmlFor="message" className={labelClasses}>
+          Your message
         </label>
         <textarea
           id="message"
-          rows={6}
+          rows={7}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="mt-1 block w-full px-4 py-2 bg-[#2A3548] text-white border border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+          placeholder="What are you working on?"
+          className={`${fieldClasses} resize-y`}
           required
         ></textarea>
       </div>
 
       {/* Status Messages */}
       {error && (
-        <p className="text-red-400 text-sm text-center mb-3">{error}</p>
+        <p
+          role="alert"
+          className="mb-3 border-l-2 border-red-400 pl-3 font-mono text-[12px] text-red-400"
+        >
+          {error}
+        </p>
       )}
       {success && (
-        <p className="text-green-400 text-sm text-center mb-3">{success}</p>
+        <p
+          role="status"
+          className="mb-3 border-l-2 border-teal pl-3 font-mono text-[12px] text-teal"
+        >
+          {success}
+        </p>
       )}
 
       {/* Submit Button */}
@@ -97,12 +109,12 @@ const ContactsForm = () => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full flex items-center justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-300"
+          className="flex min-h-[44px] w-full items-center justify-center border border-teal/50 bg-teal/10 px-4 py-2.5 font-mono text-[13px] text-teal transition-colors hover:bg-teal hover:text-bg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-teal/10 disabled:hover:text-teal"
         >
           {isSubmitting ? (
             <>
               <svg
-                className="animate-spin h-5 w-5 text-white mr-2"
+                className="mr-2 h-4 w-4 animate-spin"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -121,10 +133,10 @@ const ContactsForm = () => {
                   d="M4 12a8 8 0 018-8v8H4z"
                 ></path>
               </svg>
-              Sending...
+              Sending…
             </>
           ) : (
-            "Send Message"
+            "Send message"
           )}
         </button>
       </div>

@@ -3,6 +3,7 @@ import { metadataBase } from "../metadata";
 import { Metadata } from "next";
 import Image from "next/image";
 import { H1 } from "@/components/main/h1.component";
+import { Pane } from "@/components/header/design";
 
 export const metadata: Metadata = {
   ...metadataBase,
@@ -11,80 +12,52 @@ export const metadata: Metadata = {
 
 const ContactsPage = () => {
   return (
-    <div className="p-4 mb-20 print:p-0">
+    <div className="print:p-0">
       <H1 text="Contact me" />
 
-      {/* UML*/}
-      <div className="flex flex-col lg:flex-row items-center justify-center gap-1 mt-10 lg:mt-20">
-        {/* UI Block */}
-        <div className="relative flex flex-col items-center text-center border-2 border-white border-dashed rounded-lg w-[400px] h-[400px] shadow-lg">
-          <div className="absolute -top-5 bg-[#101a2d] px-4 text-white font-bold">
-            Fill the contact form
-          </div>
-          <div className="w-full p-2 h-full">
-            <ContactsForm />
-          </div>
+      <p className="mb-12 max-w-2xl text-[15px] leading-relaxed text-muted">
+        Work, a question about something I wrote, or an argument about database
+        indexes — all welcome. The form goes straight to my inbox.
+      </p>
+
+      {/* The message's path, drawn as the two-node diagram it actually is. */}
+      <div className="flex flex-col items-stretch gap-6 lg:flex-row lg:items-stretch lg:gap-4">
+        <Pane title="Contact form" className="paint flex-1 px-5 pb-5 pt-7">
+          <ContactsForm />
+        </Pane>
+
+        {/* Transport edge. Turns to face the flow when the panes stack. */}
+        <div
+          aria-hidden="true"
+          className="flex shrink-0 items-center justify-center lg:self-center"
+        >
+          <span className="hidden font-mono text-lg text-rule lg:block">
+            ──▶
+          </span>
+          <span className="font-mono text-lg leading-none text-rule lg:hidden">
+            ▼
+          </span>
         </div>
 
-        {/* Responsive Arrow */}
-        <div className="flex flex-col lg:flex-row items-center flex md-col">
-          {/* Horizontal Arrow for Desktop */}
-          <svg
-            className="hidden lg:block"
-            width="50"
-            height="30"
-            viewBox="0 0 50 30"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <line
-              x1="5"
-              y1="15"
-              x2="45"
-              y2="15"
-              stroke="white"
-              strokeWidth="2"
+        {/* Stretches to the form's height on wide screens; the image takes the
+            slack so both panes share one baseline instead of ending short. */}
+        <Pane
+          title="Message processing unit"
+          className="paint flex flex-col px-5 pb-5 pt-7 lg:w-[38%] lg:max-w-[420px]"
+        >
+          <div className="flex min-h-0 flex-1 items-center justify-center">
+            <Image
+              src="/files/design/cat-with-mails.webp"
+              alt="A cat in glasses sorting a wall of pneumatic mail tubes"
+              width={400}
+              height={400}
+              className="h-auto w-full max-w-[400px] object-contain"
             />
-            <polygon points="45,15 35,10 35,20" fill="white" />
-          </svg>
-
-          {/* Vertical Arrow for Mobile */}
-          <svg
-            className="block lg:hidden"
-            width="30"
-            height="60"
-            viewBox="0 0 30 60"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <line
-              x1="15"
-              y1="5"
-              x2="15"
-              y2="55"
-              stroke="white"
-              strokeWidth="2"
-            />
-            <polygon points="15,55 10,45 20,45" fill="white" />
-          </svg>
-        </div>
-
-        {/* Server Block */}
-        <div className="relative flex flex-col items-center text-center border-2 border-white border-dashed rounded-lg p-2 w-[400px] h-[400px] shadow-lg mt-4 lg:mt-0">
-          <div className="absolute -top-5 bg-[#101a2d] px-4 text-white font-bold">
-            Message Processing Unit
           </div>
-          <Image
-            src="/files/design/cat-with-mails.webp"
-            alt="Server Cat"
-            width={400}
-            height={400}
-            className="max-w-full"
-          />
-          <p className="text-white italic mt-2">
-            &quot;Me hurrying to read your message!&quot; 🏃🐱
+          <p className="mt-3 shrink-0 text-center font-mono text-[12px] text-muted">
+            unit is staffed and running. average latency: one day.
           </p>
-        </div>
+        </Pane>
       </div>
     </div>
   );

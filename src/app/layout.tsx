@@ -1,39 +1,46 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "../components/header/header.component";
-import Footer from "@/components/footer/footer.component";
+import StatusBar from "@/components/status-bar/status-bar.component";
 import Main from "@/components/lib/main.component";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import CookieConsentBanner from "@/components/ga/cookie-consent-banner";
 import GAComponent from "@/components/ga/ga.component";
 import Script from "next/script";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Chrome — nav, pane titles, labels, code. A dev-tools face, not the
+// framework default.
+const jbMono = JetBrains_Mono({
+  variable: "--font-jb-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Prose — long-form article and CV text, where mono would tire the eye.
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Evgenii Perminov | Senior Software Engineer",
+  title: "Evgenii Perminov | Staff Software Engineer",
   description:
-    "Personal website of Evgenii Perminov, a full-stack developer with expertise in TS, Node.js and React. Currently diving into Rust and blockchain. Sharing insights on programming, technology, and web development.",
+    "Personal website of Evgenii Perminov, a full-stack developer with expertise in TS, Node.js and React. Currently diving into AI and ML — RAG, embeddings and vector search. Sharing insights on programming, technology, and web development.",
   keywords: [
     "Evgenii Perminov",
     "full-stack developer",
     "JavaScript",
     "TypeScript",
-    "Rust",
+    "AI engineer",
+    "machine learning",
+    "RAG",
+    "embeddings",
+    "vector search",
+    "LLM",
     "Next.js",
-    "Solidity",
-    "blockchain",
     "software engineer",
     "web development",
   ],
@@ -41,9 +48,9 @@ export const metadata: Metadata = {
     { name: "Evgenii Perminov", url: "https://www.evgeniiperminov.dev" },
   ],
   openGraph: {
-    title: "Evgenii Perminov | Senior Software Engineer",
+    title: "Evgenii Perminov | Staff Software Engineer",
     description:
-      "Explore my personal website featuring projects, blog posts, and insights on web development, Rust, and blockchain technology.",
+      "Explore my personal website featuring projects, blog posts, and insights on AI/ML engineering, RAG pipelines, and web development.",
     url: "https://www.evgeniiperminov.dev",
     siteName: "Evgenii Perminov",
     images: [
@@ -60,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Evgenii Perminov | Full-Stack Developer & Tech Enthusiast",
     description:
-      "Check out my personal website for insights on TypeScript, Rust and Solidity development.",
+      "Check out my personal website for insights on AI/ML engineering, RAG pipelines and TypeScript development.",
     images: ["/files/design/me.jpg"],
   },
   robots: {
@@ -105,22 +112,24 @@ export default function RootLayout({
         />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#0f172a" />
+        <meta name="theme-color" content="#0b0f14" />
         <Script id="person-schema" type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Person",
             name: "Evgenii Perminov",
             url: "https://www.evgeniiperminov.dev",
-            jobTitle: "Senior Software Engineer",
+            jobTitle: "Staff Software Engineer",
             knowsAbout: [
               "Full Stack Development",
               "TypeScript",
               "Node.js",
               "React",
-              "Rust",
-              "Blockchain",
-              "Solidity"
+              "Artificial Intelligence",
+              "Machine Learning",
+              "Retrieval-Augmented Generation",
+              "Embeddings",
+              "Vector Search"
             ],
             sameAs: [
               "https://github.com/Eugene-Lek",
@@ -130,11 +139,11 @@ export default function RootLayout({
         </Script>
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
+        className={`${jbMono.variable} ${plexSans.variable} antialiased min-h-screen flex flex-col`}
       >
         <Header />
         <Main>{children}</Main>
-        <Footer />
+        <StatusBar />
         <CookieConsentBanner />
         <SpeedInsights />
         <GAComponent />

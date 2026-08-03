@@ -19,7 +19,7 @@ const isSameYear = (e: Experience) => {
 
 const ExperienceEpisode = ({ experience }: { experience: Experience }) => {
   return (
-    <div className="mb-4 text-black last:mb-0">
+    <div className="mb-3 text-black last:mb-0">
       <div className="flex items-center text-md">
         <h4 className="font-semibold">{experience.title}</h4>,
         <span className="ml-1">
@@ -52,7 +52,7 @@ const ExperienceEpisode = ({ experience }: { experience: Experience }) => {
       <div>
         <ul className="list-disc pl-5 mt-1">
           {experience.responsibilities.map((item, index) => (
-            <li className="text-sm" key={index}>
+            <li className="text-sm leading-snug" key={index}>
               {item}
             </li>
           ))}

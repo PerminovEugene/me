@@ -3,7 +3,7 @@ import { Experience, ExperienceType } from "../experience/experience.types";
 
 const PetProjectBlock = ({ experience }: { experience: Experience }) => {
   return (
-    <div className="mb-4 text-black last:mb-0">
+    <div className="mb-3 text-black last:mb-0">
       <h4 className="text-md font-semibold">
         <a
           href={experience.link as string}

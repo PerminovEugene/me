@@ -1,5 +1,5 @@
 const Skillbox = ({ text }: { text: string }) => (
-  <span className="bg-gray-200 px-2 py-0.5 rounded border border-gray-300">
+  <span className="rounded border border-gray-300 bg-gray-200 px-2 py-0.5">
     {text}
   </span>
 );

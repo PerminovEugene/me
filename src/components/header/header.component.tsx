@@ -2,103 +2,83 @@
 
 import { headerConfig } from "./config";
 import classNames from "classnames";
-import { DiagonalLine } from "./design";
-import Image from "next/image";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { HeaderLevel } from "./header-level.component";
 import HiddenArea from "./hidden-area.component";
 
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState<null | boolean>(null);
-  const [isMd, setIsMd] = useState<null | boolean>(null);
+  // Desktop keeps the tree open permanently — this only drives the drawer
+  // below `md`, so the server can render it closed without a flash.
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
-    const handleResize = () => {
-      console.log(window.innerWidth < 768, isMd);
-      if (window.innerWidth < 768 && (isMd || isMd === null)) {
-        setIsMd(false);
-        setIsMenuOpen(false);
-      } else if (window.innerWidth > 768 && (!isMd || isMd === null)) {
-        setIsMd(true);
-        setIsMenuOpen(true);
-      }
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, [isMd]);
+    setIsDrawerOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
-    if (!isMd) {
-      if (isMenuOpen) {
-        document.body.classList.add("overflow-hidden"); // Lock scrolling
-      } else {
-        document.body.classList.remove("overflow-hidden"); // Enable scrolling
-      }
-    }
+    if (!isDrawerOpen) return;
 
-    return () => {
-      if (!isMd) {
-        document.body.classList.remove("overflow-hidden"); // Cleanup
-      }
+    document.body.classList.add("overflow-hidden");
+    return () => document.body.classList.remove("overflow-hidden");
+  }, [isDrawerOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsDrawerOpen(false);
     };
-  }, [isMenuOpen, isMd]);
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
     <>
       <HiddenArea
-        isVisible={!!isMenuOpen}
-        onClick={() => {
-          console.log(isMd);
-          if (!isMd) {
-            setIsMenuOpen(false);
-          }
-        }}
+        isVisible={isDrawerOpen}
+        onClick={() => setIsDrawerOpen(false)}
       />
+
       <header
+        id="site-navigation"
         className={classNames(
-          "fixed flex flex-col items-start left-0 p-3 h-full z-40",
-          "print:hidden border-r-2 border-dotted border-white bg-gray-800",
-          "transition-transform duration-300 ease-in-out -translate-x-full md:translate-x-0",
-          {
-            "!translate-x-0": isMenuOpen === true, // ✅ Make visible when `isMenuOpen = true`
-            "!-translate-x-full": isMenuOpen === false, // ✅ Hide when `isMenuOpen = false`
-          }
+          "fixed bottom-bar left-0 top-0 z-40 flex w-nav flex-col overflow-y-auto",
+          // Below lg the toggle is fixed over this panel, so the tree starts
+          // clear of it and the button reads as the drawer's own header.
+          "border-r border-rule bg-bg px-4 pb-4 pt-20 lg:pt-5 print:hidden",
+          "transition-transform duration-200 ease-out lg:translate-x-0",
+          isDrawerOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        <div className="w-[10] ml-20 mt-6 h-[10] md:hidden">
-          <DiagonalLine />
-        </div>
-        <div className="">
-          <HeaderLevel
-            headerConfig={headerConfig}
-            text="Navigation"
-            level={1}
-            onSelected={(item) => {
-              if (window.innerWidth > 764) return;
-              if (!item.subHeaderComponent && item.link) {
-                setIsMenuOpen(false);
-              }
-            }}
-          />
-        </div>
-        <Image
-          className="hidden md:block md:mt-auto self-center pb-3"
-          src="/files/design/logo-removebg-preview.png"
-          alt="gas-meme"
-          width={isMd ? 150 : 75}
-          height={isMd ? 150 : 75}
+        <p className="chrome mb-5 truncate text-muted">
+          evgeniiperminov<span className="text-rule">.dev</span>
+        </p>
+
+        <HeaderLevel
+          headerConfig={headerConfig}
+          text="Navigation"
+          level={1}
+          onSelected={() => setIsDrawerOpen(false)}
         />
+
       </header>
 
       <button
-        className="md:hidden fixed top-4 left-3 flex items-center bg-gray-800 text-white p-3 rounded border-2 border-dotted border-white z-40"
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
+        type="button"
+        aria-expanded={isDrawerOpen}
+        aria-controls="site-navigation"
+        className={classNames(
+          "fixed left-3 top-3 z-40 flex min-h-[44px] items-center gap-2 lg:hidden print:hidden",
+          "border border-rule bg-pane px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em]",
+          "text-fg transition-colors hover:border-teal hover:text-teal"
+        )}
+        onClick={() => setIsDrawerOpen((open) => !open)}
       >
-        Menu
-        <span className="ml-2">{isMenuOpen ? "▲" : "▼"}</span>
+        <span aria-hidden="true" className="text-amber">
+          {isDrawerOpen ? "▾" : "▸"}
+        </span>
+        Navigation
       </button>
     </>
   );

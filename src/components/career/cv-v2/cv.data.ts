@@ -20,6 +20,16 @@ export type CvExperience = {
 };
 
 export const cvData = {
+  /**
+   * Layout config for the two fixed sheets. `sheetBreakAfter` is the number of
+   * experience entries that stay on sheet one — the rest, plus education, run
+   * on sheet two. Nothing is dropped from the data below; this only decides
+   * where the paper edge falls.
+   */
+  layout: {
+    sheetBreakAfter: 2,
+  },
+
   name: "Evgenii Perminov",
   title: "Staff Full-stack Engineer",
   tagline: "Backend & distributed systems · RAG / LLM pipelines · Cloud-native",
@@ -54,7 +64,7 @@ export const cvData = {
   ] as CvContact[],
 
   summary:
-    "Staff engineer, 10 years building scalable Node.js / TypeScript backends and event-driven distributed systems — now shipping production AI: RAG pipelines, LLM integrations, MCP tooling and vector search. I own features end-to-end, from PostgreSQL data modeling and Kafka messaging to Kubernetes / GitOps delivery and observability.",
+    "Staff engineer, 11 years building scalable Node.js / TypeScript backends and event-driven distributed systems — now shipping production AI: RAG pipelines, LLM integrations, MCP tooling and vector search. I own features end-to-end, from PostgreSQL data modeling and Kafka messaging to Kubernetes / GitOps delivery and observability.",
 
   // Compact ATS-friendly headline of the strongest signals.
   focus: [

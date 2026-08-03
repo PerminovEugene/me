@@ -2,33 +2,172 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Design system: a TUI window (tmux / k9s / lazygit).
+  Panes are rectangles with the title notched into the top border;
+  amber marks position, teal marks action. Nothing is rounded —
+  terminals are made of character cells.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0b0f14;
+  --pane: #10161e;
+  --pane-2: #161e28;
+  --rule: #22303f;
+  --fg: #c8d3de;
+  --muted: #64798e;
+  --amber: #e9b949;
+  --teal: #48d3b4;
+
+  --nav-w: 15rem;
+  --bar-h: 1.75rem;
+
+  --background: var(--bg);
+  --foreground: var(--fg);
 }
 
-@media (prefers-color-scheme: dark) {
+/* While the shell is in drawer mode the site is being driven by touch, so
+   the status line is also a set of tap targets and gets the height a thumb
+   needs. It shrinks back to a true tmux hairline once the nav pane appears.
+   Everything anchored to the bar (nav, banner) reads this and follows. */
+@media (max-width: 1023.98px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bar-h: 2.75rem;
   }
+}
+
+html {
+  background: var(--bg);
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "kern";
+  -webkit-font-smoothing: antialiased;
 }
 
-/* CV v2: single-column document that flows to a clean 2-page A4 print */
-@media print {
-  .cvv2-root {
-    max-width: none;
-    box-shadow: none !important;
+::selection {
+  background: var(--amber);
+  color: var(--bg);
+}
+
+/* ---------------------------------------------------------------
+   Pane: the single structural device. One hairline rectangle with
+   its label sitting on the top border, ncurses-style.
+   --------------------------------------------------------------- */
+.pane {
+  position: relative;
+  border: 1px solid var(--rule);
+  background: var(--pane);
+}
+
+.pane-title {
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  transform: translateY(-50%);
+  padding: 0 0.5rem;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-jb-mono), ui-monospace, monospace;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pane-title--right {
+  left: auto;
+  right: 0.75rem;
+}
+
+/* Small caps-tracked mono label used for all chrome text. */
+.chrome {
+  font-family: var(--font-jb-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------
+   Focus: a visible amber cell outline, everywhere, no exceptions.
+   --------------------------------------------------------------- */
+:where(a, button, input, textarea, label[for], [tabindex]):focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+/* Blinking block cursor — the only ambient motion on the page. */
+.cursor-block {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  vertical-align: text-bottom;
+  background: var(--teal);
+  animation: blink 1.2s steps(1, end) infinite;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
   }
-  /* Avoid awkward splits mid-entry across the page boundary */
-  .cvv2-root .break-inside-avoid {
-    break-inside: avoid;
-    page-break-inside: avoid;
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Page-load paint: panes draw themselves in, in reading order. */
+.paint {
+  animation: paint 0.34s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+
+@keyframes paint {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paint,
+  .cursor-block {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Print: the CV pages are documents, not terminal chrome.
+   --------------------------------------------------------------- */
+/* The CVs are laid out on fixed 794x1123px sheets (src/components/career/
+   cv-sheet.component.tsx) and the print page box is declared at exactly that
+   pixel size, so a sheet is a page — there is no reflow between screen and
+   PDF and nothing here needs to nudge the pagination. */
+@media print {
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  /* Chip fills, rules and accent colours are content, not decoration: they
+     must survive the print dialog's "background graphics" default. */
+  .cv-sheet,
+  .cv-sheet * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

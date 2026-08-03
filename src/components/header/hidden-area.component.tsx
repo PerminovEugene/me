@@ -8,14 +8,14 @@ const HiddenArea = ({
   isVisible: boolean;
 }) => (
   <div
+    aria-hidden="true"
     className={classNames(
-      "fixed inset-0 w-screen h-screen max-h-screen bg-black bg-opacity-60 backdrop-blur-sm transition-opacity duration-300 z-30",
-      "md:hidden",
-      {
-        "opacity-0 pointer-events-none": !isVisible, // Hide when menu is closed
-      }
+      "fixed inset-0 z-30 bg-bg/80 backdrop-blur-sm transition-opacity duration-200",
+      "lg:hidden print:hidden",
+      { "opacity-0 pointer-events-none": !isVisible }
     )}
-    onClick={() => onClick()} // Clicking outside closes menu
+    onClick={onClick}
   />
 );
+
 export default HiddenArea;

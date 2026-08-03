@@ -7,6 +7,10 @@ import { Technologies } from "./technologies";
 
 const calculateMonths = (startDate: string, endDate: string): number => {
   const parseDate = (dateStr: string) => {
+    // An empty end date means the role is still running.
+    if (!dateStr.trim()) {
+      return new Date();
+    }
     // Convert "August 2021" to "2021-08-01" for safary, it's more strict
     const parsedDate = new Date(dateStr);
     if (isNaN(parsedDate.getTime())) {
@@ -71,6 +75,7 @@ const allExperience: AllExperience = [
       { technology: Technologies.Typeorm },
       { technology: Technologies.REST },
       { technology: Technologies.GitOps },
+      { technology: Technologies.CICD },
       { technology: Technologies.ArgoCd },
       { technology: Technologies.Kubernetes },
       { technology: Technologies.Loki },
@@ -81,6 +86,9 @@ const allExperience: AllExperience = [
       { technology: Technologies.RAG },
       { technology: Technologies.Python },
       { technology: Technologies.MCP },
+      { technology: Technologies.AiAssistedDev },
+      { technology: Technologies.CriticalThinking },
+      { technology: Technologies.TimeManagement },
       ...principles,
     ],
     type: ExperienceType.Commercial,
@@ -139,6 +147,7 @@ const allExperience: AllExperience = [
       { technology: Technologies.REST },
       { technology: Technologies.Redis },
       { technology: Technologies.Okteto },
+      { technology: Technologies.CICD },
       { technology: Technologies.Adaptability },
       { technology: Technologies.Leadership },
       { technology: Technologies.CriticalThinking },
@@ -167,6 +176,7 @@ const allExperience: AllExperience = [
       { technology: Technologies.TypeScript },
       { technology: Technologies.VSCodeAPI },
       { technology: Technologies.GRPC },
+      { technology: Technologies.CICD },
       { technology: Technologies.Svelte },
       { technology: Technologies.CriticalThinking },
       { technology: Technologies.TimeManagement },
@@ -223,6 +233,7 @@ const allExperience: AllExperience = [
       { technology: Technologies.Jest },
       { technology: Technologies.GraphQL },
       { technology: Technologies.RubyOnRails },
+      { technology: Technologies.CICD },
       { technology: Technologies.Docker },
       { technology: Technologies.ApolloClient },
       { technology: Technologies.StripeAPI },
@@ -279,6 +290,7 @@ const allExperience: AllExperience = [
       { technology: Technologies.EtsyAPI },
       { technology: Technologies.ShopifyAPI },
       { technology: Technologies.MagentoAPI },
+      { technology: Technologies.CICD },
       { technology: Technologies.React },
       { technology: Technologies.Redux },
       { technology: Technologies.JavaScript },
@@ -389,6 +401,47 @@ const allExperience: AllExperience = [
     ],
   },
   // PETS
+  {
+    company:
+      "Open-source, local-first workbench for building, inspecting and comparing configurable RAG ingestion and retrieval pipelines. Built as part of the work at Clairbytes OÜ.",
+    link: "https://github.com/PerminovEugene/Embeddorium",
+    status: ProductStatus.InProgress,
+    title: "Embeddorium",
+    location: "Remote",
+    startDate: "April 2026",
+    endDate: "",
+    responsibilities: [],
+    months: calculateMonths("April 2026", ""),
+    stack: [
+      { technology: Technologies.Python },
+      { technology: Technologies.FastAPI },
+      { technology: Technologies.Dramatiq },
+      { technology: Technologies.RabbitMQ },
+      { technology: Technologies.PostgreSQL },
+      { technology: Technologies.SQLAlchemy },
+      { technology: Technologies.Qdrant },
+      { technology: Technologies.RAG },
+      { technology: Technologies.Embeddings },
+      { technology: Technologies.Ollama },
+      { technology: Technologies.OpenAIAPI },
+      { technology: Technologies.LangChain },
+      { technology: Technologies.LangGraph },
+      { technology: Technologies.MCP },
+      { technology: Technologies.React },
+      { technology: Technologies.Vite },
+      { technology: Technologies.TypeScript },
+      { technology: Technologies.Tailwind },
+      { technology: Technologies.Docker },
+      { technology: Technologies.DockerCompose },
+      { technology: Technologies.REST },
+      { technology: Technologies.AiAssistedDev },
+      { technology: Technologies.CriticalThinking },
+      { technology: Technologies.TimeManagement },
+      ...principles,
+    ],
+    type: ExperienceType.PetProject,
+    visibleOnCv: true,
+  },
   {
     company:
       "AI-powered file organization CLI that helps you tidy up messy folders effortlessly.",

@@ -1,27 +1,31 @@
 import { Metadata } from "next";
 
 export const metadataBase: Metadata = {
-  title: "Evgenii Perminov | Senior Software Engineer & Tech Enthusiast",
+  title: "Evgenii Perminov | Staff Software Engineer & Tech Enthusiast",
   description:
-    "Software engineer specializing in TypeScript, Node.js, React, and blockchain development. Visit my portfolio, read articles on tech topics, or contact me for collaboration opportunities.",
+    "Software engineer specializing in AI/ML engineering — RAG pipelines, embeddings and vector search — on top of TypeScript, Node.js and React. Visit my portfolio, read articles on tech topics, or contact me for collaboration opportunities.",
   keywords: [
     "Evgenii Perminov",
     "Software Engineer",
     "Web Development",
-    "Blockchain development",
+    "AI Engineer",
+    "Machine Learning",
+    "RAG",
+    "Embeddings",
+    "Vector Search",
+    "LLM",
     "Tech Enthusiast",
-    "Hire Senior Developer",
+    "Hire Staff Engineer",
     "Node.js",
     "React.js",
     "TypeScript",
-    "Solidity",
     "Full Stack Developer",
     "Remote Developer",
   ],
   openGraph: {
-    title: "Evgenii Perminov | Senior Software Engineer",
+    title: "Evgenii Perminov | Staff Software Engineer",
     description:
-      "Software engineer specializing in TypeScript, Node.js, React, and blockchain development. Visit for portfolio, articles, and contact information.",
+      "Software engineer specializing in AI/ML engineering — RAG pipelines, embeddings and vector search — on top of TypeScript, Node.js and React. Visit for portfolio, articles, and contact information.",
     url: "https://www.evgeniiperminov.dev", // Replace with your actual URL once available
     siteName: "Evgenii Perminov",
     images: [
@@ -37,8 +41,8 @@ export const metadataBase: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Evgenii Perminov | Senior Software Engineer",
-    description: "Software engineer specializing in TypeScript, Node.js, React, and blockchain development.",
+    title: "Evgenii Perminov | Staff Software Engineer",
+    description: "Software engineer specializing in AI/ML engineering — RAG pipelines, embeddings and vector search — on top of TypeScript, Node.js and React.",
     images: ["/files/design/me.jpg"],
   },
   authors: [

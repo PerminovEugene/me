@@ -30,11 +30,14 @@ export enum Technologies {
   Jquery = "Jquery",
   VSCodeAPI = "VSCode API",
   Zustand = "Zustand",
+  Vite = "Vite",
 
   // Back-end
   NodeJs = "Node.js",
   Express = "Express",
   NestJs = "Nest.js",
+  FastAPI = "FastAPI",
+  Dramatiq = "Dramatiq",
   LoopBack3 = "LoopBack 3",
   LoopBack4 = "LoopBack 4",
   RubyOnRails = "Ruby on Rails",
@@ -48,6 +51,7 @@ export enum Technologies {
   Prizma = "Prizma",
   Typeorm = "Typeorm",
   Sequelize = "Sequelize",
+  SQLAlchemy = "SQLAlchemy",
 
   // Databases
   PostgreSQL = "PostgreSQL",
@@ -129,6 +133,10 @@ export enum Technologies {
   RAG = "RAG",
   MCP = "MCP",
   LLM = "LLM",
+  Embeddings = "Embeddings",
+  LangChain = "LangChain",
+  LangGraph = "LangGraph",
+  OpenAIAPI = "OpenAI API",
   // Claude = "Claude Code",
   AiAssistedDev = "AI-assisted development",
 }
@@ -160,6 +168,7 @@ export const technologyToType: { [key in Technologies]: TechType } = {
   [Technologies.SQL]: TechType.ProgrammingLanguages,
   [Technologies.GraphQL]: TechType.ProgrammingLanguages,
   [Technologies.Rust]: TechType.ProgrammingLanguages,
+  [Technologies.Python]: TechType.ProgrammingLanguages,
 
   // Front-end
   [Technologies.React]: TechType.FrontEnd,
@@ -180,11 +189,15 @@ export const technologyToType: { [key in Technologies]: TechType } = {
   [Technologies.Jquery]: TechType.FrontEnd,
   [Technologies.VSCodeAPI]: TechType.FrontEnd,
   [Technologies.Zustand]: TechType.FrontEnd,
+  [Technologies.Vite]: TechType.FrontEnd,
 
   // Back-end
   [Technologies.NodeJs]: TechType.BackEnd,
   [Technologies.Express]: TechType.BackEnd,
   [Technologies.NestJs]: TechType.BackEnd,
+  [Technologies.FastAPI]: TechType.BackEnd,
+  [Technologies.Dramatiq]: TechType.BackEnd,
+  [Technologies.SQLAlchemy]: TechType.BackEnd,
   [Technologies.LoopBack3]: TechType.BackEnd,
   [Technologies.LoopBack4]: TechType.BackEnd,
   [Technologies.RubyOnRails]: TechType.BackEnd,
@@ -204,6 +217,7 @@ export const technologyToType: { [key in Technologies]: TechType } = {
   // [Technologies.Elasticsearch]: TechType.Databases,
   [Technologies.Kafka]: TechType.Databases,
   [Technologies.RabbitMQ]: TechType.Databases,
+  [Technologies.Qdrant]: TechType.Databases,
 
   // Testing
   [Technologies.Jest]: TechType.Testing,
@@ -227,6 +241,7 @@ export const technologyToType: { [key in Technologies]: TechType } = {
   [Technologies.DockerCompose]: TechType.DevOps,
   [Technologies.GitOps]: TechType.DevOps,
   [Technologies.ArgoCd]: TechType.DevOps,
+  [Technologies.CICD]: TechType.DevOps,
 
   // Blockchain
   [Technologies.Ethereum]: TechType.Blockchain,
@@ -275,5 +290,9 @@ export const technologyToType: { [key in Technologies]: TechType } = {
   [Technologies.RAG]: TechType.AI,
   [Technologies.AiAssistedDev]: TechType.AI,
   [Technologies.MCP]: TechType.AI,
+  [Technologies.Embeddings]: TechType.AI,
+  [Technologies.LangChain]: TechType.AI,
+  [Technologies.LangGraph]: TechType.AI,
+  [Technologies.OpenAIAPI]: TechType.AI,
   [Technologies.LLM]: TechType.AI,
 };

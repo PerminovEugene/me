@@ -35,6 +35,10 @@ export const routes = {
         link: "/career/CV-v2",
         text: "CV · Concise",
       },
+      cvV3: {
+        link: "/career/CV-v3",
+        text: "CV · AI Engineer",
+      },
       allStack: {
         link: "/career/all-stack",
         text: "All Stack",

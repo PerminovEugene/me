@@ -15,7 +15,7 @@ const Article = ({ data, children }: ArticleProps) => {
   const lastModified = data.lastModified || data.date;
   
   return (
-    <article className="w-full max-w-4xl px-4">
+    <article className="w-full max-w-3xl">
       {/* <h1 className="text-2xl font-bold text-white mb-4 text-center">
         {data.title}
       </h1> */}
@@ -48,28 +48,33 @@ const Article = ({ data, children }: ArticleProps) => {
         })}
       </Script>
       {/* Article tags for better SEO */}
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div className="mb-4 flex flex-wrap gap-2">
         {data.tags.map((tag, index) => (
-          <span key={index} className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">
+          <span
+            key={index}
+            className="border border-rule px-2 py-0.5 font-mono text-[11px] text-muted"
+          >
             {tag}
           </span>
         ))}
       </div>
       {/* Published date */}
-      <p className="text-sm text-gray-400 mb-6">
-        Published: {data.date}
+      <p className="mb-8 border-b border-rule pb-6 font-mono text-[12px] text-muted">
+        Published {data.date}
         {data.lastModified && data.lastModified !== data.date && (
-          <> · Updated: {data.lastModified}</>
+          <> · updated {data.lastModified}</>
         )}
       </p>
-      {children}
+      <div className="text-[15px] leading-[1.75] text-fg [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:font-mono [&_h2]:text-lg [&_h2]:font-bold [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:font-mono [&_h3]:text-base [&_h3]:font-bold [&_li]:mb-1 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6">
+        {children}
+      </div>
     </article>
   );
 };
 
 export const Code = ({ children }: { children: ReactNode }) => (
-  <pre>
-    <code className="block w-full bg-gray-800 text-green-400 p-2 rounded text-sm font-mono my-1 my-4 whitespace-break-spaces">
+  <pre className="my-5 overflow-x-auto border border-rule bg-pane">
+    <code className="block w-full whitespace-break-spaces p-4 font-mono text-[13px] leading-relaxed text-teal">
       {children}
     </code>
   </pre>
@@ -90,15 +95,15 @@ export const Link = ({
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className="text-blue-200 hover:underline"
+    className="text-teal underline decoration-teal/40 underline-offset-2 transition-colors hover:decoration-teal"
   >
     {children}
   </a>
 );
 
 export const Hr = () => (
-  <div className="flex justify-center items-center my-6">
-    <span className="text-xl font-bold tracking-widest">⋯⋯⋯</span>
+  <div className="my-10 flex items-center justify-center">
+    <span className="font-mono text-sm tracking-[0.5em] text-muted">···</span>
   </div>
 );
 

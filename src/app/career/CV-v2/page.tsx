@@ -1,6 +1,7 @@
 import { metadataBase } from "../../metadata";
 import { Metadata } from "next";
 import CvV2 from "@/components/career/cv-v2/cv-v2.component";
+import { SheetPageRule } from "@/components/career/cv-sheet.component";
 
 export const metadata: Metadata = {
   ...metadataBase,
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
 
 const CVv2Page = () => {
   return (
-    <div className="p-4 print:p-0">
+    <div className="overflow-x-auto print:overflow-visible print:p-0">
+      <SheetPageRule />
       <CvV2 />
     </div>
   );
