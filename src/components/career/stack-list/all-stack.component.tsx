@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Technologies,
   technologyToType,
@@ -105,6 +105,34 @@ const careerStart = (() => {
 
   return Math.min(...starts);
 })();
+
+/**
+ * The right edge of every strip. Read once per load rather than once per
+ * render: the chart's spans are memoised, and a domain that changed identity
+ * every render would rebuild them every render.
+ */
+const nowMonthIndex = (() => {
+  const now = new Date();
+
+  return now.getFullYear() * 12 + now.getMonth();
+})();
+
+/**
+ * Everything a stint touched, including the sub-roles of a merged one — a
+ * merged entry is a company, and its stack is what its roles used.
+ */
+const collectStack = (experience: Experience): Set<Technologies> => {
+  const technologies = new Set<Technologies>();
+
+  const walk = (node: Experience) => {
+    node.stack?.forEach(({ technology }) => technologies.add(technology));
+    node.items?.forEach(walk);
+  };
+
+  walk(experience);
+
+  return technologies;
+};
 
 type CellKind = "idle" | "pet" | "work";
 
@@ -223,7 +251,18 @@ const getAllExperiencesWithTechnology = (
   return result;
 };
 
-const TechnologyExperience = ({ technology }: { technology: Technologies }) => {
+const TechnologyExperience = ({
+  technology,
+  onStintStackChange,
+}: {
+  technology: Technologies;
+  /**
+   * The stack of the stint being read, handed to the chip list below so the
+   * chart can mark the rest of that company's tools. `null` means nothing is
+   * being read — the chips go back to their own colours.
+   */
+  onStintStackChange: (stack: Set<Technologies> | null) => void;
+}) => {
   // Two ways in, one result. Pointing at a stint previews it; clicking pins it
   // so it survives the pointer leaving — which is the only way this works at
   // all on a phone, where there is no hover. A preview always wins over the
@@ -232,9 +271,10 @@ const TechnologyExperience = ({ technology }: { technology: Technologies }) => {
   const [pinnedSpan, setPinnedSpan] = useState<number | null>(null);
   const activeSpan = hoveredSpan ?? pinnedSpan;
 
-  const filteredExperience = technology
-    ? getAllExperiencesWithTechnology(allExperience, technology)
-    : [];
+  const filteredExperience = useMemo(
+    () => getAllExperiencesWithTechnology(allExperience, technology),
+    [technology],
+  );
 
   const calculateExperience = (type: string) => {
     return filteredExperience.reduce((acc, experience) => {
@@ -273,13 +313,32 @@ const TechnologyExperience = ({ technology }: { technology: Technologies }) => {
     { label: "pet projects", months: petProjectExperienceMonths },
   ].filter((segment) => segment.months > 0);
 
-  const now = new Date();
-  const nowIndex = now.getFullYear() * 12 + now.getMonth();
-  const spans = buildSpans(filteredExperience, nowIndex);
+  const spans = useMemo(
+    () => buildSpans(filteredExperience, nowMonthIndex),
+    [filteredExperience],
+  );
 
   const domainStart = careerStart;
-  const monthCount = nowIndex - domainStart + 1;
+  const monthCount = nowMonthIndex - domainStart + 1;
   const cells = buildCells(spans, domainStart, monthCount);
+
+  // Reading a stint is a statement about a company, not only about the
+  // technology in the pane above it: the chips below light up with everything
+  // else that company shipped with, so one hover answers "what was the stack
+  // there" as well as "when was I there".
+  const activeStack = useMemo(
+    () =>
+      activeSpan === null ? null : collectStack(spans[activeSpan].experience),
+    [activeSpan, spans],
+  );
+
+  useEffect(() => {
+    onStintStackChange(activeStack);
+
+    // Letting go of the chart — a different technology, or the chart closing —
+    // has to let go of the highlight with it.
+    return () => onStintStackChange(null);
+  }, [activeStack, onStintStackChange]);
 
   // A month can belong to a job and a pet project at once. When one of them is
   // being read, the cell answers for *that* stint — not for whichever claim
@@ -310,7 +369,7 @@ const TechnologyExperience = ({ technology }: { technology: Technologies }) => {
   // labels on a phone. The right edge is the current month by construction, so
   // it is marked "now" rather than given a year of its own.
   const firstYear = Math.ceil(domainStart / 12);
-  const lastYear = Math.floor(nowIndex / 12);
+  const lastYear = Math.floor(nowMonthIndex / 12);
   const ticks: number[] = [];
   for (let year = firstYear; year < lastYear; year += 2) {
     ticks.push(year);
@@ -630,6 +689,9 @@ const AllStackComponent = () => {
   );
   const [isChartOpen, setIsChartOpen] = useState(false);
   const [query, setQuery] = useState("");
+  // What the stint being read in the chart was built with. Owned here because
+  // the chips are here; the chart only reports.
+  const [stintStack, setStintStack] = useState<Set<Technologies> | null>(null);
 
   useEffect(() => {
     if (selectedTechnology) {
@@ -705,6 +767,7 @@ const AllStackComponent = () => {
                 <TechnologyExperience
                   key={chartTechnology}
                   technology={chartTechnology}
+                  onStintStackChange={setStintStack}
                 />
               )}
             </div>
@@ -769,6 +832,10 @@ const AllStackComponent = () => {
             <ul className="flex flex-wrap gap-1.5">
               {group.technologies.map((technology) => {
                 const isSelected = selectedTechnology === technology;
+                // The chip you picked is already the loudest thing on the page;
+                // its company's other tools are marked, not promoted.
+                const isInStintStack =
+                  !isSelected && (stintStack?.has(technology) ?? false);
 
                 return (
                   <li key={technology}>
@@ -788,7 +855,14 @@ const AllStackComponent = () => {
                         "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-amber",
                         isSelected
                           ? "border-amber bg-amber font-bold text-bg"
-                          : "border-rule bg-pane text-fg hover:border-teal hover:text-teal",
+                          : isInStintStack
+                            ? // Amber again, because this is still "where you
+                              // are" — held at the same weight the strip gives
+                              // a pin it is not currently reading, so a stint's
+                              // thirty tools never shout over the one chip that
+                              // opened the chart.
+                              "border-[color-mix(in_srgb,var(--amber)_55%,transparent)] bg-pane-2 text-amber hover:border-teal hover:text-teal"
+                            : "border-rule bg-pane text-fg hover:border-teal hover:text-teal",
                       )}
                     >
                       {technology}
