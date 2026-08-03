@@ -79,107 +79,122 @@ const buildSpans = (experiences: Experience[], now: number): Span[] =>
     .sort((a, b) => b.start - a.start);
 
 /**
- * One row of the span chart, read as a Gantt table: period and role are
- * columns in the gutter, and the lane to their right carries nothing but the
- * bar. A dot leader walks the eye across the gap for rows whose bar sits far
- * from its name.
+ * The month the career starts. The strip is always drawn over this domain, so
+ * picking a different technology moves the fill and never the axis — the whole
+ * point of the chart is where a skill sits inside one career, not how wide its
+ * own span happens to be.
  */
-const SpanRow = ({
-  span,
-  domainStart,
-  domainMonths,
-}: {
-  span: Span;
-  domainStart: number;
-  domainMonths: number;
-}) => {
-  const { experience, start, end, ongoing } = span;
+const careerStart = (() => {
+  const starts: number[] = [];
 
-  const isPet = experience.type === ExperienceType.PetProject;
+  const walk = (list: Experience[]) => {
+    list.forEach((experience) => {
+      const start = toMonthIndex(experience.startDate);
 
-  // Pet projects keep a one-line pitch in `company`; a table cell has no room
-  // for a sentence, and the project title already names the thing.
-  const company = isPet
-    ? "pet project"
-    : Array.isArray(experience.company)
-      ? experience.company.join(", ")
-      : experience.company;
+      if (start !== null) {
+        starts.push(start);
+      }
 
-  const left = ((start - domainStart) / domainMonths) * 100;
-  // A one-month project still has to be visible, hence the floor.
-  const width = Math.max(((end - start + 1) / domainMonths) * 100, 0.7);
+      if (experience.items) {
+        walk(experience.items);
+      }
+    });
+  };
 
-  const period = `${formatMonthIndex(start)} → ${ongoing ? "now" : formatMonthIndex(end)}`;
+  walk(allExperience);
 
-  return (
-    <li
-      className={classNames(
-        "group relative py-2",
-        // Below md the row unfolds into stacked lines — period, role, bar —
-        // and the bar keeps its place on the shared axis.
-        "md:grid md:grid-cols-[var(--period-w)_var(--role-w)_1fr] md:items-start md:gap-x-[var(--col-gap)]",
-      )}
-    >
-      {/* A filled row would sit under the amber bar and the dot leader and
-          fight both, so the pointer gets a cursor marker instead — the row
-          brightens, the surface stays as it was. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-px bg-amber opacity-0 group-hover:opacity-100"
-      />
+  return Math.min(...starts);
+})();
 
-      <p className="font-mono text-[11px] leading-5 text-muted group-hover:text-fg">
-        {period}
-      </p>
+type CellKind = "idle" | "pet" | "work";
 
-      <div className="min-w-0">
-        <p
-          className="truncate text-[13px] leading-5 text-fg"
-          title={experience.title}
-        >
-          {experience.title}
-        </p>
-        <p
-          className="truncate font-mono text-[11px] leading-4 text-muted group-hover:text-fg"
-          title={company}
-        >
-          {company}
-        </p>
-      </div>
+/** The height of one month's cell, and what colour it is drawn in. */
+type Bar = { height: string; color: string };
 
-      <div className="relative mt-1.5 h-3 md:mt-0 md:h-5">
-        {/* The leader stops where the bar starts, so it reads as a reach
-            toward the bar rather than a rule running under it. */}
-        <div
-          aria-hidden="true"
-          className="absolute left-0 top-1/2 hidden h-px md:block"
-          style={{
-            width: `${left}%`,
-            backgroundImage:
-              "repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 6px)",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className={classNames(
-            "absolute top-1/2 h-[9px] -translate-y-1/2",
-            // Teal is reserved for things you can act on, so a row that is
-            // only data highlights by its background, never by turning teal.
-            isPet ? "border border-fg" : ongoing ? "bg-amber" : "bg-fg",
-          )}
-          style={{
-            left: `${left}%`,
-            width: `${width}%`,
-            minWidth: "5px",
-            backgroundImage: isPet
-              ? "repeating-linear-gradient(45deg, var(--fg) 0 1px, transparent 1px 4px)"
-              : undefined,
-          }}
-        />
-      </div>
-    </li>
-  );
+/** Every month gets the same box; only the bar inside it moves. */
+const ROW_HEIGHT = 20;
+
+/**
+ * The strip is one cell per month — the site is built of character cells, so
+ * the chart is too. Commercial work stands a tall bar, a pet project stands the
+ * same bar at a third of the ink, and a month with neither is a baseline
+ * hairline rather than a grey block: the empty years should read as the floor
+ * the work stands on, not as more data. At rest the strip carries no accent
+ * colour at all. Whether a stint is still running is not a hue, it is the bar
+ * reaching the right edge — and the right edge is always this month.
+ */
+const REST_BAR: Record<CellKind, Bar> = {
+  idle: { height: "2px", color: "var(--rule)" },
+  pet: { height: "13px", color: "color-mix(in srgb, var(--fg) 32%, transparent)" },
+  work: { height: "13px", color: "var(--fg)" },
 };
+
+/**
+ * Reading a stint turns the strip into a level meter. Its months rise to the
+ * full height of the row and go amber — the warm mark the rest of the site uses
+ * for position, which is exactly what a selected stint is — while every other
+ * month lies back down toward the baseline, keeping just enough height to say
+ * what kind of month it was. Washing the rest out in grey was the old behaviour
+ * and it failed: grey at 19% and grey at 11% are the same grey to the eye.
+ * Height is the difference you can actually see; the amber only confirms it.
+ */
+const READ_BAR: Record<"pet" | "work", Bar> = {
+  pet: { height: `${ROW_HEIGHT}px`, color: "color-mix(in srgb, var(--amber) 55%, transparent)" },
+  work: { height: `${ROW_HEIGHT}px`, color: "var(--amber)" },
+};
+
+/** Pinned but currently previewing something else — held, not read. */
+const HELD_BAR: Bar = {
+  height: "13px",
+  color: "color-mix(in srgb, var(--amber) 45%, transparent)",
+};
+
+type Cell = {
+  kind: CellKind;
+  /** Indexes into `spans` — which stints put the skill in this month. */
+  owners: number[];
+  /**
+   * The stint this month answers for when you point at it. Paid work wins over
+   * a pet project running alongside it, matching what the bar already shows.
+   */
+  primaryOwner: number | null;
+};
+
+const buildCells = (
+  spans: Span[],
+  domainStart: number,
+  monthCount: number,
+): Cell[] =>
+  Array.from({ length: monthCount }, (_, offset) => {
+    const month = domainStart + offset;
+    const owners: number[] = [];
+    let workOwner: number | null = null;
+    let pet = false;
+
+    spans.forEach((span, index) => {
+      if (month < span.start || month > span.end) {
+        return;
+      }
+
+      owners.push(index);
+
+      if (span.experience.type === ExperienceType.PetProject) {
+        pet = true;
+      } else if (workOwner === null) {
+        workOwner = index;
+      }
+    });
+
+    // Paid work outranks a pet project in the same month: the stronger claim is
+    // the one worth reading, and the stint list below still names both.
+    const kind: CellKind = workOwner !== null ? "work" : pet ? "pet" : "idle";
+
+    return {
+      kind,
+      owners,
+      primaryOwner: workOwner ?? (owners.length > 0 ? owners[0] : null),
+    };
+  });
 
 const getAllExperiencesWithTechnology = (
   experiences: Experience[],
@@ -209,6 +224,14 @@ const getAllExperiencesWithTechnology = (
 };
 
 const TechnologyExperience = ({ technology }: { technology: Technologies }) => {
+  // Two ways in, one result. Pointing at a stint previews it; clicking pins it
+  // so it survives the pointer leaving — which is the only way this works at
+  // all on a phone, where there is no hover. A preview always wins over the
+  // pin, so you can look around without losing the one you are holding.
+  const [hoveredSpan, setHoveredSpan] = useState<number | null>(null);
+  const [pinnedSpan, setPinnedSpan] = useState<number | null>(null);
+  const activeSpan = hoveredSpan ?? pinnedSpan;
+
   const filteredExperience = technology
     ? getAllExperiencesWithTechnology(allExperience, technology)
     : [];
@@ -234,8 +257,9 @@ const TechnologyExperience = ({ technology }: { technology: Technologies }) => {
     const remainingMonths = months % 12;
     return (
       [
-        years > 0 && `${years} years`,
-        remainingMonths > 0 && `${remainingMonths} months`,
+        years > 0 && `${years} year${years === 1 ? "" : "s"}`,
+        remainingMonths > 0 &&
+          `${remainingMonths} month${remainingMonths === 1 ? "" : "s"}`,
       ]
         .filter(Boolean)
         .join(" ") || "-"
@@ -253,23 +277,47 @@ const TechnologyExperience = ({ technology }: { technology: Technologies }) => {
   const nowIndex = now.getFullYear() * 12 + now.getMonth();
   const spans = buildSpans(filteredExperience, nowIndex);
 
-  // The axis runs in whole years so the ticks land on something readable.
-  const firstYear = Math.floor(
-    Math.min(...spans.map((s) => s.start), nowIndex) / 12,
-  );
-  const lastYear = Math.floor(nowIndex / 12);
-  const domainStart = firstYear * 12;
-  const domainMonths = (lastYear - firstYear + 1) * 12;
+  const domainStart = careerStart;
+  const monthCount = nowIndex - domainStart + 1;
+  const cells = buildCells(spans, domainStart, monthCount);
 
-  const yearStep = Math.ceil((lastYear - firstYear + 1) / 8);
+  // A month can belong to a job and a pet project at once. When one of them is
+  // being read, the cell answers for *that* stint — not for whichever claim
+  // outranks the other at rest.
+  const activeIsPet =
+    activeSpan !== null &&
+    spans[activeSpan].experience.type === ExperienceType.PetProject;
+
+  // Only the selected months move. Everything else keeps the colour and height
+  // it has at rest — dimming the whole strip around a selection made the chart
+  // flicker between two greys every time the pointer crossed it, and the amber
+  // is loud enough on its own.
+  const barOf = (cell: Cell): Bar => {
+    if (activeSpan !== null && cell.owners.includes(activeSpan)) {
+      return READ_BAR[activeIsPet ? "pet" : "work"];
+    }
+
+    // A pin you are looking past keeps an amber footprint, so the thing you are
+    // holding never disappears while you browse the rest of the list.
+    if (pinnedSpan !== null && cell.owners.includes(pinnedSpan)) {
+      return HELD_BAR;
+    }
+
+    return REST_BAR[cell.kind];
+  };
+
+  // Every other January: enough to read the decade, few enough to fit the
+  // labels on a phone. The right edge is the current month by construction, so
+  // it is marked "now" rather than given a year of its own.
+  const firstYear = Math.ceil(domainStart / 12);
+  const lastYear = Math.floor(nowIndex / 12);
   const ticks: number[] = [];
-  for (let year = firstYear; year <= lastYear; year += yearStep) {
+  for (let year = firstYear; year < lastYear; year += 2) {
     ticks.push(year);
   }
 
   const positionOfYear = (year: number) =>
-    ((year * 12 - domainStart) / domainMonths) * 100;
-  const nowPosition = ((nowIndex + 1 - domainStart) / domainMonths) * 100;
+    ((year * 12 - domainStart) / monthCount) * 100;
 
   return (
     <div>
@@ -293,100 +341,198 @@ const TechnologyExperience = ({ technology }: { technology: Technologies }) => {
       </Pane>
 
       {spans.length > 0 && (
-        <div
-          className={classNames(
-            "mt-8 [--col-gap:0px] [--gutter:0px] [--period-w:0px] [--role-w:0px]",
-            // The gutter is two real columns; the chart lane starts after both.
-            "md:[--col-gap:0.75rem] md:[--gutter:calc(var(--period-w)+var(--role-w)+2*var(--col-gap))] md:[--period-w:9rem] md:[--role-w:11rem]",
-            // xl is the first width where the nav pane no longer eats into the
-            // lane, so that is where the columns get their roomy setting.
-            "xl:[--col-gap:1rem] xl:[--period-w:10rem] xl:[--role-w:13rem]",
-          )}
-        >
-          <div className="relative h-4 md:grid md:grid-cols-[var(--period-w)_var(--role-w)_1fr] md:gap-x-[var(--col-gap)]">
-            <span className="chrome hidden text-muted md:block">Period</span>
-            <span className="chrome hidden text-muted md:block">Role</span>
-            {/* The lane is its own grid cell, so tick percentages resolve
-                against exactly the box the bars are drawn in. */}
-            <div className="relative h-full">
-              {ticks.map((year, index) => (
+        <div className="mt-7">
+          {/* Axis. Labels sit on their tick, and the tick itself drops to meet
+              the strip, so the year marks read as part of the same instrument. */}
+          <div aria-hidden="true" className="relative mb-1 h-4">
+            {ticks.map((year, index) => (
+              <span key={year}>
                 <span
-                  key={year}
                   className={classNames(
                     "chrome absolute top-0 text-muted",
-                    // The first tick sits on the axis line; centring it would
-                    // push the label back into the role column.
                     index > 0 && "-translate-x-1/2",
                   )}
                   style={{ left: `${positionOfYear(year)}%` }}
                 >
                   {year}
                 </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-[var(--gutter)] right-0 md:border-l md:border-rule"
-            >
-              {ticks.map((year) => (
-                <div
-                  key={year}
-                  className="absolute inset-y-0 w-px bg-rule"
+                <span
+                  className="absolute bottom-0 h-1 w-px bg-rule"
                   style={{ left: `${positionOfYear(year)}%` }}
                 />
-              ))}
-              <div
-                className="absolute inset-y-0 w-px"
-                style={{
-                  left: `${nowPosition}%`,
-                  backgroundImage:
-                    "repeating-linear-gradient(to bottom, var(--amber) 0 3px, transparent 3px 6px)",
-                }}
-              />
-            </div>
-
-            <ul className="relative border-y border-rule py-1">
-              {spans.map((span) => (
-                <SpanRow
-                  key={`${span.experience.title}-${span.start}-${span.end}`}
-                  span={span}
-                  domainStart={domainStart}
-                  domainMonths={domainMonths}
-                />
-              ))}
-            </ul>
+              </span>
+            ))}
+            {/* "now" is the axis telling you where the strip stops, not a
+                highlight — the right edge is this month for every technology,
+                so it is set in the same muted chrome as the years. */}
+            <span className="chrome absolute right-0 top-0 text-muted">now</span>
+            <span className="absolute bottom-0 right-0 h-1 w-px bg-rule" />
           </div>
 
-          <p className="chrome mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">
-            <span className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="inline-block h-[9px] w-6 bg-fg"
-              />
-              commercial
+          {/* One cell per month of the whole career, so the bar is the answer to
+              "when" and its position inside the row is the answer to "where in
+              the career" — same axis for every technology. It reads both ways:
+              pointing at a month raises the stint it belongs to, in the strip
+              and in the list at once, so "what was I doing in 2019" is as good
+              a starting point as a company name. */}
+          <div
+            className="grid gap-px border-y border-rule py-1.5"
+            style={{
+              gridTemplateColumns: `repeat(${monthCount}, minmax(0, 1fr))`,
+            }}
+            onMouseLeave={() => setHoveredSpan(null)}
+            role="img"
+            aria-label={`${technology}: ${spans
+              .map(
+                (span) =>
+                  `${formatMonthIndex(span.start)} to ${
+                    span.ongoing ? "now" : formatMonthIndex(span.end)
+                  }`,
+              )
+              .join(", ")}`}
+          >
+            {cells.map((cell, index) => {
+              const bar = barOf(cell);
+
+              return (
+                <span
+                  key={index}
+                  className={classNames(
+                    "flex items-center",
+                    cell.primaryOwner !== null && "cursor-pointer",
+                  )}
+                  style={{ height: ROW_HEIGHT }}
+                  onMouseEnter={() => setHoveredSpan(cell.primaryOwner)}
+                  onClick={() =>
+                    cell.primaryOwner !== null &&
+                    setPinnedSpan(
+                      pinnedSpan === cell.primaryOwner
+                        ? null
+                        : cell.primaryOwner,
+                    )
+                  }
+                >
+                  <span
+                    className="w-full transition-[height,background-color] duration-200 ease-out"
+                    style={{ height: bar.height, backgroundColor: bar.color }}
+                  />
+                </span>
+              );
+            })}
+          </div>
+
+          {/* The list is the chart's control panel, so it says so: what the
+              stints are, and — only once you are holding one — how to let go. */}
+          <div className="mt-3 flex items-baseline justify-between gap-4 border-b border-rule pb-1.5">
+            <span className="chrome text-muted">
+              {spans.length} stint{spans.length === 1 ? "" : "s"} · click to
+              isolate
             </span>
-            <span className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="inline-block h-[9px] w-6 border border-fg"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(45deg, var(--fg) 0 1px, transparent 1px 4px)",
-                }}
-              />
-              pet project
-            </span>
-            <span className="flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="inline-block h-[9px] w-6 bg-amber"
-              />
-              still in use
-            </span>
-          </p>
+            {pinnedSpan !== null && (
+              <button
+                type="button"
+                onClick={() => setPinnedSpan(null)}
+                className="chrome text-amber hover:text-fg"
+              >
+                clear ✕
+              </button>
+            )}
+          </div>
+
+          {/* The stints double as the legend: each marker is the exact bar its
+              months carry in the strip, so no separate key is needed. Each one
+              is also the control that isolates itself — hover to preview, click
+              to hold, Escape to let go. */}
+          {/* Columns are filled by the track, not by a reserved height: a
+              technology with two stints is two entries on one row, not two
+              entries in a 3.5rem box. The old column-wrap needed a floor to
+              know where to break, which meant every technology paid for the
+              tallest one. */}
+          <ul
+            className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(min(16rem,100%),1fr))] gap-x-2 gap-y-0.5"
+            onKeyDown={(event) =>
+              event.key === "Escape" && setPinnedSpan(null)
+            }
+          >
+            {spans.map((span, index) => {
+              const isPet =
+                span.experience.type === ExperienceType.PetProject;
+              const company = Array.isArray(span.experience.company)
+                ? span.experience.company.join(", ")
+                : span.experience.company;
+              // A pet project keeps a one-line pitch in `company`; its title is
+              // the name people would recognise. A job is the other way round.
+              const name = isPet ? span.experience.title : company;
+              const isPinned = pinnedSpan === index;
+              const isActive = activeSpan === index;
+
+              return (
+                <li key={`${span.experience.title}-${span.start}`}>
+                  <button
+                    type="button"
+                    aria-pressed={isPinned}
+                    onClick={() =>
+                      setPinnedSpan(isPinned ? null : index)
+                    }
+                    onMouseEnter={() => setHoveredSpan(index)}
+                    onMouseLeave={() => setHoveredSpan(null)}
+                    onFocus={() => setHoveredSpan(index)}
+                    onBlur={() => setHoveredSpan(null)}
+                    className={classNames(
+                      "flex w-full items-baseline gap-2 border-l-2 py-1 pl-2 pr-2 text-left transition-colors",
+                      // The pin keeps its rule even while another stint is
+                      // being previewed, so what you are holding is never in
+                      // doubt.
+                      isPinned ? "border-amber" : "border-transparent",
+                      isActive ? "bg-pane-2" : "hover:bg-pane",
+                    )}
+                  >
+                    {/* The marker is the stint's own bar, standing at the same
+                        height it stands at in the strip: reading one raises
+                        both. */}
+                    <span
+                      aria-hidden="true"
+                      className="flex w-[9px] shrink-0 translate-y-px items-end"
+                      style={{ height: 11 }}
+                    >
+                      <span
+                        className="w-full transition-[height,background-color] duration-200 ease-out"
+                        style={{
+                          height: isActive ? 11 : isPinned ? 9 : 7,
+                          backgroundColor: isActive
+                            ? READ_BAR[isPet ? "pet" : "work"].color
+                            : isPinned
+                              ? HELD_BAR.color
+                              : REST_BAR[isPet ? "pet" : "work"].color,
+                        }}
+                      />
+                    </span>
+                    {/* Name and dates stack: the company is what you scan for,
+                        the span is what you check once you have found it. Side
+                        by side they competed for the same line and the dates
+                        pushed long company names into a wrap of their own. */}
+                    <span className="min-w-0 flex-1">
+                      <span
+                        className={classNames(
+                          "block text-[13px] leading-5 transition-colors",
+                          isActive ? "text-amber" : "text-fg",
+                        )}
+                      >
+                        {name}
+                        {isPet && (
+                          <span className="chrome ml-2 text-muted">pet</span>
+                        )}
+                      </span>
+                      <span className="block font-mono text-[11px] leading-4 text-muted">
+                        {formatMonthIndex(span.start)} →{" "}
+                        {span.ongoing ? "now" : formatMonthIndex(span.end)}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       )}
     </div>
@@ -506,9 +652,14 @@ const AllStackComponent = () => {
           {/* The clip that makes the collapse possible; all of the chart's own
               spacing lives inside it, so it folds away with the chart. */}
           <div className="overflow-hidden">
-            <div className="mb-12 lg:max-h-[70vh] lg:overflow-y-auto lg:border-b lg:border-rule lg:pb-6 lg:pt-4">
+            <div className="mb-8 lg:max-h-[70vh] lg:overflow-y-auto lg:border-b lg:border-rule lg:pb-5 lg:pt-4">
               {chartTechnology && (
-                <TechnologyExperience technology={chartTechnology} />
+                // Keyed so switching technology starts the chart clean: a pin
+                // belongs to the stint list it was made in, not to the chart.
+                <TechnologyExperience
+                  key={chartTechnology}
+                  technology={chartTechnology}
+                />
               )}
             </div>
           </div>

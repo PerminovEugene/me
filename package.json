@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "cv:pdf": "node scripts/generate-cv-pdfs.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^15.1.6",
@@ -26,6 +27,7 @@
     "eslint": "^9",
     "eslint-config-next": "15.1.6",
     "postcss": "^8",
+    "puppeteer-core": "^25.4.0",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
   }

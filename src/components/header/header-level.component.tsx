@@ -25,7 +25,9 @@ export const HeaderLevel = ({
   const path = usePathname();
   const pathParts = path.split("/");
   const levelPath = pathParts[level];
-  const subHeaderConfig = headerConfig.find((item) => item.path === levelPath);
+  const ownsLevelPath = (item: HeaderConfigItem) =>
+    item.path === levelPath || !!item.matchPaths?.includes(levelPath);
+  const subHeaderConfig = headerConfig.find(ownsLevelPath);
 
   return (
     <div className="w-full">
@@ -34,13 +36,16 @@ export const HeaderLevel = ({
           <ul className="flex flex-col">
             {headerConfig.map((item) => {
               const isSelected =
-                item.path === levelPath || item.link === `/${levelPath}`;
+                ownsLevelPath(item) || item.link === `/${levelPath}`;
 
               return (
                 <li key={item.link}>
                   <Link
                     href={item.link}
-                    aria-current={isSelected ? "page" : undefined}
+                    // Selected marks the whole active branch, so only the row
+                    // that actually points at the open page announces itself
+                    // as the current one.
+                    aria-current={item.link === path ? "page" : undefined}
                     onClick={() => onSelected(item)}
                     className={classNames(
                       // Roomy enough to hit with a thumb in the drawer; back

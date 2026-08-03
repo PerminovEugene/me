@@ -82,6 +82,7 @@ const allExperience: AllExperience = [
       { technology: Technologies.Caddy },
       { technology: Technologies.Tempo },
       { technology: Technologies.Ollama },
+      { technology: Technologies.LLM },
       { technology: Technologies.RabbitMQ },
       { technology: Technologies.RAG },
       { technology: Technologies.Python },
@@ -422,6 +423,7 @@ const allExperience: AllExperience = [
       { technology: Technologies.Qdrant },
       { technology: Technologies.RAG },
       { technology: Technologies.Embeddings },
+      { technology: Technologies.LLM },
       { technology: Technologies.Ollama },
       { technology: Technologies.OpenAIAPI },
       { technology: Technologies.LangChain },
@@ -456,6 +458,7 @@ const allExperience: AllExperience = [
     stack: [
       { technology: Technologies.Rust },
       { technology: Technologies.Ollama },
+      { technology: Technologies.LLM },
       { technology: Technologies.REST },
     ],
     type: ExperienceType.PetProject,

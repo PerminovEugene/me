@@ -27,17 +27,19 @@ export const routes = {
   },
   career: {
     next: {
+      // The three CVs are versions of one document, so they are named by the
+      // reader they are written for, not by a revision number.
       cv: {
         link: "/career/CV",
-        text: "CV",
+        text: "Complete",
       },
       cvV2: {
         link: "/career/CV-v2",
-        text: "CV · Concise",
+        text: "Full-stack",
       },
       cvV3: {
         link: "/career/CV-v3",
-        text: "CV · AI Engineer",
+        text: "AI Engineer",
       },
       allStack: {
         link: "/career/all-stack",

@@ -6,6 +6,12 @@ import ContactsSubHeader from "../contacts/subheader/contacts-sub-header.compone
 
 export type HeaderConfigItem = {
   path?: string;
+  /**
+   * Extra path segments this row owns. A row that opens a pane of siblings
+   * — CV, whose versions all live at the same depth — stays selected while
+   * any one of them is the current page.
+   */
+  matchPaths?: string[];
   link: string;
   text: string;
   subHeaderComponent:
