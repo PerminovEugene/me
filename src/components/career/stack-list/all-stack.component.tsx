@@ -560,13 +560,59 @@ const techTypeColors: Record<TechType, string> = {
   [TechType.AI]: "text-purple-300",
 };
 
-/** Technologies bucketed by category, in the order the categories are declared. */
+/**
+ * Months behind each technology — the same sum the chart puts in its "Total"
+ * pane, so the order of the chips and the number that appears when you click
+ * one are the same fact told twice.
+ */
+const technologyMonths = (() => {
+  const months = new Map<Technologies, number>();
+
+  const walk = (list: Experience[]) => {
+    list.forEach((experience) => {
+      // A stack can name the same technology twice — the lists were written by
+      // hand and `...principles` overlaps what is spelled out above it. A stint
+      // counts once per technology, not once per mention, or the duplicates
+      // become years of experience nobody worked.
+      const stack = new Set(
+        experience.stack?.map(({ technology }) => technology),
+      );
+
+      stack.forEach((technology) => {
+        months.set(
+          technology,
+          (months.get(technology) ?? 0) + experience.months,
+        );
+      });
+
+      if (experience.items) {
+        walk(experience.items);
+      }
+    });
+  };
+
+  walk(allExperience);
+
+  return months;
+})();
+
+/**
+ * Technologies bucketed by category, in the order the categories are declared,
+ * and inside each bucket the most-used first. Declaration order was an accident
+ * of when a technology got typed into the enum; time spent is the thing a
+ * reader is actually ranking by, so the front of every row is the strongest
+ * claim it has. Equal time falls back to alphabetical — arbitrary, but stable.
+ */
 const groupedTechnologies = Object.values(TechType)
   .map((type) => ({
     type,
-    technologies: Object.values(Technologies).filter(
-      (technology) => technologyToType[technology] === type,
-    ),
+    technologies: Object.values(Technologies)
+      .filter((technology) => technologyToType[technology] === type)
+      .sort(
+        (a, b) =>
+          (technologyMonths.get(b) ?? 0) - (technologyMonths.get(a) ?? 0) ||
+          a.localeCompare(b),
+      ),
   }))
   .filter((group) => group.technologies.length > 0);
 
