@@ -1,3 +1,5 @@
+import { byNewest } from "./articles";
+
 export type SeriesPart = {
   title: string;
   /** Short form for the navigation pane, where a row is ~20 characters wide. */
@@ -53,4 +55,9 @@ const ragResearchSeries: SeriesData = {
   ],
 };
 
-export const series = [ragResearchSeries];
+/**
+ * Newest series first. The parts *inside* a series keep their written order —
+ * part 2 assumes part 1, so that sequence carries information and reversing it
+ * would break the argument.
+ */
+export const series = [ragResearchSeries].sort(byNewest);

@@ -56,7 +56,13 @@ body {
    Pane: the single structural device. One hairline rectangle with
    its label sitting on the top border, ncurses-style.
    --------------------------------------------------------------- */
-.pane {
+/* `:where` holds this at zero specificity. The block sits after
+   `@tailwind utilities`, so without it the `border` shorthand outranks every
+   equally-specific border-colour utility — `border-amber` on a selected pane
+   would silently do nothing, while `group-hover:border-teal` worked, because
+   the hover variant carries an extra class in its selector. The default is a
+   default; anything set on the element itself should beat it. */
+:where(.pane) {
   position: relative;
   border: 1px solid var(--rule);
   background: var(--pane);

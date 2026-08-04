@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
+import { FaThreads } from "react-icons/fa6";
 
 /**
  * The persistent bottom bar, borrowed from tmux: where you are on the left,
@@ -12,8 +13,9 @@ import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 // What each section offers, in the bar's own voice. Keyed by first path
 // segment; the CV pages get their action called out by full path.
 const hints: Record<string, string> = {
-  "": "four sections · pick one from the tree",
+  "": "five sections · pick one from the tree",
   career: "eleven years, laid out end to end",
+  learning: "what I'm working through · filter by tag",
   articles: "notes from the things I broke first",
   contacts: "the form reaches my inbox directly",
 };
@@ -66,6 +68,16 @@ const StatusBar = () => {
           >
             <FaLinkedinIn size={12} />
             <span className="hidden sm:inline">linkedin</span>
+          </a>
+          <a
+            href="https://www.threads.com/@taxem_tbma"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-full items-center gap-1.5 px-2 text-muted transition-colors hover:text-teal lg:px-0"
+            aria-label="Threads profile"
+          >
+            <FaThreads size={12} />
+            <span className="hidden sm:inline">threads</span>
           </a>
         </div>
       </div>

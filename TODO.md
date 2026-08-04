@@ -15,3 +15,5 @@
 - [ ] Add links to all stack
 - [ ] Add links to projects at all-stack page
 - [ ] Consider colors at skills section in CV
+- [ ] Replace placeholder entries in `learningItems` with the real list, and fix
+      the Estonian course dates + track goals (see `src/components/learning/SPEC.md`)

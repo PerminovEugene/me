@@ -1,24 +1,23 @@
 "use client";
 
 import React from "react";
-import { routes } from "@/routing/routing";
 import { HeaderLevel } from "@/components/header/header-level.component";
 import { HeaderConfig, HeaderConfigItem } from "@/components/header/config";
 import { Connector } from "@/components/header/design";
 import { LinkPane, PaneLink } from "@/components/header/link-pane.component";
 import { series } from "@/app/articles/series";
+import { articles } from "@/app/articles/articles";
 
-const { solidityGasOptimizationArticleData } = routes.articles.next;
-
-/** Written here, on the site. Mirrors what the articles index publishes. */
-export const articlesSubHeaderConfig: HeaderConfig = [
-  {
-    link: solidityGasOptimizationArticleData.link,
-    text: solidityGasOptimizationArticleData.text,
-    path: "solidity-gas-optimization-1",
-    subHeaderComponent: null,
-  },
-];
+/**
+ * Written here, on the site — built from the same newest-first list the index
+ * page renders, so the tree and the page can never fall out of order.
+ */
+export const articlesSubHeaderConfig: HeaderConfig = articles.map((article) => ({
+  link: article.link,
+  text: article.title,
+  path: article.link.split("/").pop(),
+  subHeaderComponent: null,
+}));
 
 /**
  * The series is a real sequence — part 2 assumes part 1 — so the parts are
@@ -42,7 +41,7 @@ const ArticlesSubHeader = ({
   <>
     <HeaderLevel
       headerConfig={articlesSubHeaderConfig}
-      text="Articles"
+      text="Blog"
       level={2}
       onSelected={onSelected}
     />

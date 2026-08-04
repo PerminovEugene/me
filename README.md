@@ -23,13 +23,17 @@ This website serves as a digital portfolio and blog to showcase my professional 
 - **Career**:
   - CV: My detailed résumé. 🚧 **Work in Progress**
   - All-Stack: Technologies I’ve used, their time of use, and how I’ve applied them.
-  - Articles: A log of things I’ve been learning or reading.
       <!-- - Pet Projects: Showcase of my personal and professional side projects. -->
       <!-- - Articles: Blog posts on programming, tech, and more. -->
     <!-- - **Hobbies**:
   - Music: Stories, playlists, and photos related to my musical journey.
   - Traveling: Blog posts and photos from my travels.
   - Healthy Lifestyle: Insights and stories about fitness and health. -->
+- **Learning**: What I’m working through and what I’ve finished — books,
+  courses, articles and videos, tagged and searchable. Config-driven; see
+  `src/components/learning/SPEC.md`.
+- **Blog**: Things I’ve written, here and on dev.to. Newest first. Still served
+  from `/articles` — the published URLs are already out in the world.
 - **Contacts**: Ways to get in touch with me.
 
 ## 🛠️ Tech Stack

@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import solidityGasOptimizationArticleData from './articles/solidity-gas-optimization-1/data';
+import { learningRoutes } from '@/components/learning/learning.lib';
 
 // Get all articles data to include in the sitemap
 const articles = [
@@ -30,6 +31,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/learning`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    },
+    // One entry per medium, from the same config that generates the pages.
+    ...learningRoutes.map((route) => ({
+      url: `${baseUrl}${route.link}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    })),
     {
       url: `${baseUrl}/contacts`,
       lastModified: new Date(),

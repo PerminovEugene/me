@@ -51,9 +51,16 @@ export const routes = {
       // },
     },
   },
+  // The four media under Learning are not spelled out here: they are derived
+  // from the media config in `src/components/learning/learning.data.ts`, so a
+  // new medium never needs a slug typed in two places.
+  learning: {
+    link: "/learning",
+    text: "Learning",
+  },
   articles: {
     link: "/articles",
-    text: "Articles",
+    text: "Blog",
     next: {
       solidityGasOptimizationArticleData: {
         link: "/articles/solidity-gas-optimization-1",

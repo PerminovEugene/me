@@ -40,6 +40,62 @@ const principles = [
   { technology: Technologies.DesignPatterns },
 ];
 
+/**
+ * The AI work itself — what the systems do, not what they were built with.
+ * Shared by every RAG build below, so it is written once.
+ */
+const appliedAi = [
+  { technology: Technologies.GenerativeAI },
+  { technology: Technologies.LLM },
+  { technology: Technologies.LLMAppDevelopment },
+  { technology: Technologies.RAG },
+  { technology: Technologies.AIAgents },
+  { technology: Technologies.AgenticWorkflows },
+  { technology: Technologies.PromptEngineering },
+  { technology: Technologies.ToolCalling },
+  { technology: Technologies.StructuredOutputs },
+  { technology: Technologies.MCP },
+  { technology: Technologies.LocalLLMInference },
+  { technology: Technologies.AiAssistedDev },
+];
+
+/** Retrieval every one of those builds needed to get an answer out at all. */
+const retrievalCore = [
+  { technology: Technologies.InformationRetrieval },
+  { technology: Technologies.Embeddings },
+  { technology: Technologies.VectorDatabases },
+  { technology: Technologies.VectorSearch },
+  { technology: Technologies.SemanticSearch },
+  { technology: Technologies.HybridSearch },
+  { technology: Technologies.RRF },
+  { technology: Technologies.ChunkingStrategies },
+  { technology: Technologies.SemanticChunking },
+];
+
+/**
+ * Ranking and measurement: the half of retrieval that only the projects with a
+ * lexical arm and a scored test set actually did.
+ */
+const retrievalRanking = [
+  { technology: Technologies.BM25 },
+  { technology: Technologies.Reranking },
+  { technology: Technologies.RetrievalEvaluation },
+  { technology: Technologies.RecallAtK },
+  { technology: Technologies.MRR },
+  { technology: Technologies.NDCG },
+];
+
+/**
+ * The tooling. LangGraph is not in here on purpose — it is named by the projects
+ * that orchestrate with it, which is not all of them.
+ */
+const aiTools = [
+  { technology: Technologies.OpenAIAPI },
+  { technology: Technologies.Ollama },
+  { technology: Technologies.LangChain },
+  { technology: Technologies.HuggingFace },
+];
+
 const allExperience: AllExperience = [
   {
     title: "Staff Engineer",
@@ -61,33 +117,44 @@ const allExperience: AllExperience = [
       { technology: Technologies.NodeJs },
       { technology: Technologies.TypeScript },
       { technology: Technologies.JavaScript },
+      { technology: Technologies.HTML5 },
+      { technology: Technologies.CSS3 },
+      { technology: Technologies.SQL },
       { technology: Technologies.Promtail },
       { technology: Technologies.Prometheus },
       { technology: Technologies.NodeExporter },
       { technology: Technologies.PostgresExporter },
       { technology: Technologies.PostgreSQL },
+      { technology: Technologies.Qdrant },
       { technology: Technologies.Docker },
       { technology: Technologies.DockerCompose },
       { technology: Technologies.NextJs },
       { technology: Technologies.NestJs },
+      { technology: Technologies.React },
       { technology: Technologies.Zustand },
+      { technology: Technologies.Tailwind },
       { technology: Technologies.Grafana },
       { technology: Technologies.Typeorm },
       { technology: Technologies.REST },
       { technology: Technologies.GitOps },
       { technology: Technologies.CICD },
+      { technology: Technologies.GithubActions },
       { technology: Technologies.ArgoCd },
       { technology: Technologies.Kubernetes },
       { technology: Technologies.Loki },
       { technology: Technologies.Caddy },
       { technology: Technologies.Tempo },
-      { technology: Technologies.Ollama },
-      { technology: Technologies.LLM },
       { technology: Technologies.RabbitMQ },
-      { technology: Technologies.RAG },
       { technology: Technologies.Python },
-      { technology: Technologies.MCP },
-      { technology: Technologies.AiAssistedDev },
+      ...appliedAi,
+      ...retrievalCore,
+      ...retrievalRanking,
+      ...aiTools,
+      { technology: Technologies.LangGraph },
+      { technology: Technologies.PaddleAPI },
+      { technology: Technologies.StripeAPI },
+      { technology: Technologies.Agile },
+      { technology: Technologies.Adaptability },
       { technology: Technologies.CriticalThinking },
       { technology: Technologies.TimeManagement },
       ...principles,
@@ -121,6 +188,7 @@ const allExperience: AllExperience = [
       { technology: Technologies.LoopBack3 },
       { technology: Technologies.LoopBack4 },
       { technology: Technologies.Docker },
+      { technology: Technologies.DockerCompose },
       { technology: Technologies.Microservices },
       { technology: Technologies.Debezium },
       { technology: Technologies.Datadog },
@@ -157,6 +225,7 @@ const allExperience: AllExperience = [
       { technology: Technologies.GithubActions },
       { technology: Technologies.ShopifyAPI },
       { technology: Technologies.Heroku },
+      { technology: Technologies.AiAssistedDev },
       ...principles,
     ],
     type: ExperienceType.Commercial,
@@ -235,10 +304,13 @@ const allExperience: AllExperience = [
       { technology: Technologies.GraphQL },
       { technology: Technologies.RubyOnRails },
       { technology: Technologies.CICD },
+      { technology: Technologies.GithubActions },
       { technology: Technologies.Docker },
+      { technology: Technologies.DockerCompose },
       { technology: Technologies.ApolloClient },
       { technology: Technologies.StripeAPI },
       { technology: Technologies.Ruby },
+      { technology: Technologies.Go },
       { technology: Technologies.SQL },
       { technology: Technologies.HTML5 },
       { technology: Technologies.JavaScript },
@@ -419,16 +491,13 @@ const allExperience: AllExperience = [
       { technology: Technologies.Dramatiq },
       { technology: Technologies.RabbitMQ },
       { technology: Technologies.PostgreSQL },
+      { technology: Technologies.SQL },
       { technology: Technologies.SQLAlchemy },
       { technology: Technologies.Qdrant },
-      { technology: Technologies.RAG },
-      { technology: Technologies.Embeddings },
-      { technology: Technologies.LLM },
-      { technology: Technologies.Ollama },
-      { technology: Technologies.OpenAIAPI },
-      { technology: Technologies.LangChain },
-      { technology: Technologies.LangGraph },
-      { technology: Technologies.MCP },
+      ...appliedAi,
+      ...retrievalCore,
+      ...retrievalRanking,
+      ...aiTools,
       { technology: Technologies.React },
       { technology: Technologies.Vite },
       { technology: Technologies.TypeScript },
@@ -436,7 +505,6 @@ const allExperience: AllExperience = [
       { technology: Technologies.Docker },
       { technology: Technologies.DockerCompose },
       { technology: Technologies.REST },
-      { technology: Technologies.AiAssistedDev },
       { technology: Technologies.CriticalThinking },
       { technology: Technologies.TimeManagement },
       ...principles,
@@ -457,9 +525,14 @@ const allExperience: AllExperience = [
     months: 1,
     stack: [
       { technology: Technologies.Rust },
-      { technology: Technologies.Ollama },
-      { technology: Technologies.LLM },
       { technology: Technologies.REST },
+      ...appliedAi,
+      // No lexical arm and no scored test set here, so no BM25, no reranking and
+      // no retrieval metrics — `retrievalRanking` is deliberately left out.
+      ...retrievalCore,
+      ...aiTools,
+      { technology: Technologies.LangGraph },
+      { technology: Technologies.Qdrant },
     ],
     type: ExperienceType.PetProject,
     visibleOnCv: true,

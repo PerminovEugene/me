@@ -2,14 +2,14 @@ import { metadataBase } from "../metadata";
 import { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
-import solidityGasOptimizationArticleData from "./solidity-gas-optimization-1/data";
 import { H1 } from "@/components/main/h1.component";
 import { Pane } from "@/components/header/design";
 import { series } from "./series";
+import { articles } from "./articles";
 
 export const metadata: Metadata = {
   ...metadataBase,
-  title: "Articles by Evgenii Perminov | AI/ML, RAG & Web Development",
+  title: "Blog by Evgenii Perminov | AI/ML, RAG & Web Development",
   description:
     "Read articles on RAG, embeddings, clustering, Solidity gas optimization and other tech topics by Evgenii Perminov, a senior software engineer.",
   keywords: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     ...(metadataBase.openGraph as any),
-    title: "Articles by Evgenii Perminov | AI/ML, RAG & Web Development",
+    title: "Blog by Evgenii Perminov | AI/ML, RAG & Web Development",
     description:
       "Read articles on RAG, embeddings, clustering, Solidity gas optimization and other tech topics by Evgenii Perminov.",
     url: "https://www.evgeniiperminov.dev/articles",
@@ -36,18 +36,10 @@ export const metadata: Metadata = {
   },
 };
 
-// Fine for now
-const articles = [
-  solidityGasOptimizationArticleData,
-  // howToCreatePetProjectsArticleData,
-
-  // Add more articles here
-];
-
 const ArticlesPage = () => {
   return (
     <div className="print:p-0">
-      <H1 text="Articles" />
+      <H1 text="Blog" />
 
       <p className="mb-10 max-w-2xl text-[15px] leading-relaxed text-muted">
         Notes on the things that cost me the most time to work out. Written up

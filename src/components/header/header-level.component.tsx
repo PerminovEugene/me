@@ -24,7 +24,9 @@ export const HeaderLevel = ({
 }) => {
   const path = usePathname();
   const pathParts = path.split("/");
-  const levelPath = pathParts[level];
+  // A URL that stops short of this level is the level's own index — the row
+  // that owns `""` (Learning → Search) rather than no row at all.
+  const levelPath = pathParts[level] ?? "";
   const ownsLevelPath = (item: HeaderConfigItem) =>
     item.path === levelPath || !!item.matchPaths?.includes(levelPath);
   const subHeaderConfig = headerConfig.find(ownsLevelPath);

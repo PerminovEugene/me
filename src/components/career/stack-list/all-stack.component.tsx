@@ -616,7 +616,9 @@ const techTypeColors: Record<TechType, string> = {
   [TechType.SoftSkills]: "text-lime-300",
   [TechType.Protocols]: "text-blue-300",
   [TechType.Principles]: "text-emerald-300",
-  [TechType.AI]: "text-purple-300",
+  [TechType.AppliedAI]: "text-purple-300",
+  [TechType.RetrievalEngineering]: "text-indigo-300",
+  [TechType.AITools]: "text-pink-300",
 };
 
 /**

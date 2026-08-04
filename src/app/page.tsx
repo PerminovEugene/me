@@ -25,7 +25,6 @@ const facts: [string, React.ReactNode][] = [
   ["uptime", "11 years in production"],
   ["stack", "TypeScript · Node.js · React · Python · PostgreSQL · Kubernetes"],
   ["shipping", "RAG pipelines, LLM tooling, event-driven services"],
-  ["learning", "AI / ML"],
   ["locale", "Tallinn, Estonia · remote"],
 ];
 
@@ -36,7 +35,7 @@ const destinations = [
     body: "Eleven years, role by role — plus every technology mapped to the places I actually used it.",
   },
   {
-    title: "Articles",
+    title: "Blog",
     href: routes.articles.link,
     body: "Things I learned the expensive way. RAG and embeddings research, and pet projects that survived contact with me.",
   },
@@ -46,6 +45,52 @@ const destinations = [
     body: "A form that lands in my inbox. No newsletter, no funnel, no follow-up sequence.",
   },
 ];
+
+/**
+ * The branch from the root pane down into the section panes: stem, crossbar,
+ * one drop per column. Built on the same grid as the panes below so the
+ * arrows stay centred on their columns at any width, and out of hairlines and
+ * glyphs so nothing skews.
+ *
+ * `columns` has to be the number of columns the grid actually has at this
+ * width, which is why the page renders one of these per breakpoint. A bar
+ * drawn over four columns while the panes sit in two points at the gutters
+ * between them — and a diagram that points at nothing is worse than no
+ * diagram. At one column there is nothing to span and the crossbar collapses
+ * to zero width on its own, leaving the plain stem and arrow.
+ */
+const Branch = ({ columns }: { columns: number }) => (
+  <div aria-hidden="true">
+    <div className="mx-auto h-6 w-px bg-rule" />
+    <div
+      className="grid gap-5"
+      style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+    >
+      {Array.from({ length: columns }, (_, index) => {
+        const isFirst = index === 0;
+        const isLast = index === columns - 1;
+
+        return (
+          <div key={index} className="relative h-8">
+            {/* Half-crossbars overhang into the 20px gap to meet mid-air. */}
+            <span
+              className={classNames(
+                "absolute top-0 h-px bg-rule",
+                isFirst && !isLast && "left-1/2 -right-2.5",
+                isLast && !isFirst && "-left-2.5 right-1/2",
+                !isFirst && !isLast && "-left-2.5 -right-2.5",
+              )}
+            />
+            <span className="absolute left-1/2 top-0 h-full w-px bg-rule" />
+            <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 font-mono text-[11px] leading-none text-rule">
+              ▼
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+);
 
 const HomePage = () => {
   return (
@@ -118,38 +163,19 @@ const HomePage = () => {
           </Pane>
         </div>
 
-        {/* Branch: stem, crossbar, three drops. Built on the same grid as the
-            panes below so the arrows stay centred on their columns at any
-            width, and out of hairlines and glyphs so nothing skews. */}
-        <div aria-hidden="true" className="hidden md:block">
-          <div className="mx-auto h-6 w-px bg-rule" />
-          <div className="grid grid-cols-3 gap-5">
-            {["left", "center", "right"].map((position) => (
-              <div key={position} className="relative h-8">
-                {/* Half-crossbars overhang into the 20px gap to meet mid-air. */}
-                <span
-                  className={classNames(
-                    "absolute top-0 h-px bg-rule",
-                    position === "left" && "left-1/2 -right-2.5",
-                    position === "center" && "-left-2.5 -right-2.5",
-                    position === "right" && "-left-2.5 right-1/2",
-                  )}
-                />
-                <span className="absolute left-1/2 top-0 h-full w-px bg-rule" />
-                <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 font-mono text-[11px] leading-none text-rule">
-                  ▼
-                </span>
-              </div>
-            ))}
-          </div>
+        {/* One branch per breakpoint, each matching the column count the
+            grid below has at that width: 1, then 2, then all four. */}
+        <div className="md:hidden">
+          <Branch columns={1} />
+        </div>
+        <div className="hidden md:block xl:hidden">
+          <Branch columns={2} />
+        </div>
+        <div className="hidden xl:block">
+          <Branch columns={destinations.length} />
         </div>
 
-        <div
-          aria-hidden="true"
-          className="mx-auto h-8 w-px bg-rule md:hidden"
-        />
-
-        <div className="grid gap-6 md:grid-cols-3 md:gap-5">
+        <div className="grid gap-6 md:grid-cols-2 md:gap-5 xl:grid-cols-3">
           {destinations.map((destination) => (
             <Link
               key={destination.href}

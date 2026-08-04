@@ -103,6 +103,7 @@ export enum Technologies {
 
   // 3rd-Party Integrations
   StripeAPI = "Stripe Api",
+  PaddleAPI = "Paddle API",
   EtsyAPI = "Etsy API",
   ShopifyAPI = "Shopify API",
   MagentoAPI = "Magento API",
@@ -128,17 +129,44 @@ export enum Technologies {
   GRPC = "gRPC",
   REST = "REST",
 
-  // AI
-  Ollama = "Ollama",
-  RAG = "RAG",
-  MCP = "MCP",
-  LLM = "LLM",
+  // Applied AI
+  GenerativeAI = "Generative AI",
+  LLM = "Large Language Models (LLMs)",
+  LLMAppDevelopment = "LLM Application Development",
+  RAG = "Retrieval-Augmented Generation (RAG)",
+  AIAgents = "AI Agents",
+  AgenticWorkflows = "Agentic Workflows",
+  PromptEngineering = "Prompt Engineering",
+  ToolCalling = "Tool Calling",
+  StructuredOutputs = "Structured Outputs",
+  MCP = "Model Context Protocol (MCP)",
+  LocalLLMInference = "Local LLM Inference",
+  AiAssistedDev = "AI-Augmented Software Development",
+
+  // Retrieval Engineering
+  InformationRetrieval = "Information Retrieval",
   Embeddings = "Embeddings",
+  VectorDatabases = "Vector Databases",
+  VectorSearch = "Vector Search",
+  SemanticSearch = "Semantic Search",
+  HybridSearch = "Hybrid Search",
+  BM25 = "BM25",
+  RRF = "Reciprocal Rank Fusion (RRF)",
+  Reranking = "Reranking",
+  ChunkingStrategies = "Chunking Strategies",
+  SemanticChunking = "Semantic Chunking",
+  RetrievalEvaluation = "Retrieval Evaluation",
+  RecallAtK = "Recall@K",
+  MRR = "MRR",
+  NDCG = "nDCG",
+
+  // AI tools
+  OpenAIAPI = "OpenAI API",
+  Ollama = "Ollama",
   LangChain = "LangChain",
   LangGraph = "LangGraph",
-  OpenAIAPI = "OpenAI API",
+  HuggingFace = "Hugging Face",
   // Claude = "Claude Code",
-  AiAssistedDev = "AI-assisted development",
 }
 
 export enum TechType {
@@ -154,7 +182,12 @@ export enum TechType {
   SoftSkills = "Soft Skills",
   Protocols = "Protocols",
   Principles = "Principle",
-  AI = "AI",
+  // What the AI work is, what makes retrieval work, and what it was built with:
+  // three claims that used to sit in one "AI" bucket, where a vector-search
+  // metric and an API key read as the same kind of skill.
+  AppliedAI = "Applied AI",
+  RetrievalEngineering = "Retrieval Engineering",
+  AITools = "AI tools",
 }
 
 export const technologyToType: { [key in Technologies]: TechType } = {
@@ -250,6 +283,7 @@ export const technologyToType: { [key in Technologies]: TechType } = {
 
   // 3rd-Party Integrations
   [Technologies.StripeAPI]: TechType.ThirdPartyIntegrations,
+  [Technologies.PaddleAPI]: TechType.ThirdPartyIntegrations,
   [Technologies.EtsyAPI]: TechType.ThirdPartyIntegrations,
   [Technologies.ShopifyAPI]: TechType.ThirdPartyIntegrations,
   [Technologies.MagentoAPI]: TechType.ThirdPartyIntegrations,
@@ -285,14 +319,41 @@ export const technologyToType: { [key in Technologies]: TechType } = {
   [Technologies.NodeExporter]: TechType.Infra,
   [Technologies.Tempo]: TechType.Infra,
 
-  // AI
-  [Technologies.Ollama]: TechType.AI,
-  [Technologies.RAG]: TechType.AI,
-  [Technologies.AiAssistedDev]: TechType.AI,
-  [Technologies.MCP]: TechType.AI,
-  [Technologies.Embeddings]: TechType.AI,
-  [Technologies.LangChain]: TechType.AI,
-  [Technologies.LangGraph]: TechType.AI,
-  [Technologies.OpenAIAPI]: TechType.AI,
-  [Technologies.LLM]: TechType.AI,
+  // Applied AI
+  [Technologies.GenerativeAI]: TechType.AppliedAI,
+  [Technologies.LLM]: TechType.AppliedAI,
+  [Technologies.LLMAppDevelopment]: TechType.AppliedAI,
+  [Technologies.RAG]: TechType.AppliedAI,
+  [Technologies.AIAgents]: TechType.AppliedAI,
+  [Technologies.AgenticWorkflows]: TechType.AppliedAI,
+  [Technologies.PromptEngineering]: TechType.AppliedAI,
+  [Technologies.ToolCalling]: TechType.AppliedAI,
+  [Technologies.StructuredOutputs]: TechType.AppliedAI,
+  [Technologies.MCP]: TechType.AppliedAI,
+  [Technologies.LocalLLMInference]: TechType.AppliedAI,
+  [Technologies.AiAssistedDev]: TechType.AppliedAI,
+
+  // Retrieval Engineering
+  [Technologies.InformationRetrieval]: TechType.RetrievalEngineering,
+  [Technologies.Embeddings]: TechType.RetrievalEngineering,
+  [Technologies.VectorDatabases]: TechType.RetrievalEngineering,
+  [Technologies.VectorSearch]: TechType.RetrievalEngineering,
+  [Technologies.SemanticSearch]: TechType.RetrievalEngineering,
+  [Technologies.HybridSearch]: TechType.RetrievalEngineering,
+  [Technologies.BM25]: TechType.RetrievalEngineering,
+  [Technologies.RRF]: TechType.RetrievalEngineering,
+  [Technologies.Reranking]: TechType.RetrievalEngineering,
+  [Technologies.ChunkingStrategies]: TechType.RetrievalEngineering,
+  [Technologies.SemanticChunking]: TechType.RetrievalEngineering,
+  [Technologies.RetrievalEvaluation]: TechType.RetrievalEngineering,
+  [Technologies.RecallAtK]: TechType.RetrievalEngineering,
+  [Technologies.MRR]: TechType.RetrievalEngineering,
+  [Technologies.NDCG]: TechType.RetrievalEngineering,
+
+  // AI tools
+  [Technologies.OpenAIAPI]: TechType.AITools,
+  [Technologies.Ollama]: TechType.AITools,
+  [Technologies.LangChain]: TechType.AITools,
+  [Technologies.LangGraph]: TechType.AITools,
+  [Technologies.HuggingFace]: TechType.AITools,
 };
