@@ -93,6 +93,9 @@ track, and per the SPEC that is deliberate.
 
 ## Finish, drop, or update an item
 
+**Use the `update-learning-progress` skill** — it covers starting, bumping,
+finishing and dropping in detail. The short version:
+
 - **Finished** — set `endDate`, flip `status` to `Status.Done`. The duration, the
   track stats, the status counts and every readout follow automatically.
 - **Abandoned** — `Status.Dropped`, set `endDate`, and add a `note` saying why.

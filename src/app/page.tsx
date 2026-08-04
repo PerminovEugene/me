@@ -40,6 +40,11 @@ const destinations = [
     body: "Things I learned the expensive way. RAG and embeddings research, and pet projects that survived contact with me.",
   },
   {
+    title: "Learning",
+    href: routes.learning.link,
+    body: "The books, courses, articles and videos I'm working through — what's in progress, what's finished, what I dropped.",
+  },
+  {
     title: "Contacts",
     href: routes.contacts.link,
     body: "A form that lands in my inbox. No newsletter, no funnel, no follow-up sequence.",
@@ -175,7 +180,7 @@ const HomePage = () => {
           <Branch columns={destinations.length} />
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 md:gap-5 xl:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 md:gap-5 xl:grid-cols-4">
           {destinations.map((destination) => (
             <Link
               key={destination.href}

@@ -85,6 +85,7 @@ export const learningItems: LearningItem[] = [
     language: Language.English,
     link: "https://www.youtube.com/playlist?list=PLoROMvodv4rOCXd21gf0CF4xr35yINeOy",
     progress: { done: 1, total: 9 },
+    track: "ai-engineering",
     tags: ["llm", "ai", "transformer"],
   },
   {
@@ -95,6 +96,7 @@ export const learningItems: LearningItem[] = [
     language: Language.English,
     link: "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
     progress: { done: 1, total: 10 },
+    track: "ai-engineering",
     tags: ["llm", "ai", "transformer"],
   },
   {
