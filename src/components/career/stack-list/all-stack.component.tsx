@@ -658,24 +658,39 @@ const technologyMonths = (() => {
 })();
 
 /**
- * Technologies bucketed by category, in the order the categories are declared,
- * and inside each bucket the most-used first. Declaration order was an accident
- * of when a technology got typed into the enum; time spent is the thing a
- * reader is actually ranking by, so the front of every row is the strongest
- * claim it has. Equal time falls back to alphabetical — arbitrary, but stable.
+ * The order the categories are read in. The AI buckets lead: they are the work
+ * this page exists to argue for, and they were last in the enum only because
+ * they were typed in last. Everything after them keeps its declaration order.
  */
-const groupedTechnologies = Object.values(TechType)
-  .map((type) => ({
-    type,
-    technologies: Object.values(Technologies)
-      .filter((technology) => technologyToType[technology] === type)
-      .sort(
-        (a, b) =>
-          (technologyMonths.get(b) ?? 0) - (technologyMonths.get(a) ?? 0) ||
-          a.localeCompare(b),
-      ),
-  }))
-  .filter((group) => group.technologies.length > 0);
+const GROUP_ORDER: TechType[] = [
+  TechType.AppliedAI,
+  TechType.RetrievalEngineering,
+  TechType.AITools,
+  ...Object.values(TechType).filter(
+    (type) =>
+      type !== TechType.AppliedAI &&
+      type !== TechType.RetrievalEngineering &&
+      type !== TechType.AITools,
+  ),
+];
+
+/**
+ * Technologies bucketed by category, in `GROUP_ORDER`, and inside each bucket
+ * the most-used first. Declaration order was an accident of when a technology
+ * got typed into the enum; time spent is the thing a reader is actually ranking
+ * by, so the front of every row is the strongest claim it has. Equal time falls
+ * back to alphabetical — arbitrary, but stable.
+ */
+const groupedTechnologies = GROUP_ORDER.map((type) => ({
+  type,
+  technologies: Object.values(Technologies)
+    .filter((technology) => technologyToType[technology] === type)
+    .sort(
+      (a, b) =>
+        (technologyMonths.get(b) ?? 0) - (technologyMonths.get(a) ?? 0) ||
+        a.localeCompare(b),
+    ),
+})).filter((group) => group.technologies.length > 0);
 
 /** Long enough to read as a movement, short enough not to be a wait. */
 const CHART_TRANSITION_MS = 260;

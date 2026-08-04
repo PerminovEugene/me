@@ -39,7 +39,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 const Stack = ({ items, muted }: { items: string[]; muted?: boolean }) =>
   showEntryStacks ? (
     <p
-      className={`mt-1 font-mono text-[10.5px] leading-snug ${
+      className={`mt-2 font-mono text-[10.5px] leading-snug ${
         muted ? "text-slate-500" : "text-slate-600"
       }`}
     >

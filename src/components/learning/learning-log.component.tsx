@@ -185,7 +185,7 @@ const LearningLog = ({
         </section>
       )}
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch sm:justify-between">
         <div className="w-full max-w-sm">
           <label htmlFor="learning-search" className="chrome block text-muted">
             Search
@@ -220,26 +220,41 @@ const LearningLog = ({
         </div>
 
         {/* The header a resource list carries: what is on screen, broken down
-            by the same statuses the rows below are sorted into. */}
-        <p className="chrome flex flex-wrap items-baseline text-muted">
-          <span>
-            {hasFilter
-              ? `${matched.items.length} of ${items.length}`
-              : `${items.length} item${items.length === 1 ? "" : "s"}`}
+            by the same statuses the rows below are sorted into.
+
+            It mirrors the search block's structure — an invisible label line,
+            then a box that takes the rest of the row — so the tally lands on
+            the field's centre line instead of hanging off its bottom edge, and
+            stays there whatever the field's height turns out to be. */}
+        <div className="flex flex-col">
+          <span
+            aria-hidden="true"
+            className="chrome hidden sm:invisible sm:block"
+          >
+            Search
           </span>
-          {counts.map(({ status, count }) => (
-            <span key={status}>
-              <span className="px-2 text-rule">│</span>
-              <span
-                className={
-                  status === Status.Running ? "text-amber" : "text-muted"
-                }
-              >
-                {count} {statusLabel[status]}
+          <div className="flex items-center sm:mt-1.5 sm:flex-1">
+            <p className="chrome flex flex-wrap items-baseline text-muted">
+              <span>
+                {hasFilter
+                  ? `${matched.items.length} of ${items.length}`
+                  : `${items.length} item${items.length === 1 ? "" : "s"}`}
               </span>
-            </span>
-          ))}
-        </p>
+              {counts.map(({ status, count }) => (
+                <span key={status}>
+                  <span className="px-2 text-rule">│</span>
+                  <span
+                    className={
+                      status === Status.Running ? "text-amber" : "text-muted"
+                    }
+                  >
+                    {count} {statusLabel[status]}
+                  </span>
+                </span>
+              ))}
+            </p>
+          </div>
+        </div>
       </div>
 
       {allTags.length > 0 && (

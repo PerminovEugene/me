@@ -2,8 +2,8 @@
 //
 // Positioning differences vs v2:
 //  - Leads with AI/retrieval work, not "full-stack".
-//  - Clairbytes OÜ is stated as the author's own company (Founder & Principal
-//    Engineer) instead of an ambiguous "Staff Engineer" title.
+//  - Clairbytes OÜ carries a "Founder & Principal Engineer" title instead of an
+//    ambiguous "Staff Engineer" one.
 //  - Adds a "Selected Work" section above Experience so the strongest signal
 //    (Embeddorium) lands in the top third of page one.
 //
@@ -67,7 +67,7 @@ export const cvData = {
   },
 
   name: "Evgenii Perminov",
-  title: "Staff AI / Backend Engineer",
+  title: "Staff AI / Full-stack Engineer",
   tagline:
     "RAG & retrieval systems · LLM integration · Distributed backends at scale",
 
@@ -130,7 +130,7 @@ export const cvData = {
       tagline: "Open-source, local-first retrieval-engineering workbench",
       link: "https://github.com/PerminovEugene/Embeddorium",
       linkLabel: "github.com/PerminovEugene/Embeddorium",
-      meta: "2026 · Open source (Apache-2.0)",
+      meta: "2026",
       bullets: [
         "Built a platform for designing, inspecting and comparing RAG pipelines: every intermediate artifact of an ingestion run — parsed source, filtered document, chunk, embedding — is preserved and inspectable, so retrieval quality can be debugged instead of guessed at.",
         "Implemented hybrid retrieval over Qdrant — dense vector search plus BM25 keyword search, combined through RRF, DBSF, weighted and union fusion, then reranked.",
@@ -175,7 +175,7 @@ export const cvData = {
     {
       role: "Founder & Principal Engineer",
       company: "Clairbytes OÜ",
-      note: "own company · offer-inspector.com",
+      note: "offer-inspector.com",
       link: "https://offer-inspector.com/",
       location: "Tallinn, Estonia · Remote",
       period: "May 2025 — Present",
