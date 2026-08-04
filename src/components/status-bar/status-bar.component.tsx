@@ -1,12 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 
 /**
  * The persistent bottom bar, borrowed from tmux: where you are on the left,
- * what you can do here in the middle, local time on the right.
+ * what you can do here in the middle, where to find me on the right.
  * It replaces the footer — a status line is a footer that earns its keep.
  */
 
@@ -31,33 +30,6 @@ const pathHints: Record<string, string> = {
 const toShellPath = (pathname: string) => {
   if (pathname === "/") return "~";
   return "~" + pathname.toLowerCase();
-};
-
-const Clock = () => {
-  // Rendered client-side only: the server has no idea what time it is in
-  // Tallinn, and a mismatch here would be a hydration error.
-  const [time, setTime] = useState<string | null>(null);
-
-  useEffect(() => {
-    const tick = () =>
-      setTime(
-        new Intl.DateTimeFormat("en-GB", {
-          hour: "2-digit",
-          minute: "2-digit",
-          timeZone: "Europe/Tallinn",
-        }).format(new Date())
-      );
-
-    tick();
-    const id = setInterval(tick, 10_000);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <span className="tabular-nums text-muted">
-      TLL {time ?? "--:--"} <span className="cursor-block" />
-    </span>
-  );
 };
 
 const StatusBar = () => {
@@ -95,7 +67,6 @@ const StatusBar = () => {
             <FaLinkedinIn size={12} />
             <span className="hidden sm:inline">linkedin</span>
           </a>
-          <Clock />
         </div>
       </div>
     </footer>
