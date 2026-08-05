@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 /**
  * Renders each CV page to a PDF — the scripted equivalent of opening the page
  * and hitting Print.
@@ -8,7 +9,9 @@
  * the document and one sheet becomes one page.
  *
  * Usage:
+ *   npm run cv:pdf
  *   node scripts/generate-cv-pdfs.mjs [outDir]
+ *   ./scripts/generate-cv-pdfs.mjs [outDir]
  *
  * Env:
  *   CV_PDF_BASE_URL   server to render from (default http://localhost:3000).

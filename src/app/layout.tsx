@@ -76,12 +76,12 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    }
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   alternates: {
-    canonical: 'https://www.evgeniiperminov.dev',
+    canonical: "https://www.evgeniiperminov.dev",
   },
 };
 
@@ -129,12 +129,12 @@ export default function RootLayout({
               "Machine Learning",
               "Retrieval-Augmented Generation",
               "Embeddings",
-              "Vector Search"
+              "Vector Search",
             ],
             sameAs: [
-              "https://github.com/Eugene-Lek",
-              "https://www.linkedin.com/in/eugene-lek"
-            ]
+              "https://github.com/PerminovEugene",
+              "https://linkedin.com/in/Eugene-Perminov",
+            ],
           })}
         </Script>
       </head>

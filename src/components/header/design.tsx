@@ -8,15 +8,27 @@ import { ReactNode } from "react";
  */
 export const Pane = ({
   title,
+  meta,
   children,
   className = "",
 }: {
   title: string;
+  /**
+   * Optional second label, notched into the top border on the right — where a
+   * TUI puts the thing it is looking at (a file name, a host) as opposed to
+   * what the pane is. Hidden on narrow panes so the two never collide.
+   */
+  meta?: string;
   children: ReactNode;
   className?: string;
 }) => (
   <div className={`pane ${className}`}>
     <span className="pane-title">{title}</span>
+    {meta && (
+      <span className="pane-title pane-title--right hidden sm:block">
+        {meta}
+      </span>
+    )}
     {children}
   </div>
 );
@@ -63,12 +75,7 @@ export const ElbowConnector = () => (
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path
-        d="M2 2 H34 V32"
-        stroke="var(--rule)"
-        strokeWidth="1"
-        fill="none"
-      />
+      <path d="M2 2 H34 V32" stroke="var(--rule)" strokeWidth="1" fill="none" />
       <polygon points="34,40 30,32 38,32" fill="var(--rule)" />
     </svg>
   </div>

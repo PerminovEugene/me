@@ -1,40 +1,65 @@
-import { H1 } from "@/components/main/h1.component";
-import { metadataBase } from "../../metadata";
 import { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { metadataBase } from "../../metadata";
+import { H1 } from "@/components/main/h1.component";
+import { Pane } from "@/components/header/design";
+import MailDrift from "@/components/contacts/mail-drift.component";
+import { routes } from "@/routing/routing";
 
 export const metadata: Metadata = {
   ...metadataBase,
   title: "Evgenii Perminov: Thanks for contacting me!",
 };
 
+/**
+ * The last line of the session, given a page. It is a receipt, so it is the
+ * same shape as the log that produced it — the same drift behind it, the same
+ * response code, and the facts as the key/value rows a mail log would print.
+ */
+const receipt: [string, string][] = [
+  ["status", "accepted for delivery"],
+  ["to", "perminov.eugene@gmail.com"],
+  ["reply", "within a day, from Tallinn"],
+];
+
 const ThankYouPage = () => {
   return (
-    <div className="flex flex-col items-center justify-center p-6 bg-[#101827] text-white">
-      {/* Card Container */}
-      <div className="bg-[#1A2332] p-8 rounded-lg shadow-lg w-full max-w-md border border-gray-700 text-center">
-        <H1 text="Thank you for reaching out! 🎉" />
+    <div className="relative isolate">
+      <MailDrift />
 
-        <p className="text-gray-300 mb-4">
-          I&apos;ll get back to you as soon as possible.
+      <H1 text="Message sent" />
+
+      <Pane
+        title="Delivery receipt"
+        meta="250 2.0.0"
+        className="paint max-w-xl px-5 pb-5 pt-7"
+      >
+        <dl className="flex flex-col gap-2 font-mono text-[13px] leading-relaxed">
+          {receipt.map(([key, value]) => (
+            <div
+              key={key}
+              className="flex flex-col gap-x-4 sm:flex-row sm:items-baseline"
+            >
+              <dt className="text-muted sm:w-20 sm:shrink-0">{key}</dt>
+              <dd className="min-w-0 break-words text-fg">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="my-5 h-px w-full bg-rule" />
+
+        <p className="mb-5 text-[15px] leading-relaxed text-muted">
+          It is in my inbox now. No confirmation email, no follow-up sequence —
+          the next thing you hear from me is an actual reply.
         </p>
-        <Image
-          src="/files/design/cat-with-mail.webp"
-          alt="Thank you for contacting me"
-          className="rounded-lg shadow-md mx-auto max-w-full mt-4"
-          width={400}
-          height={400}
-        />
 
-        {/* Back to Home Button */}
         <Link
-          href="/"
-          className="mt-6 inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-300"
+          href={routes.main.link}
+          className="inline-flex min-h-[44px] items-center justify-center border border-teal bg-pane-2 px-4 py-2.5 font-mono text-[13px] text-teal transition-colors hover:bg-teal hover:text-bg"
         >
-          Return Home
+          ← Back to home
         </Link>
-      </div>
+      </Pane>
     </div>
   );
 };

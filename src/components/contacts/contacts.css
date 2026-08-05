@@ -1,0 +1,176 @@
+/*
+  Contacts-only motion. Scoped to this component the way the accordion keeps
+  its own transition, so the design system's globals stay the design system.
+
+  Two things move on this page and both of them are the subject: mail in
+  flight behind the panes, and the transfer log printing a line whenever the
+  form actually changes state. Nothing else animates.
+*/
+
+/* ---------------------------------------------------------------
+   The drift: envelopes drawn out of box characters, rising the way
+   lines scroll off the top of a `tail -f`. Fixed to the viewport and
+   pinned behind the page's own stacking context, so the opaque panes
+   occlude it and it only ever shows in the margins and gutters.
+   --------------------------------------------------------------- */
+.mail-drift {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--rule);
+  /* Thin the field out at both ends: mail arrives from off-screen and
+     leaves the same way, rather than popping at the viewport edge. */
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    #000 14%,
+    #000 68%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    #000 14%,
+    #000 68%,
+    transparent 100%
+  );
+}
+
+.mail-drift pre {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  margin: 0;
+  font-family: var(--font-jb-mono), ui-monospace, monospace;
+  font-size: var(--s);
+  line-height: 1.05;
+  white-space: pre;
+  opacity: 0;
+  animation: mail-rise var(--d) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+@keyframes mail-rise {
+  0% {
+    transform: translate3d(0, 108vh, 0);
+    opacity: 0;
+  }
+  14% {
+    opacity: var(--o);
+  }
+  84% {
+    opacity: var(--o);
+  }
+  100% {
+    transform: translate3d(0, -32vh, 0);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------
+   The transfer log.
+   --------------------------------------------------------------- */
+/* A line is printed when something happened, so it arrives the way a line
+   arrives in a terminal: at once, from below. Not typed out character by
+   character — the log is a readout, not a performance. */
+.log-line {
+  animation: log-line 0.18s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+
+@keyframes log-line {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Terminal scrollbar: a hairline in the rule colour, nothing else. */
+.log-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.log-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.log-scroll::-webkit-scrollbar-thumb {
+  background: var(--rule);
+}
+
+.log-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------
+   The edge between the panes carries traffic while the POST is open:
+   one teal cell walks from the form to the log. Horizontal on wide
+   screens, vertical once the panes stack — same as the arrowhead.
+   --------------------------------------------------------------- */
+.wire-cell {
+  animation: wire-x 0.9s linear infinite;
+}
+
+.wire-cell--down {
+  animation-name: wire-y;
+}
+
+@keyframes wire-x {
+  0% {
+    transform: translate3d(-14px, 0, 0);
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(14px, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes wire-y {
+  0% {
+    transform: translate3d(0, -12px, 0);
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 12px, 0);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Reduced motion: the drift stops but does not disappear — each
+   envelope holds the resting position it was given, so the page keeps
+   its texture and loses only the movement.
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .mail-drift pre {
+    animation: none;
+    opacity: var(--o);
+    transform: translate3d(0, var(--rest), 0);
+  }
+
+  .log-line,
+  .wire-cell {
+    animation: none;
+  }
+}
+
+@media print {
+  .mail-drift {
+    display: none;
+  }
+}

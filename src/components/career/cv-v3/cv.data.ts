@@ -67,7 +67,7 @@ export const cvData = {
   },
 
   name: "Evgenii Perminov",
-  title: "Staff AI / Full-stack Engineer",
+  title: "Staff Full-stack Engineer · AI Systems",
   tagline:
     "RAG & retrieval systems · LLM integration · Distributed backends at scale",
 
@@ -318,7 +318,7 @@ export const cvData = {
     {
       group: "Backend",
       items:
-        "Node.js · TypeScript · Python · Nest.js · Express · FastAPI · REST · GraphQL · gRPC · WebSockets · Microservices · Event-driven architecture · Transactional outbox · Domain modelling",
+        "Node.js · TypeScript · Python · Nest.js · Express · FastAPI · REST · GraphQL · gRPC · WebSockets · Microservices · Event-driven architecture",
     },
     {
       group: "Data & Messaging",
@@ -338,7 +338,7 @@ export const cvData = {
     {
       group: "Ways of working",
       items:
-        "SOLID & design patterns · Technical investigation & estimation · Cross-team epic planning",
+        "SOLID & design patterns · Technical investigation & estimation",
     },
   ] as CvSkillGroup[],
 
