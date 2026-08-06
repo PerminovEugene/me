@@ -129,12 +129,21 @@ const RoleProject = ({ project }: { project: CvRoleProject }) => (
   </div>
 );
 
-const Role = ({ item, last }: { item: CvExperience; last: boolean }) => (
+const Role = ({
+  item,
+  last,
+  continuesOnNextSheet = false,
+}: {
+  item: CvExperience;
+  last: boolean;
+  /** Keeps the timeline visible when a page break separates consecutive roles. */
+  continuesOnNextSheet?: boolean;
+}) => (
   <article className={`cv-entry relative pl-7 ${last ? "" : "pb-[22px]"}`}>
     {/* Decoration only: the spine and its node carry no text, are hidden from
         assistive tech, and never appear in extracted PDF text. The node is
         filled solid on the current role and hollow on everything before it. */}
-    {!last && (
+    {(!last || continuesOnNextSheet) && (
       <span
         aria-hidden
         className="absolute bottom-0 left-[5px] top-[7px] w-[2px] bg-slate-300"
@@ -280,6 +289,9 @@ const CvV2 = () => {
               key={item.company}
               item={item}
               last={i === rolesOnSheetOne.length - 1}
+              continuesOnNextSheet={
+                i === rolesOnSheetOne.length - 1 && rolesOnSheetTwo.length > 0
+              }
             />
           ))}
         </section>
