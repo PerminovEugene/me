@@ -138,24 +138,14 @@ const allExperience: AllExperience = [
         link: "https://github.com/PerminovEugene/Embeddorium",
         note: "open source",
         bullets: [
-          "Built a distributed ingestion pipeline with Dramatiq, RabbitMQ, PostgreSQL outbox events, idempotent jobs and bounded retries.",
-          "Separated canonical datasets from indexing pipelines, allowing the same corpus to be tested with different chunkers and embedding models while keeping experiment configurations reproducible.",
-          "Implemented dense, BM25 and hybrid retrieval with RRF, DBSF, weighted score fusion and optional cross-encoder reranking.",
-          "Built a chunker-independent evaluation system using document character spans, with Recall@K, MRR, nDCG, Hit Rate and Passage Coverage metrics.",
-          "Added auto-discovered plugins for parsers, chunkers, fetchers, filters and model providers.",
-          "Built an MCP server exposing dataset ingestion, indexing, search and evaluation workflows to AI agents.",
+          "Built an actor-based RAG workbench with UI and MCP for AI agents.",
+          "Added retrieval evaluation and interactive vector visualization.",
+          "Selectable dense/BM25/hybrid search, reranking and fusion.",
         ],
-        // One of six prints, and it is the pipeline: the rest of the story is
-        // on /career/ai-engineer, where Embeddorium is the headline project.
-        //
-        // Sheet one of this CV is the tightest of the three - a 467px-wide
-        // experience column against a skills column with 400px of unused
-        // space - and it was already past the paper edge before any of these
-        // bullets arrived. Measured at 96% of the sheet with this limit and
-        // three on Offer Inspector above; two more bullets anywhere in this
-        // role clip. The real fix is a wider experience column, not fewer
-        // facts.
-        cvBulletLimit: 1,
+        // These three pitches are intentionally one line each: together they
+        // take roughly the same sheet height as the previous three-line
+        // pipeline bullet while telling the complete product story.
+        cvBulletLimit: 3,
       },
     ],
     responsibilities: [],
@@ -221,7 +211,7 @@ const allExperience: AllExperience = [
       "Delivered cross-team features including API gateway, webhooks, sales orders, and inventory planner.",
       "Improved manufacturing planning logic, significantly reducing calculation time and errors.",
       "Led and participated in technical investigations, estimations, and epic planning.",
-      "Enhanced database schemas and queries to improve performance across key services.",
+      // "Enhanced database schemas and queries to improve performance across key services.",
       "Improved CI/CD pipelines with faster tests and more reliable deployments.",
     ],
     months: calculateMonths("August 2021", "September 2024"),

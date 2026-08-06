@@ -12,7 +12,7 @@ const BaseInfo = () => {
       <h1 className="mb-1 px-2 pt-2 text-4xl font-bold text-black">
         Evgenii Perminov
       </h1>
-      <p className="mb-2 text-lg font-bold text-black">
+      <p className="mb-2 text-lg font-bold text-green-600">
         Principal Software Engineer
       </p>
       {/* Three columns of contacts. Each may shrink, so the long profile URLs
