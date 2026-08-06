@@ -32,33 +32,37 @@ const cvFile = (file: string) => {
 
 const { cv, cvV2, cvV3 } = routes.career.next;
 
-export const cvVersionPaths = ["CV", "CV-v2", "CV-v3"];
+export const cvVersionPaths = [
+  "hand-crafted",
+  "full-stack-engineer",
+  "ai-engineer",
+];
 
 export const cvVersionsConfig: HeaderConfig = [
   {
     link: cv.link,
     text: cv.text,
-    path: "CV",
+    path: "hand-crafted",
     subHeaderComponent: cvFile("CV_Evgenii_Perminov_Complete.pdf"),
   },
   {
     link: cvV2.link,
     text: cvV2.text,
-    path: "CV-v2",
+    path: "full-stack-engineer",
     subHeaderComponent: cvFile("CV_Evgenii_Perminov_Full_Stack.pdf"),
   },
   {
     link: cvV3.link,
     text: cvV3.text,
-    path: "CV-v3",
+    path: "ai-engineer",
     subHeaderComponent: cvFile("CV_Evgenii_Perminov_AI_Engineer.pdf"),
   },
 ];
 
 /**
  * The versions pane. It sits at the same tree depth as the Career pane above
- * it — the versions differ in the same path segment (`/career/CV-v2`), so it
- * reads the same segment its parent row does.
+ * it — the versions differ in the same path segment (`/career/ai-engineer`),
+ * so it reads the same segment its parent row does.
  */
 const CvVersionsSubHeader = ({
   onSelected,

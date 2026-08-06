@@ -4,7 +4,15 @@ import { Experience, ExperienceProject } from "./experience.types";
 
 const onlyYear = (date: string) => date.split(" ")[1];
 
+/**
+ * The employer's name, linked only when the company actually has somewhere to
+ * point at. Without a link it stays black text: a blue underlined name that
+ * leads nowhere reads as a broken link, not as a company.
+ */
 const CompanyLink = ({ experience }: { experience: Experience }) => {
+  if (!experience.link) {
+    return <h4 className="font-semibold">{experience.company}</h4>;
+  }
   return (
     <h4 className="font-semibold text-blue-500 hover:underline">
       <a target="_blank" href={experience.link as string}>
@@ -14,7 +22,14 @@ const CompanyLink = ({ experience }: { experience: Experience }) => {
   );
 };
 
-const ProjectName = ({ project }: { project: ExperienceProject }) => (
+const ProjectName = ({
+  project,
+  noteClassName = "",
+}: {
+  project: ExperienceProject;
+  /** Lets a block keep its note at line size while the name grows. */
+  noteClassName?: string;
+}) => (
   <>
     <a
       target="_blank"
@@ -24,7 +39,7 @@ const ProjectName = ({ project }: { project: ExperienceProject }) => (
     >
       {project.name}
     </a>{" "}
-    <span>({project.note})</span>
+    <span className={noteClassName}>({project.note})</span>
   </>
 );
 
@@ -62,11 +77,20 @@ const capped = (items: string[], limit?: number) =>
  * when the bullets belong to the products rather than to the company.
  */
 const ProjectBlocks = ({ projects }: { projects: ExperienceProject[] }) => (
-  <div className="mt-1 space-y-1.5">
+  <div className="mt-1.5 space-y-2">
     {projects.map((project) => (
-      <div key={project.link} className="cv-entry">
-        <div className="text-xs leading-snug text-gray-600">
-          <ProjectName project={project} />
+      // The left rule is what says "this hangs off the role above": the block
+      // is indented past the role's own text, so the product cannot be read as
+      // another employer. Same device as CV v3's role projects.
+      <div
+        key={project.link}
+        className="cv-entry border-l-2 border-gray-300 pl-2"
+      >
+        <div className="mb-1 text-sm leading-snug text-gray-700">
+          <ProjectName
+            project={project}
+            noteClassName="text-xs text-gray-500"
+          />
         </div>
         {project.bullets && (
           <ul className="list-disc pl-5">

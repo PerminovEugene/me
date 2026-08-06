@@ -31,9 +31,9 @@ import puppeteer from "puppeteer-core";
  * Keep in sync with `routes.career.next` in src/routing/routing.tsx.
  */
 const CVS = [
-  { route: "/career/CV", version: "Complete" },
-  { route: "/career/CV-v2", version: "Full_Stack" },
-  { route: "/career/CV-v3", version: "AI_Engineer" },
+  { route: "/career/hand-crafted", version: "Complete" },
+  { route: "/career/full-stack-engineer", version: "Full_Stack" },
+  { route: "/career/ai-engineer", version: "AI_Engineer" },
 ];
 
 const BASE_URL = (

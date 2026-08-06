@@ -37,7 +37,7 @@ const sheetClass = "cv-v3 px-[42px] py-[34px] text-slate-800";
  * section ends without relying on white space that a full sheet cannot spare.
  */
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="mb-2 border-t-2 border-indigo-700 pt-[5px] text-[11.5px] font-bold uppercase tracking-[0.04em] text-indigo-700">
+  <h2 className="mb-2 border-t-2 border-indigo-700 pt-[5px] text-[12.5px] font-bold uppercase tracking-[0.04em] text-indigo-700">
     {children}
   </h2>
 );
@@ -45,7 +45,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 const Bullets = ({ items }: { items: string[] }) => (
   <ul className="mt-1 list-disc space-y-[3px] pl-[15px] marker:text-indigo-500">
     {items.map((b, i) => (
-      <li key={i} className="text-[11.5px] leading-[1.4] text-slate-700">
+      <li key={i} className="text-[12.5px] leading-[1.4] text-slate-700">
         {b}
       </li>
     ))}
@@ -54,7 +54,7 @@ const Bullets = ({ items }: { items: string[] }) => (
 
 /** Meta line under a heading: plain text, one line, extraction-safe. */
 const MetaLine = ({ children }: { children: React.ReactNode }) => (
-  <p className="mt-[2px] font-mono text-[10.5px] leading-snug text-slate-600">
+  <p className="mt-[2px] font-mono text-[11.5px] leading-snug text-slate-600">
     {children}
   </p>
 );
@@ -68,7 +68,7 @@ const Separator = () => <span className="px-1 text-slate-400">|</span>;
  */
 const RoleProject = ({ project }: { project: CvRoleProject }) => (
   <div className="cv-entry mt-2 border-l-2 border-slate-200 pl-2.5">
-    <h4 className="text-[11.5px] font-bold leading-tight text-slate-900">
+    <h4 className="text-[12.5px] font-bold leading-tight text-slate-900">
       {project.link ? (
         <a
           href={project.link}
@@ -102,7 +102,7 @@ const RoleProject = ({ project }: { project: CvRoleProject }) => (
       items={capped(project.bullets, project.bulletLimit ?? roleBulletLimit)}
     />
     {project.stack && (
-      <p className="mt-1 text-[10.5px] leading-snug text-slate-600">
+      <p className="mt-1 text-[11.5px] leading-snug text-slate-600">
         <span className="font-bold text-slate-900">Stack:</span> {project.stack}
       </p>
     )}
@@ -111,7 +111,7 @@ const RoleProject = ({ project }: { project: CvRoleProject }) => (
 
 const Role = ({ item }: { item: CvExperience }) => (
   <article className="cv-entry mb-2.5 last:mb-0">
-    <h3 className="text-[12.5px] font-bold leading-tight text-slate-900">
+    <h3 className="text-[13.5px] font-bold leading-tight text-slate-900">
       {item.role}
     </h3>
     <MetaLine>
@@ -151,13 +151,13 @@ const CvV3 = () => {
       <Sheet className={sheetClass}>
         {/* ---------- 1. Header ---------- */}
         <header>
-          <h1 className="text-[27px] font-bold leading-none text-slate-900">
+          <h1 className="text-[29px] font-bold leading-none text-slate-900">
             {cvData.name}
           </h1>
-          <p className="mt-[5px] text-[13px] font-bold uppercase text-indigo-700">
+          <p className="mt-[5px] text-[14px] font-bold uppercase text-indigo-700">
             {cvData.title}
           </p>
-          <p className="mt-[2px] text-[11.5px] text-slate-600">
+          <p className="mt-[2px] text-[12.5px] text-slate-600">
             {cvData.tagline}
           </p>
 
@@ -166,7 +166,7 @@ const CvV3 = () => {
               so the columns read email/github, phone/linkedin, location/site.
               Reading order is still DOM order and every value stays selectable
               text. `min-w-0` keeps the long profile URLs inside the paper. */}
-          <ul className="mt-2 grid grid-cols-3 gap-x-6 border-y border-slate-300 py-[5px] text-[11px] leading-[1.5] text-slate-700">
+          <ul className="mt-2 grid grid-cols-3 gap-x-6 border-y border-slate-300 py-[5px] text-[12px] leading-[1.5] text-slate-700">
             {cvData.contacts.map((c) => (
               <li key={c.label} className="min-w-0">
                 <a
@@ -185,7 +185,7 @@ const CvV3 = () => {
         {/* ---------- 2. Professional Summary ---------- */}
         <section className="mt-4">
           <SectionTitle>Professional Summary</SectionTitle>
-          <p className="text-[11.5px] leading-[1.45] text-slate-700">
+          <p className="text-[12.5px] leading-[1.45] text-slate-700">
             {cvData.summary}
           </p>
         </section>
@@ -197,7 +197,7 @@ const CvV3 = () => {
             {cvData.skills.map((s) => (
               <li
                 key={s.group}
-                className="cv-entry text-[11px] leading-[1.4] text-slate-700"
+                className="cv-entry text-[12px] leading-[1.4] text-slate-700"
               >
                 <span className="font-bold text-slate-900">{s.group}:</span>{" "}
                 {s.items}
@@ -229,7 +229,7 @@ const CvV3 = () => {
         {showSideProject && (
           <section className="cv-entry mt-4">
             <SectionTitle>Open Source</SectionTitle>
-            <h3 className="text-[11.5px] font-bold leading-tight text-slate-900">
+            <h3 className="text-[12.5px] font-bold leading-tight text-slate-900">
               <a
                 href={sideProject.link}
                 target="_blank"
@@ -239,7 +239,7 @@ const CvV3 = () => {
                 {sideProject.name}
               </a>
             </h3>
-            <p className="mt-[2px] text-[11px] leading-[1.4] text-slate-700">
+            <p className="mt-[2px] text-[12px] leading-[1.4] text-slate-700">
               {sideProject.line}
             </p>
           </section>
@@ -248,7 +248,7 @@ const CvV3 = () => {
         {/* ---------- 6. Education ---------- */}
         <section className="cv-entry mt-4">
           <SectionTitle>Education</SectionTitle>
-          <h3 className="text-[12.5px] font-bold leading-tight text-slate-900">
+          <h3 className="text-[13.5px] font-bold leading-tight text-slate-900">
             <a
               href={education.link}
               target="_blank"
@@ -268,7 +268,7 @@ const CvV3 = () => {
         {/* ---------- 7. Languages ---------- */}
         <section className="cv-entry mt-4">
           <SectionTitle>Languages</SectionTitle>
-          <ul className="space-y-[2px] text-[11.5px] leading-[1.4] text-slate-700">
+          <ul className="space-y-[2px] text-[12.5px] leading-[1.4] text-slate-700">
             {cvData.languages.map((l) => (
               <li key={l}>{l}</li>
             ))}

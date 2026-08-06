@@ -22,9 +22,9 @@ const hints: Record<string, string> = {
 };
 
 const pathHints: Record<string, string> = {
-  "/career/CV": "download the PDF from the tree",
-  "/career/CV-v2": "download the PDF from the tree",
-  "/career/CV-v3": "download the PDF from the tree",
+  "/career/hand-crafted": "download the PDF from the tree",
+  "/career/full-stack-engineer": "download the PDF from the tree",
+  "/career/ai-engineer": "download the PDF from the tree",
   "/career/all-stack": "pick a technology to see where I used it",
   "/contacts/thank-you": "message received — I'll reply from Tallinn",
 };

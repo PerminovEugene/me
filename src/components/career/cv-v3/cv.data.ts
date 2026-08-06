@@ -73,16 +73,17 @@ export const cvData = {
    *                         role that ships more than one (0 = all). A product
    *                         can override it with its own `bulletLimit`.
    *
-   * Measured with these values: sheet one 95%, sheet two 57% of the usable
-   * box. Sheet one is meant to be full - it is the one a reader always reads.
-   * Sheet two is thin because the three older roles carry two bullets between
-   * them in this file; filling it means promoting facts from
-   * ../cv/experience/experience.data.ts, not inventing any.
+   * Measured with these values: sheet one 94%, sheet two 86% of the usable
+   * box. Sheet one is Clairbytes alone — at the current type size the header,
+   * summary, skills and two products fill it, and Katana starts sheet two.
+   * Sheet two used to run thin; the older roles now carry the bullets that
+   * were already in ../cv/experience/experience.data.ts, which is where any
+   * further filling comes from — never from inventing facts.
    */
   layout: {
-    sheetBreakAfter: 2,
+    sheetBreakAfter: 1,
     showSideProject: true,
-    roleBulletLimit: 4,
+    roleBulletLimit: 6,
   },
 
   name: "Evgenii Perminov",
@@ -158,7 +159,9 @@ export const cvData = {
     {
       role: "Founder & Principal Engineer",
       company: "Clairbytes OÜ",
-      link: "https://offer-inspector.com/",
+      // Deliberately unlinked: the company has no site of its own, and pointing
+      // the employer at Offer Inspector made the product's URL do duty as the
+      // company's. The products carry their own links in `projects` below.
       location: "Tallinn, Estonia",
       period: "Feb 2025 – Present",
       bullets: [
@@ -173,8 +176,11 @@ export const cvData = {
           name: "Offer Inspector",
           note: "SaaS, in production",
           link: "https://offer-inspector.com/",
-          // Five in the data, four on the sheet (`roleBulletLimit`). Billing
-          // is last because it is the one an applied-AI reader needs least.
+          // Five in the data, four on the sheet. Billing is last because it is
+          // the one an applied-AI reader needs least, and this is the bullet
+          // sheet one can least afford: capped here rather than through
+          // `roleBulletLimit`, which the older roles now use in full.
+          bulletLimit: 4,
           bullets: [
             "Built and launched Offer Inspector, a full-stack salary comparison SaaS using Next.js, React, NestJS, PostgreSQL and Go workers, covering authentication, billing, tax logic, localization and production infrastructure.",
             "Designed an AST-based tax engine for salary calculations across Estonia and Poland, supporting multiple legal forms, net-to-gross calculations, employer costs, paid leave and effective salary comparisons.",
@@ -215,7 +221,9 @@ export const cvData = {
         "Built and scaled Node.js and TypeScript services inside a roughly 100-service, Kafka-driven event platform on PostgreSQL, serving manufacturing customers worldwide.",
         "Re-architected manufacturing-planning calculations to improve execution time and reduce calculation errors.",
         "Delivered cross-team features end to end: public API gateway, webhooks, sales orders and the inventory planner.",
-        "Owned schema and query tuning and CI/CD reliability; led technical investigations, estimation and epic planning across teams.",
+        "Tuned database schemas and queries to improve performance across key services.",
+        "Improved CI/CD pipelines with faster test runs and more reliable deployments.",
+        "Led technical investigations, estimation and epic planning across teams.",
       ],
     },
     {
@@ -236,7 +244,9 @@ export const cvData = {
       location: "Remote",
       period: "May 2018 – Aug 2020",
       bullets: [
-        "Built Node.js and Nest.js backends on PostgreSQL with React and Redux frontends for client products, including GraphQL APIs, real-time features over WebSockets and Docker deployments on AWS.",
+        "Built Node.js, Express and Nest.js backends on PostgreSQL with React, Redux and TypeScript frontends for client products.",
+        "Delivered GraphQL APIs, real-time features over WebSockets, and containerized deployments with Docker on AWS.",
+        "Worked with clients and product teams to refine requirements and keep several projects delivering reliably in parallel.",
       ],
     },
     {
@@ -247,6 +257,7 @@ export const cvData = {
       period: "Jul 2017 – Apr 2018",
       bullets: [
         "Built a TypeScript and RabbitMQ integration layer syncing the platform with Shopify, Magento and WooCommerce.",
+        "Worked across the Angular 2 frontend and the Node.js and MongoDB services behind the integration layer.",
       ],
     },
     {
@@ -255,7 +266,8 @@ export const cvData = {
       location: "Omsk, Russia",
       period: "Sep 2014 – Mar 2017",
       bullets: [
-        "Shipped Node.js and React features for banking, healthcare (FHIR) and chatbot products, including a Facebook chatbot with Stripe payments.",
+        "Built a Facebook chatbot on Node.js, Express and PostgreSQL, with Stripe integrated for payment processing.",
+        "Contributed front-end features to banking and healthcare (FHIR) products using React and Redux.",
       ],
     },
   ] as CvExperience[],

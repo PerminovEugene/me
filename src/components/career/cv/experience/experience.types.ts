@@ -38,7 +38,8 @@ export type Experience = {
   stack?: UsedTechnology[];
   projects?: ExperienceProject[];
   responsibilities: string[];
-  link: string | string[];
+  /** Optional: a company with no site of its own prints as plain text. */
+  link?: string | string[];
   months: number;
   type: ExperienceType;
   status?: ProductStatus;

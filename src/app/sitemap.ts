@@ -69,9 +69,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // everything except the front door. The three CVs are one document written
     // for three readers; the complete one is the canonical version and the
     // other two are ranked below it to make that clear.
-    entry("/career/CV", updated.cv, "monthly", 0.9),
-    entry("/career/CV-v3", updated.cv, "monthly", 0.8),
-    entry("/career/CV-v2", updated.cvFullStack, "monthly", 0.8),
+    entry("/career/hand-crafted", updated.cv, "monthly", 0.9),
+    entry("/career/ai-engineer", updated.cv, "monthly", 0.8),
+    entry("/career/full-stack-engineer", updated.cvFullStack, "monthly", 0.8),
     entry("/career/all-stack", updated.allStack, "monthly", 0.8),
     entry("/career/projects", updated.projects, "monthly", 0.6),
 

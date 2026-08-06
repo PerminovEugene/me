@@ -188,7 +188,9 @@ export const cvData = {
       //   - "Principal Software Engineer"   <-- printed now
       role: "Principal Software Engineer",
       company: "Clairbytes OÜ",
-      link: "https://offer-inspector.com/",
+      // Deliberately unlinked: the company has no site of its own, and pointing
+      // the employer at Offer Inspector made the product's URL do duty as the
+      // company's. The products carry their own links in `projects` below.
       location: "Remote",
       period: {
         start: "Feb 2025",

@@ -101,7 +101,9 @@ const allExperience: AllExperience = [
     title: "Principal Engineer",
     company: "Clairbytes OÜ",
     location: "Remote",
-    link: "https://offer-inspector.com/",
+    // Deliberately unlinked: the company has no site of its own, and pointing
+    // the employer at Offer Inspector made the product's URL do duty as the
+    // company's. The products carry their own links in `projects` below.
     startDate: "Feb 2025",
     endDate: "",
     // Two products, so the work is told per product rather than as one
@@ -144,7 +146,7 @@ const allExperience: AllExperience = [
           "Built an MCP server exposing dataset ingestion, indexing, search and evaluation workflows to AI agents.",
         ],
         // One of six prints, and it is the pipeline: the rest of the story is
-        // on /career/CV-v3, where Embeddorium is the headline project.
+        // on /career/ai-engineer, where Embeddorium is the headline project.
         //
         // Sheet one of this CV is the tightest of the three - a 467px-wide
         // experience column against a skills column with 400px of unused

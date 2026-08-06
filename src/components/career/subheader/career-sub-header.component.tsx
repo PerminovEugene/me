@@ -16,7 +16,7 @@ export const careerSubHeaderConfig: HeaderConfig = [
     // so all three version routes keep this row selected.
     link: cv.link,
     text: "CV",
-    path: "CV",
+    path: "hand-crafted",
     matchPaths: cvVersionPaths,
     subHeaderComponent: CvVersionsSubHeader,
   },

@@ -2,12 +2,12 @@ const SummaryComponent = () => {
   return (
     <p className="text-black">
       <b>Principal Software Engineer</b> with <b>11 years of experience</b>{" "}
-      building scalable and maintainable <b>cloud applications</b>.<br />
-      Skilled in <b>Node.js</b>, <b>React</b>, <b>TypeScript</b>, and
-      devops/cloud-native tooling.
-      <br />
-      Experienced in designing <b>distributed systems</b> and delivering
-      production-ready solutions end-to-end.
+      designing and delivering production-grade web applications and distributed
+      systems. Strong expertise in{" "}
+      <b>Node.js, TypeScript, React, PostgreSQL, and cloud-native infrastructure</b>.{" "}
+      Combines system architecture with hands-on development, owning solutions{" "}
+      <b>end-to-end</b> - from technical design and implementation to deployment,
+      observability, and long-term maintenance.
     </p>
   );
 };

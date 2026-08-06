@@ -213,22 +213,30 @@ const CvV2 = () => {
           {/* Three columns of two, not a wrapping row: a flex-wrap row
               re-flows at print scale and the six values land wherever the
               width allows. The grid fills row-wise, so the columns read
-              email/github, phone/linkedin, location/site. `min-w-0` keeps the
-              long profile URLs from pushing the row past the paper edge.
+              email/github, phone/linkedin, location/site.
+
+              The tracks are `auto`, not three equal thirds: an equal third is
+              ~216px and "linkedin.com/in/Eugene-Perminov" needs more than
+              that, so the thirds broke it onto a second line. Content-sized
+              tracks give the middle column the width its longest value asks
+              for, `justify-between` spends the leftover space on the gaps
+              instead of the text, and `whitespace-nowrap` states the rule the
+              layout exists to keep: one contact is one unbroken line.
+
               Every contact is still its own block in the source, so no
               extractor can run two values together into one token, and the
               icons are decoration - the address is readable without them. */}
           <address className="mt-3 not-italic">
-            <ul className="grid grid-cols-3 gap-x-6 gap-y-1.5 text-[13px]">
+            <ul className="grid grid-cols-[auto_auto_auto] justify-between gap-x-6 gap-y-1.5 text-[13px]">
               {cvData.contacts.map((c) => {
                 const Icon = contactIcon[c.icon];
                 return (
-                  <li key={c.label} className="min-w-0">
+                  <li key={c.label}>
                     <a
                       href={c.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 text-slate-700 transition-colors hover:text-[#0f766e]"
+                      className="flex items-center gap-1.5 whitespace-nowrap text-slate-700 transition-colors hover:text-[#0f766e]"
                     >
                       <Icon aria-hidden className="shrink-0 text-[#0f766e]" />
                       <span>{c.label}</span>
