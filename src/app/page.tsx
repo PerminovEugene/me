@@ -8,7 +8,7 @@ import { Pane } from "@/components/header/design";
 import classNames from "classnames";
 
 export const metadata: Metadata = {
-  title: "Evgenii Perminov | Staff Software Engineer & Tech Enthusiast",
+  title: "Evgenii Perminov | Principal Software Engineer & Tech Enthusiast",
   description:
     "Personal website of Evgenii Perminov, a full-stack developer specializing in AI/ML engineering — RAG pipelines, embeddings and LLM tooling — on top of TypeScript and Node.js. View my portfolio, read tech articles, or contact me for collaboration.",
   alternates: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
  * would go, and the facts as aligned key/value rows beside it.
  */
 const facts: [string, React.ReactNode][] = [
-  ["role", "Staff Full-stack Engineer · Clairbytes OÜ"],
+  ["role", "Principal Full-stack Engineer · Clairbytes OÜ"],
   ["uptime", "11 years in production"],
   ["stack", "TypeScript · Node.js · React · Python · PostgreSQL · Kubernetes"],
   ["shipping", "RAG pipelines, LLM tooling, event-driven services"],
@@ -105,7 +105,7 @@ const HomePage = () => {
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "Evgenii Perminov | Staff Software Engineer",
+          name: "Evgenii Perminov | Principal Software Engineer",
           url: "https://www.evgeniiperminov.dev",
           description:
             "Personal website of Evgenii Perminov, a full-stack developer specializing in AI/ML engineering — RAG pipelines, embeddings and LLM tooling — on top of TypeScript and Node.js.",

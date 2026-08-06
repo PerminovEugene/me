@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   ...metadataBase,
   title: "Evgenii Perminov: CV",
   description:
-    "CV of Evgenii Perminov — Staff Full-stack Engineer. Node.js/TypeScript backends, RAG/LLM pipelines, event-driven microservices and cloud-native delivery.",
+    "CV of Evgenii Perminov — Principal Full-stack Engineer. Node.js/TypeScript backends, RAG/LLM pipelines, event-driven microservices and cloud-native delivery.",
 };
 
 const CVv2Page = () => {

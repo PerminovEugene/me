@@ -14,10 +14,27 @@ const CompanyLink = ({ experience }: { experience: Experience }) => {
   );
 };
 
+const ProjectName = ({ project }: { project: ExperienceProject }) => (
+  <>
+    <a
+      target="_blank"
+      rel="noopener noreferrer"
+      href={project.link}
+      className="font-semibold text-blue-500 hover:underline"
+    >
+      {project.name}
+    </a>{" "}
+    <span>({project.note})</span>
+  </>
+);
+
 /**
  * The products shipped under one company, on one line. The label is there
  * because the line answers a question the company name raises — what did this
  * company actually ship — and the sheet has no room to answer it twice.
+ *
+ * Used when no project carries its own bullets; otherwise the products are
+ * worth more room than a line, and `ProjectBlocks` below prints them instead.
  */
 const Projects = ({ projects }: { projects: ExperienceProject[] }) => (
   <div className="mt-0.5 flex items-baseline">
@@ -28,18 +45,42 @@ const Projects = ({ projects }: { projects: ExperienceProject[] }) => (
       {projects.map((project, index) => (
         <Fragment key={project.link}>
           {index > 0 && <span className="mx-1.5 text-gray-400">/</span>}
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            href={project.link}
-            className="font-semibold text-blue-500 hover:underline"
-          >
-            {project.name}
-          </a>{" "}
-          <span>({project.note})</span>
+          <ProjectName project={project} />
         </Fragment>
       ))}
     </span>
+  </div>
+);
+
+/** `limit` unset or 0 means "print everything". */
+const capped = (items: string[], limit?: number) =>
+  limit && limit > 0 ? items.slice(0, limit) : items;
+
+/**
+ * One block per product: the name and what it is, then the work done on that
+ * product. This is what a role with more than one shipped thing looks like
+ * when the bullets belong to the products rather than to the company.
+ */
+const ProjectBlocks = ({ projects }: { projects: ExperienceProject[] }) => (
+  <div className="mt-1 space-y-1.5">
+    {projects.map((project) => (
+      <div key={project.link} className="cv-entry">
+        <div className="text-xs leading-snug text-gray-600">
+          <ProjectName project={project} />
+        </div>
+        {project.bullets && (
+          <ul className="list-disc pl-5">
+            {capped(project.bullets, project.cvBulletLimit).map(
+              (item, index) => (
+                <li className="text-sm leading-snug" key={index}>
+                  {item}
+                </li>
+              ),
+            )}
+          </ul>
+        )}
+      </div>
+    ))}
   </div>
 );
 
@@ -48,8 +89,14 @@ const isSameYear = (e: Experience) => {
 };
 
 const ExperienceEpisode = ({ experience }: { experience: Experience }) => {
+  const projects = experience.projects;
+  // One product's worth of bullets anywhere is enough to print every product
+  // as a block: mixing a block and a naming line inside one role would read as
+  // two different kinds of thing.
+  const splitByProject = projects?.some((p) => p.bullets?.length);
+
   return (
-    <div className="mb-3 text-black last:mb-0">
+    <div className="cv-entry mb-3 text-black last:mb-0">
       <div className="flex items-center text-md">
         <h4 className="font-semibold">{experience.title}</h4>,
         <span className="ml-1">
@@ -79,16 +126,19 @@ const ExperienceEpisode = ({ experience }: { experience: Experience }) => {
 
         <span className="ml-1">{experience.location}</span>
       </div>
-      {experience.projects && <Projects projects={experience.projects} />}
-      <div>
-        <ul className="list-disc pl-5 mt-1">
-          {experience.responsibilities.map((item, index) => (
-            <li className="text-sm leading-snug" key={index}>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
+      {projects && !splitByProject && <Projects projects={projects} />}
+      {experience.responsibilities.length > 0 && (
+        <div>
+          <ul className="list-disc pl-5 mt-1">
+            {experience.responsibilities.map((item, index) => (
+              <li className="text-sm leading-snug" key={index}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {projects && splitByProject && <ProjectBlocks projects={projects} />}
     </div>
   );
 };

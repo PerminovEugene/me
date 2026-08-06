@@ -98,33 +98,66 @@ const aiTools = [
 
 const allExperience: AllExperience = [
   {
-    title: "Staff Engineer",
+    title: "Principal Engineer",
     company: "Clairbytes OÜ",
     location: "Remote",
     link: "https://offer-inspector.com/",
-    startDate: "May 2025",
+    startDate: "Feb 2025",
     endDate: "",
+    // Two products, so the work is told per product rather than as one
+    // undifferentiated job: the SaaS and the open-source workbench are
+    // different pieces of engineering and a reader should not have to guess
+    // which bullet belongs to which.
     projects: [
       {
         name: "Offer Inspector",
         link: "https://offer-inspector.com/",
         note: "SaaS, in production",
+        bullets: [
+          "Built and launched Offer Inspector, a full-stack salary comparison SaaS using Next.js, React, NestJS, PostgreSQL and Go workers, covering authentication, billing, tax logic, localization and production infrastructure.",
+          "Designed an AST-based tax engine for salary calculations across Estonia and Poland, supporting multiple legal forms, net-to-gross calculations, employer costs, paid leave and effective salary comparisons.",
+          "Set up GitOps-based deployment on a self-hosted k3s cluster with Argo CD, blue-green releases, automated database migrations and encrypted secrets.",
+          "Added application and infrastructure observability using OpenTelemetry, Prometheus, Grafana, Loki and Tempo, including database metrics, tracing, dashboards and Slack alerts.",
+          "Integrated Creem subscriptions with server-side entitlements, usage quotas, idempotent webhook processing, feature flags and daily exchange-rate synchronization.",
+          // Below the print cut-off, kept because they are true and because the
+          // stack pages read this file: the RAG pipeline inside the SaaS, and
+          // the two bullets the first one above now summarises.
+          "Built a Python RAG pipeline using RabbitMQ/Dramatiq actors, PostgreSQL and Qdrant to process documents, persist chunks and metadata, generate embeddings, and upsert vectors for search.",
+          "Designed a scalable PostgreSQL data model and optimized critical queries for performance and maintainability.",
+          "Built the frontend state architecture with Zustand, focusing on predictable state management and scalable UI flows.",
+        ],
+        // Three of eight print. Sheet one of this CV is over budget on its own
+        // (see the note on the Embeddorium block below), so this block is held
+        // to three bullets of the 57.75px each costs in a 467px column.
+        cvBulletLimit: 3,
       },
       {
         name: "Embeddorium",
         link: "https://github.com/PerminovEugene/Embeddorium",
         note: "open source",
+        bullets: [
+          "Built a distributed ingestion pipeline with Dramatiq, RabbitMQ, PostgreSQL outbox events, idempotent jobs and bounded retries.",
+          "Separated canonical datasets from indexing pipelines, allowing the same corpus to be tested with different chunkers and embedding models while keeping experiment configurations reproducible.",
+          "Implemented dense, BM25 and hybrid retrieval with RRF, DBSF, weighted score fusion and optional cross-encoder reranking.",
+          "Built a chunker-independent evaluation system using document character spans, with Recall@K, MRR, nDCG, Hit Rate and Passage Coverage metrics.",
+          "Added auto-discovered plugins for parsers, chunkers, fetchers, filters and model providers.",
+          "Built an MCP server exposing dataset ingestion, indexing, search and evaluation workflows to AI agents.",
+        ],
+        // One of six prints, and it is the pipeline: the rest of the story is
+        // on /career/CV-v3, where Embeddorium is the headline project.
+        //
+        // Sheet one of this CV is the tightest of the three - a 467px-wide
+        // experience column against a skills column with 400px of unused
+        // space - and it was already past the paper edge before any of these
+        // bullets arrived. Measured at 96% of the sheet with this limit and
+        // three on Offer Inspector above; two more bullets anywhere in this
+        // role clip. The real fix is a wider experience column, not fewer
+        // facts.
+        cvBulletLimit: 1,
       },
     ],
-    responsibilities: [
-      "Built and deployed a containerized platform on a VPS using Kubernetes, GitOps, and Argo CD, enabling automated delivery workflows and zero-downtime releases.",
-      "Designed and implemented a tax calculation engine based on AST-driven rules.",
-      "Designed a scalable PostgreSQL data model and optimized critical queries for performance and maintainability.",
-      "Built the frontend state architecture with Zustand, focusing on predictable state management and scalable UI flows.",
-      "Set up a full observability stack with Prometheus, Loki, Tempo, Grafana, and exporters for metrics, logs, and tracing.",
-      "Built Python RAG pipeline using RabbitMQ/Dramatiq actors, PostgreSQL, and Qdrant to process documents, persist chunks and metadata, generate embeddings, and upsert vectors for search.",
-    ],
-    months: calculateMonths("May 2025", ""),
+    responsibilities: [],
+    months: calculateMonths("Feb 2025", ""),
     stack: [
       { technology: Technologies.NodeJs },
       { technology: Technologies.TypeScript },
@@ -522,8 +555,9 @@ const allExperience: AllExperience = [
       ...principles,
     ],
     type: ExperienceType.PetProject,
-    // Listed on the CV under Clairbytes, where it was built, so it is not
-    // repeated in Pet Projects. It still counts towards the stack totals.
+    // Printed on the CV as its own project block under Clairbytes, where it was
+    // built, so it is not repeated in Pet Projects. It still counts towards the
+    // stack totals.
     visibleOnCv: false,
   },
   {

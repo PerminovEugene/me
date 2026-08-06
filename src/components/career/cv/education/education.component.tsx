@@ -3,7 +3,7 @@ import { Education } from "./education.types";
 
 const EducationEpisode = ({ education }: { education: Education }) => {
   return (
-    <div className="text-black">
+    <div className="cv-entry text-black">
       <h4 className="text-md font-semibold text-blue-500 hover:underline">
         <a href={education.link} target="_blank">
           {education.place}

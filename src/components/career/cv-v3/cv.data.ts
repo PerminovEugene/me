@@ -20,14 +20,27 @@ export type CvContact = {
   href: string;
 };
 
-export type CvProject = {
+/**
+ * A named product shipped inside one role. A company that ships more than one
+ * thing gets one of these per product, so the bullets hang off the product
+ * rather than off the employer.
+ *
+ * Both of this CV's headline products are these: they are what the one company
+ * did, and a separate "Selected Project" section above the employer that built
+ * it only made the reader match the two up by hand.
+ */
+export type CvRoleProject = {
   name: string;
-  tagline: string;
-  link: string;
-  linkLabel: string;
-  year: string;
+  /** What kind of thing it is, in two or three words. */
+  note: string;
+  link?: string;
+  /** Printed after the name when the product is worth linking by URL. */
+  linkLabel?: string;
   bullets: string[];
-  stack: string;
+  /** Bullets printed for this product, overriding `layout.roleBulletLimit`. */
+  bulletLimit?: number;
+  /** One keyword line under the bullets. Only the products that earn it. */
+  stack?: string;
 };
 
 export type CvExperience = {
@@ -36,7 +49,10 @@ export type CvExperience = {
   link?: string;
   location: string;
   period: string;
+  /** Company-level work. Empty when every bullet belongs to a product below. */
   bullets: string[];
+  /** Set when the role shipped more than one named product. */
+  projects?: CvRoleProject[];
 };
 
 export type CvSkillGroup = {
@@ -52,15 +68,20 @@ export const cvData = {
    * document lands on exactly two sheets.
    *
    *  sheetBreakAfter      — experience entries kept on sheet one.
-   *  showSecondaryProject — the one-line second project. First thing to drop
-   *                         if sheet one runs long.
-   *  projectBulletLimit   — bullets printed per project (0 = all).
-   *  roleBulletLimit      — bullets printed per role (0 = all).
+   *  showSideProject      — the one-line open-source project on sheet two.
+   *  roleBulletLimit      — bullets printed per role, and per product inside a
+   *                         role that ships more than one (0 = all). A product
+   *                         can override it with its own `bulletLimit`.
+   *
+   * Measured with these values: sheet one 95%, sheet two 57% of the usable
+   * box. Sheet one is meant to be full - it is the one a reader always reads.
+   * Sheet two is thin because the three older roles carry two bullets between
+   * them in this file; filling it means promoting facts from
+   * ../cv/experience/experience.data.ts, not inventing any.
    */
   layout: {
-    sheetBreakAfter: 1,
-    showSecondaryProject: true,
-    projectBulletLimit: 4,
+    sheetBreakAfter: 2,
+    showSideProject: true,
     roleBulletLimit: 4,
   },
 
@@ -91,11 +112,6 @@ export const cvData = {
       href: "https://www.evgeniiperminov.dev",
     },
   ] as CvContact[],
-
-  // NOTE: confirm the work-rights wording matches your actual status before
-  // sending this out. It claims availability, not a permit for any market.
-  availability:
-    "Remote-first (CET) · Open to relocation within the EU · Available for UK/US contract work through an Estonian entity",
 
   summary:
     "Software engineer with 11 years in production systems, now specialising in retrieval and LLM applications. Eight of those years were spent on Node.js and TypeScript distributed backends, including a roughly 100-service Kafka platform on PostgreSQL. I build ingestion and chunking pipelines, embeddings, hybrid dense and BM25 search, reranking, and the evaluation harnesses that measure them, and I own the Kubernetes, GitOps and observability the services run on.",
@@ -128,24 +144,11 @@ export const cvData = {
     },
   ] as CvSkillGroup[],
 
-  project: {
-    name: "Embeddorium",
-    tagline: "Open-source retrieval-engineering workbench",
-    link: "https://github.com/PerminovEugene/Embeddorium",
-    linkLabel: "github.com/PerminovEugene/Embeddorium",
-    year: "2026",
-    bullets: [
-      "Built an inspectable ingestion pipeline that preserves every intermediate artifact of a run — parsed source, filtered document, chunk and embedding — across six chunking strategies (fixed, recursive, sentence, sliding-window, markdown, section-aware), so retrieval quality can be debugged rather than guessed at.",
-      "Implemented hybrid retrieval over Qdrant: dense vector search combined with BM25 keyword search through RRF, DBSF, weighted and union fusion, followed by reranking.",
-      "Built an evaluation harness that scores retrieval configurations against query sets with labelled relevant passages, reporting Recall@K, MRR and nDCG per case or aggregated across a dataset.",
-      "Designed a plugin architecture for parsers, filters, chunkers, embedding providers and rerankers, with asynchronous ingestion on Dramatiq and RabbitMQ, a transactional outbox for reliable event delivery, and an MCP server exposing datasets, pipelines, providers and search to AI agents.",
-    ],
-    stack:
-      "Python, FastAPI, Dramatiq, RabbitMQ, PostgreSQL, Qdrant, Ollama, OpenAI API, LangChain, LangGraph, MCP, React, Vite, Docker Compose",
-  } as CvProject,
-
-  /** One line, and the first thing to drop if sheet one ever runs long. */
-  secondaryProject: {
+  /**
+   * The Rust CLI. It belongs to nobody's payroll, so it prints as its own
+   * one-line section on sheet two rather than under a company.
+   */
+  sideProject: {
     name: "messy-folder-reorganizer-ai",
     link: "https://github.com/PerminovEugene/messy-folder-reorganizer-ai",
     line: "Local-first Rust CLI that sorts folders by embedding file names and content signals with a local LLM and matching them against a target taxonomy. Rust, Ollama, embeddings. 2024–2025.",
@@ -157,12 +160,49 @@ export const cvData = {
       company: "Clairbytes OÜ",
       link: "https://offer-inspector.com/",
       location: "Tallinn, Estonia",
-      period: "May 2025 – Present",
+      period: "Feb 2025 – Present",
       bullets: [
-        "Founded and operate an Estonian software company, taking Offer Inspector from architecture to production as the sole engineer.",
-        "Designed the AST-driven tax-calculation engine and the PostgreSQL data model; profiled and rewrote hot queries.",
-        "Built the Nest.js API and the Next.js / React frontend, including the state architecture behind the document and offer flows.",
-        "Deployed on Kubernetes with Argo CD and GitOps for zero-downtime releases, with Prometheus, Loki, Tempo and Grafana for observability.",
+        "Founded and operate an Estonian software company, shipping both products below as the sole engineer.",
+      ],
+      // Two products under one company, each with its own block. This is where
+      // both of them live now: an applied-AI reader wants Embeddorium in full,
+      // and it reads better as one of the two things this company shipped than
+      // as a section floating above the employer that built it.
+      projects: [
+        {
+          name: "Offer Inspector",
+          note: "SaaS, in production",
+          link: "https://offer-inspector.com/",
+          // Five in the data, four on the sheet (`roleBulletLimit`). Billing
+          // is last because it is the one an applied-AI reader needs least.
+          bullets: [
+            "Built and launched Offer Inspector, a full-stack salary comparison SaaS using Next.js, React, NestJS, PostgreSQL and Go workers, covering authentication, billing, tax logic, localization and production infrastructure.",
+            "Designed an AST-based tax engine for salary calculations across Estonia and Poland, supporting multiple legal forms, net-to-gross calculations, employer costs, paid leave and effective salary comparisons.",
+            "Set up GitOps-based deployment on a self-hosted k3s cluster with Argo CD, blue-green releases, automated database migrations and encrypted secrets.",
+            "Added application and infrastructure observability using OpenTelemetry, Prometheus, Grafana, Loki and Tempo, including database metrics, tracing, dashboards and Slack alerts.",
+            "Integrated Creem subscriptions with server-side entitlements, usage quotas, idempotent webhook processing, feature flags and daily exchange-rate synchronization.",
+          ],
+        },
+        {
+          name: "Embeddorium",
+          note: "open-source retrieval-engineering workbench",
+          link: "https://github.com/PerminovEugene/Embeddorium",
+          linkLabel: "github.com/PerminovEugene/Embeddorium",
+          // The headline of this CV, so it prints in full and overrides
+          // `roleBulletLimit`. Ordered so that turning this down drops the
+          // least load-bearing bullets first: plugins, then the MCP server.
+          bulletLimit: 6,
+          stack:
+            "Python, FastAPI, Dramatiq, RabbitMQ, PostgreSQL, Qdrant, Ollama, OpenAI API, LangChain, LangGraph, MCP, React, Vite, Docker Compose",
+          bullets: [
+            "Built a distributed ingestion pipeline with Dramatiq, RabbitMQ, PostgreSQL outbox events, idempotent jobs and bounded retries.",
+            "Separated canonical datasets from indexing pipelines, allowing the same corpus to be tested with different chunkers and embedding models while keeping experiment configurations reproducible.",
+            "Implemented dense, BM25 and hybrid retrieval with RRF, DBSF, weighted score fusion and optional cross-encoder reranking.",
+            "Built a chunker-independent evaluation system using document character spans, with Recall@K, MRR, nDCG, Hit Rate and Passage Coverage metrics.",
+            "Added auto-discovered plugins for parsers, chunkers, fetchers, filters and model providers.",
+            "Built an MCP server exposing dataset ingestion, indexing, search and evaluation workflows to AI agents.",
+          ],
+        },
       ],
     },
     {

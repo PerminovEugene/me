@@ -6,11 +6,11 @@ import {
   FaGlobe,
 } from "react-icons/fa";
 import { MdOutlineEmail } from "react-icons/md";
-import { cvData, CvExperience, CvPeriod } from "./cv.data";
+import { cvData, CvExperience, CvPeriod, CvRoleProject } from "./cv.data";
 import Sheet from "../cv-sheet.component";
 
 /**
- * CV v2 - Staff Full-Stack Engineer.
+ * CV v2 - Principal Full-Stack Engineer.
  *
  * The PDF is this page printed, so the markup is written to survive PDF text
  * extraction, which is what an ATS actually reads:
@@ -62,13 +62,16 @@ const capped = (items: string[], limit: number) =>
 /** The sheet's own margin - @page has none. */
 const sheetClass = "cv-v2 px-12 py-10 text-slate-800";
 
+/**
+ * Section heading. The rule runs the full width above the label rather than
+ * trailing off after it, because on a sheet this full the sections are
+ * separated by a few pixels of white space and nothing else.
+ */
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <div className="mb-2.5 flex items-center gap-2.5">
-    <span aria-hidden className="h-[11px] w-[3px] shrink-0 bg-[#0f766e]" />
+  <div className="mb-2 border-t-2 border-[#0f766e] pt-[3px]">
     <h2 className="text-[12.5px] font-bold uppercase tracking-[0.05em] text-slate-900">
       {children}
     </h2>
-    <span aria-hidden className="h-px flex-1 bg-slate-200" />
   </div>
 );
 
@@ -83,6 +86,47 @@ const Period = ({ period }: { period: CvPeriod }) => (
       period.end
     )}
   </>
+);
+
+const Bullets = ({ items, limit }: { items: string[]; limit?: number }) => (
+  <ul className="mt-[7px] list-disc space-y-[5px] pl-[17px] marker:text-[#0f766e]">
+    {capped(items, limit ?? roleBulletLimit).map((b) => (
+      <li key={b} className="text-[13.5px] leading-[1.5] text-slate-700">
+        {b}
+      </li>
+    ))}
+  </ul>
+);
+
+/**
+ * One product shipped inside a role, with the work that belongs to it. The
+ * heading is a real `<h4>` under the role's `<h3>`, so the nesting an ATS
+ * extracts matches the nesting a reader sees: this work happened at this
+ * employer, on this product.
+ */
+const RoleProject = ({ project }: { project: CvRoleProject }) => (
+  <div className="cv-entry mt-2.5">
+    <h4 className="text-[13px] font-bold leading-snug text-slate-900">
+      {project.link ? (
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-slate-900 hover:text-[#0f766e]"
+        >
+          {project.name}
+        </a>
+      ) : (
+        project.name
+      )}
+      {/* Literal separator, for the same reason as the company line below. */}
+      <span className="font-mono font-medium text-slate-500">
+        {" - "}
+        {project.note}
+      </span>
+    </h4>
+    <Bullets items={project.bullets} limit={project.bulletLimit} />
+  </div>
 );
 
 const Role = ({ item, last }: { item: CvExperience; last: boolean }) => (
@@ -137,13 +181,10 @@ const Role = ({ item, last }: { item: CvExperience; last: boolean }) => (
       {item.location}
     </p>
 
-    <ul className="mt-[7px] list-disc space-y-[5px] pl-[17px] marker:text-[#0f766e]">
-      {capped(item.bullets, roleBulletLimit).map((b) => (
-        <li key={b} className="text-[13.5px] leading-[1.5] text-slate-700">
-          {b}
-        </li>
-      ))}
-    </ul>
+    {item.bullets.length > 0 && <Bullets items={item.bullets} />}
+    {item.projects?.map((project) => (
+      <RoleProject key={project.name} project={project} />
+    ))}
   </article>
 );
 
@@ -156,7 +197,7 @@ const CvV2 = () => {
     <article className="cv-v2-root">
       <Sheet className={sheetClass}>
         {/* ---------- 1. Name, title, contacts ---------- */}
-        <header className="border-b-2 border-slate-900 pb-3.5">
+        <header className="">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h1 className="text-[34px] font-bold leading-none tracking-tight text-slate-900">
               {cvData.name}
@@ -169,16 +210,20 @@ const CvV2 = () => {
             {cvData.tagline}
           </p>
 
-          {/* A list, not a row of loose links: every contact is its own block
-              in the source, so no extractor can run two values together into
-              one token. Each value is plain text next to its icon, and the
+          {/* Three columns of two, not a wrapping row: a flex-wrap row
+              re-flows at print scale and the six values land wherever the
+              width allows. The grid fills row-wise, so the columns read
+              email/github, phone/linkedin, location/site. `min-w-0` keeps the
+              long profile URLs from pushing the row past the paper edge.
+              Every contact is still its own block in the source, so no
+              extractor can run two values together into one token, and the
               icons are decoration - the address is readable without them. */}
           <address className="mt-3 not-italic">
-            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[13px]">
+            <ul className="grid grid-cols-3 gap-x-6 gap-y-1.5 text-[13px]">
               {cvData.contacts.map((c) => {
                 const Icon = contactIcon[c.icon];
                 return (
-                  <li key={c.label}>
+                  <li key={c.label} className="min-w-0">
                     <a
                       href={c.href}
                       target="_blank"
@@ -212,9 +257,7 @@ const CvV2 = () => {
                 key={s.group}
                 className="cv-entry text-[12.5px] leading-[1.45] text-slate-700"
               >
-                <span className="font-semibold text-slate-900">
-                  {s.group}:
-                </span>{" "}
+                <span className="font-semibold text-slate-900">{s.group}:</span>{" "}
                 {s.items}
               </li>
             ))}
@@ -247,7 +290,7 @@ const CvV2 = () => {
         </section>
 
         {/* ---------- 5. Education ---------- */}
-        <section className="cv-entry mt-6">
+        <section className="cv-entry mt-5">
           <SectionLabel>Education</SectionLabel>
           <div className="flex flex-wrap items-baseline justify-between gap-x-3">
             <h3 className="text-[13.5px] font-bold leading-snug text-slate-900">
@@ -272,7 +315,7 @@ const CvV2 = () => {
         </section>
 
         {/* ---------- 6. Languages ---------- */}
-        <section className="cv-entry mt-6">
+        <section className="cv-entry mt-5">
           <SectionLabel>Languages</SectionLabel>
           <ul className="space-y-[3px]">
             {cvData.languages.map((l) => (

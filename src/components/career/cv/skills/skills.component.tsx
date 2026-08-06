@@ -4,7 +4,7 @@ import { Skill } from "./skills.types";
 
 const SkillDirrection = ({ skill }: { skill: Skill }) => {
   return (
-    <div className="mb-2 text-black last:mb-0">
+    <div className="cv-entry mb-2 text-black last:mb-0">
       <h4 className="text-sm font-semibold">{skill.title}:</h4>
       <div className="mt-1">
         <div className="flex flex-wrap gap-1">

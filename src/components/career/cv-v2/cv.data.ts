@@ -1,4 +1,4 @@
-// CV v2 — Staff Full-Stack Engineer.
+// CV v2 — Principal Full-Stack Engineer.
 //
 // Two readers, one document: a recruiter skimming the PDF, and the ATS that
 // parses it first. That second reader is why every string here is plain prose
@@ -39,13 +39,34 @@ export type CvPeriod = {
   endISO: string;
 };
 
+/**
+ * A named product shipped inside one role. A company that ships more than one
+ * thing gets one of these per product, so the reader can tell which work
+ * belongs to which - the bullets then hang off the product, not the employer.
+ */
+export type CvRoleProject = {
+  name: string;
+  /** What kind of thing it is, in two or three words. */
+  note: string;
+  link?: string;
+  bullets: string[];
+  /**
+   * Bullets printed for this product, overriding `layout.roleBulletLimit`.
+   * Two products under one role rarely deserve equal space on the page.
+   */
+  bulletLimit?: number;
+};
+
 export type CvExperience = {
   role: string;
   company: string;
   link?: string;
   location: string;
   period: CvPeriod;
+  /** Company-level work. Empty when every bullet belongs to a product below. */
   bullets: string[];
+  /** Set when the role shipped more than one named product. */
+  projects?: CvRoleProject[];
   /** Marks the role the filled timeline node points at. */
   current?: boolean;
 };
@@ -62,17 +83,26 @@ export const cvData = {
    * stays; this block only decides how much of it this document shows, so it
    * lands on exactly two sheets.
    *
-   *  sheetBreakAfter - experience entries kept on sheet one.
-   *  roleBulletLimit - bullets printed per role (0 = all of them). Turn this
+   *  sheetBreakAfter - experience entries kept on sheet one. Measured: at 2,
+   *                    sheet one runs about 230px past the paper edge and the
+   *                    overflow is silently clipped, so Clairbytes holds sheet
+   *                    one alone and everything else starts on sheet two.
+   *  roleBulletLimit - bullets printed per role, and per product inside a role
+   *                    that ships more than one (0 = all of them). Turn this
    *                    down before touching font sizes if a sheet runs long.
+   *                    A product can override it with its own `bulletLimit`.
+   *
+   * Measured with these values: sheet one 97%, sheet two 97% of the usable
+   * box. Both fit, and sheet one is full - the three-column contact grid gave
+   * back about 70px of header, which went straight into printed bullets.
    */
   layout: {
-    sheetBreakAfter: 2,
-    roleBulletLimit: 0,
+    sheetBreakAfter: 1,
+    roleBulletLimit: 5,
   },
 
   name: "Evgenii Perminov",
-  title: "Staff Full-Stack Engineer",
+  title: "Principal Full-Stack Engineer",
 
   // One primary identity, one specialism. Not a list of four equals.
   tagline:
@@ -152,38 +182,68 @@ export const cvData = {
       // TODO(candidate): pick the truthful title for this relationship and
       // delete the rest. This CV currently prints the neutral option, which
       // claims neither employment nor ownership:
-      //   - "Founder & Staff Software Engineer"
-      //   - "Independent Staff Software Engineer"
-      //   - "Staff Software Engineer / Consultant"
-      //   - "Staff Software Engineer"   <-- printed now
-      role: "Staff Software Engineer",
+      //   - "Founder & Principal Software Engineer"
+      //   - "Independent Principal Software Engineer"
+      //   - "Principal Software Engineer / Consultant"
+      //   - "Principal Software Engineer"   <-- printed now
+      role: "Principal Software Engineer",
       company: "Clairbytes OÜ",
       link: "https://offer-inspector.com/",
       location: "Remote",
       period: {
-        start: "May 2025",
+        start: "Feb 2025",
         startISO: "2025-05",
         end: "Present",
         endISO: "",
       },
       current: true,
-      bullets: [
-        // TODO(candidate): if you know the real figures, add them here -
-        // documents or chunks indexed, and ingestion throughput. Pattern:
-        // "...indexes documents (TODO: N documents / M chunks) at TODO: X
-        // docs/min and serves semantic search in production."
-        "Designed and shipped a document-ingestion RAG pipeline in Python (RabbitMQ/Dramatiq, PostgreSQL, Qdrant) that chunks, embeds and indexes documents and serves semantic search in production.",
-        // TODO(candidate): search latency, if measured - "...returning results
-        // in TODO: p95 latency".
-        "Integrated local LLM inference via Ollama and exposed product capabilities to AI agents through a custom MCP server, so agent workflows run on live product data without third-party inference.",
-        // TODO(candidate): the query work has a number behind it - what was the
-        // before/after? Pattern: "...rewrote its hot queries, cutting TODO:
-        // slowest endpoint from TODO: Xs to TODO: Yms."
-        "Built an AST-driven tax-calculation engine on a PostgreSQL data model designed for it, then profiled and rewrote its hot queries.",
-        // TODO(candidate): deployment frequency, uptime or environment count,
-        // if you track them - "...zero-downtime deploys TODO: N times a week
-        // across TODO: N environments."
-        "Delivered the platform on Kubernetes with GitOps releases through Argo CD for zero-downtime deploys, instrumented with Prometheus, Loki, Tempo and Grafana.",
+      // Every bullet here belongs to one of the two products, so none of them
+      // sit at company level - see `projects` below.
+      bullets: [],
+      projects: [
+        {
+          name: "Offer Inspector",
+          note: "SaaS, in production",
+          link: "https://offer-inspector.com/",
+          // Seven bullets, four printed (`roleBulletLimit`). The order is the
+          // printing order: the RAG pipeline sits third because this CV's
+          // summary claims production RAG work and this is the bullet that
+          // backs it up on the page.
+          bullets: [
+            "Built and launched Offer Inspector, a full-stack salary comparison SaaS using Next.js, React, NestJS, PostgreSQL and Go workers, covering authentication, billing, tax logic, localization and production infrastructure.",
+            "Designed an AST-based tax engine for salary calculations across Estonia and Poland, supporting multiple legal forms, net-to-gross calculations, employer costs, paid leave and effective salary comparisons.",
+            // TODO(candidate): if you know the real figures, add them here -
+            // documents or chunks indexed, and ingestion throughput. Pattern:
+            // "...indexes documents (TODO: N documents / M chunks) at TODO: X
+            // docs/min and serves semantic search in production."
+            "Designed and shipped a document-ingestion RAG pipeline in Python (RabbitMQ/Dramatiq, PostgreSQL, Qdrant) that chunks, embeds and indexes documents and serves semantic search in production.",
+            "Set up GitOps-based deployment on a self-hosted k3s cluster with Argo CD, blue-green releases, automated database migrations and encrypted secrets.",
+            // Below the cut-off on this CV. Ollama and MCP still reach the
+            // reader through Core Tech above.
+            "Added application and infrastructure observability using OpenTelemetry, Prometheus, Grafana, Loki and Tempo, including database metrics, tracing, dashboards and Slack alerts.",
+            // TODO(candidate): search latency, if measured - "...returning
+            // results in TODO: p95 latency".
+            "Integrated local LLM inference via Ollama and exposed product capabilities to AI agents through a custom MCP server, so agent workflows run on live product data without third-party inference.",
+            "Integrated Creem subscriptions with server-side entitlements, usage quotas, idempotent webhook processing, feature flags and daily exchange-rate synchronization.",
+          ],
+        },
+        {
+          name: "Embeddorium",
+          note: "open source",
+          link: "https://github.com/PerminovEugene/Embeddorium",
+          // Six bullets in the data, four on the sheet. This is a full-stack
+          // CV: the production SaaS above gets the extra line, and the last
+          // two here - plugins and the MCP server - drop.
+          bulletLimit: 4,
+          bullets: [
+            "Built a distributed ingestion pipeline with Dramatiq, RabbitMQ, PostgreSQL outbox events, idempotent jobs and bounded retries.",
+            "Separated canonical datasets from indexing pipelines, allowing the same corpus to be tested with different chunkers and embedding models while keeping experiment configurations reproducible.",
+            "Implemented dense, BM25 and hybrid retrieval with RRF, DBSF, weighted score fusion and optional cross-encoder reranking.",
+            "Built a chunker-independent evaluation system using document character spans, with Recall@K, MRR, nDCG, Hit Rate and Passage Coverage metrics.",
+            "Added auto-discovered plugins for parsers, chunkers, fetchers, filters and model providers.",
+            "Built an MCP server exposing dataset ingestion, indexing, search and evaluation workflows to AI agents.",
+          ],
+        },
       ],
     },
     {

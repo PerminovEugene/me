@@ -26,7 +26,7 @@ const plexSans = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Evgenii Perminov | Staff Software Engineer",
+  title: "Evgenii Perminov | Principal Software Engineer",
   description:
     "Personal website of Evgenii Perminov, a full-stack developer with expertise in TS, Node.js and React. Currently diving into AI and ML — RAG, embeddings and vector search. Sharing insights on programming, technology, and web development.",
   keywords: [
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     { name: "Evgenii Perminov", url: "https://www.evgeniiperminov.dev" },
   ],
   openGraph: {
-    title: "Evgenii Perminov | Staff Software Engineer",
+    title: "Evgenii Perminov | Principal Software Engineer",
     description:
       "Explore my personal website featuring projects, blog posts, and insights on AI/ML engineering, RAG pipelines, and web development.",
     url: "https://www.evgeniiperminov.dev",
@@ -119,7 +119,7 @@ export default function RootLayout({
             "@type": "Person",
             name: "Evgenii Perminov",
             url: "https://www.evgeniiperminov.dev",
-            jobTitle: "Staff Software Engineer",
+            jobTitle: "Principal Software Engineer",
             knowsAbout: [
               "Full Stack Development",
               "TypeScript",

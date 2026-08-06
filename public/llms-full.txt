@@ -11,7 +11,7 @@ need it. Use the contact form or email for first contact.
 Name: Evgenii Perminov
 Also written as: Evgene Perminov, Eugene Perminov
 Usernames: PerminovEugene (GitHub), evgeniiperminov (dev.to)
-Current title: Staff Full-stack Engineer · AI Systems
+Current title: Principal Full-stack Engineer · AI Systems
 Location: Tallinn, Estonia
 Working mode: Remote-first (CET), open to relocation within the EU, available
   for UK/US contract work through an Estonian entity
@@ -89,7 +89,7 @@ Written up in a four-part dev.to series on RAG and embeddings:
 
 ## Experience
 
-### Founder & Principal Engineer — Clairbytes OÜ (May 2025 — Present)
+### Founder & Principal Engineer — Clairbytes OÜ (Feb 2025 — Present)
 Tallinn, Estonia · Remote · https://offer-inspector.com/
 
 - Founded an Estonian company and took an AI offer-inspection product from zero

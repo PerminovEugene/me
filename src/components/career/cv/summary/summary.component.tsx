@@ -1,7 +1,7 @@
 const SummaryComponent = () => {
   return (
     <p className="text-black">
-      <b>Staff Software Engineer</b> with <b>11 years of experience</b>{" "}
+      <b>Principal Software Engineer</b> with <b>11 years of experience</b>{" "}
       building scalable and maintainable <b>cloud applications</b>.<br />
       Skilled in <b>Node.js</b>, <b>React</b>, <b>TypeScript</b>, and
       devops/cloud-native tooling.

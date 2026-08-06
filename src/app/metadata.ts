@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadataBase: Metadata = {
-  title: "Evgenii Perminov | Staff Software Engineer & Tech Enthusiast",
+  title: "Evgenii Perminov | Principal Software Engineer & Tech Enthusiast",
   description:
     "Software engineer specializing in AI/ML engineering — RAG pipelines, embeddings and vector search — on top of TypeScript, Node.js and React. Visit my portfolio, read articles on tech topics, or contact me for collaboration opportunities.",
   keywords: [
@@ -15,7 +15,7 @@ export const metadataBase: Metadata = {
     "Vector Search",
     "LLM",
     "Tech Enthusiast",
-    "Hire Staff Engineer",
+    "Hire Principal Engineer",
     "Node.js",
     "React.js",
     "TypeScript",
@@ -23,7 +23,7 @@ export const metadataBase: Metadata = {
     "Remote Developer",
   ],
   openGraph: {
-    title: "Evgenii Perminov | Staff Software Engineer",
+    title: "Evgenii Perminov | Principal Software Engineer",
     description:
       "Software engineer specializing in AI/ML engineering — RAG pipelines, embeddings and vector search — on top of TypeScript, Node.js and React. Visit for portfolio, articles, and contact information.",
     url: "https://www.evgeniiperminov.dev", // Replace with your actual URL once available
@@ -41,7 +41,7 @@ export const metadataBase: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Evgenii Perminov | Staff Software Engineer",
+    title: "Evgenii Perminov | Principal Software Engineer",
     description: "Software engineer specializing in AI/ML engineering — RAG pipelines, embeddings and vector search — on top of TypeScript, Node.js and React.",
     images: ["/files/design/me.jpg"],
   },

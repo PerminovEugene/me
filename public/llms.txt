@@ -1,6 +1,6 @@
 # Evgenii Perminov
 
-> Staff-level software engineer based in Tallinn, Estonia. Eleven years building
+> Principal-level software engineer based in Tallinn, Estonia. Eleven years building
 > production backends, now working full time on retrieval and LLM systems: RAG
 > pipelines, chunking and embedding strategy, hybrid search, reranking, and the
 > evaluation harness that proves one configuration beats another. Founder and

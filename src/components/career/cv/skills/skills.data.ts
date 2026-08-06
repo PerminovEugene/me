@@ -61,33 +61,18 @@ export const skills: Skills = [
       ],
       title: "Databases",
     },
-    {
-      technologies: [
-        Technologies.SOLID,
-        Technologies.TDD,
-        // Technologies.YAGNI,
-        Technologies.KISS,
-        Technologies.DRY,
-        Technologies.DesignPatterns,
-      ],
-      title: "Principles",
-    },
-    {
-      technologies: [
-        // Technologies.Kafka,
-        // Technologies.Prometheus,
-        Technologies.Kubernetes,
-        // Technologies.Debezium,
-        Technologies.Docker,
-        Technologies.AWS,
-        Technologies.ArgoCd,
-        // Technologies.GithubActions,
-        Technologies.CICD,
-      ],
-      title: "DevOps",
-    },
-  ],
-  [
+    // AI and Soft sit on sheet one because sheet one is the sheet that always
+    // gets read, and because the skills column beside the experience column is
+    // shorter than it - leaving them on sheet two wasted roughly 200px of
+    // paper here and told the reader nothing about the AI work until page two.
+    //
+    // They are last in the column and the AI labels are the longest strings in
+    // the file - "Retrieval-Augmented Generation (RAG)" is wider than the
+    // ~217px inner column on its own, so every AI chip wraps to two lines and
+    // the group costs roughly 260px where a plain one costs 96. Principles and
+    // DevOps therefore start sheet two (below): they are the two groups a
+    // reader never looks for on page one, and moving them buys the AI group
+    // the room it needs to land clear of the paper edge.
     {
       technologies: [
         Technologies.MCP,
@@ -98,6 +83,14 @@ export const skills: Skills = [
       ],
       title: "AI",
     },
+  ],
+  [
+    // Principles and DevOps open sheet two - they came off sheet one so the AI
+    // group there could sit clear of the paper edge. Nothing was dropped in the
+    // move: the sheet-one DevOps box was a five-chip subset of the box below,
+    // and the two chips it had that this one lacked (ArgoCd, CI/CD) are now in
+    // it. One DevOps box per page is also a hard requirement, not a tidiness
+    // one - `SkillsBlock` keys its groups by `title`.
     {
       technologies: [
         Technologies.Scrum,
@@ -111,12 +104,14 @@ export const skills: Skills = [
     },
     {
       technologies: [
-        Technologies.Jest,
-        Technologies.Mocha,
-        Technologies.Chai,
-        // Technologies.Cypress,
+        Technologies.SOLID,
+        Technologies.TDD,
+        // Technologies.YAGNI,
+        Technologies.KISS,
+        Technologies.DRY,
+        Technologies.DesignPatterns,
       ],
-      title: "Testing",
+      title: "Principles",
     },
     {
       technologies: [
@@ -126,6 +121,8 @@ export const skills: Skills = [
         Technologies.Debezium,
         Technologies.Kubernetes,
         Technologies.GithubActions,
+        Technologies.ArgoCd,
+        Technologies.CICD,
         Technologies.Aptible,
         Technologies.Heroku,
         Technologies.Okteto,
@@ -134,6 +131,15 @@ export const skills: Skills = [
         Technologies.Grafana,
       ],
       title: "DevOps",
+    },
+    {
+      technologies: [
+        Technologies.Jest,
+        Technologies.Mocha,
+        Technologies.Chai,
+        // Technologies.Cypress,
+      ],
+      title: "Testing",
     },
     // {
     //   technologies: [
