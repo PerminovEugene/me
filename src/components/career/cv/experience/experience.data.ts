@@ -104,6 +104,18 @@ const allExperience: AllExperience = [
     link: "https://offer-inspector.com/",
     startDate: "May 2025",
     endDate: "",
+    projects: [
+      {
+        name: "Offer Inspector",
+        link: "https://offer-inspector.com/",
+        note: "SaaS, in production",
+      },
+      {
+        name: "Embeddorium",
+        link: "https://github.com/PerminovEugene/Embeddorium",
+        note: "open source",
+      },
+    ],
     responsibilities: [
       "Built and deployed a containerized platform on a VPS using Kubernetes, GitOps, and Argo CD, enabling automated delivery workflows and zero-downtime releases.",
       "Designed and implemented a tax calculation engine based on AST-driven rules.",
@@ -510,7 +522,9 @@ const allExperience: AllExperience = [
       ...principles,
     ],
     type: ExperienceType.PetProject,
-    visibleOnCv: true,
+    // Listed on the CV under Clairbytes, where it was built, so it is not
+    // repeated in Pet Projects. It still counts towards the stack totals.
+    visibleOnCv: false,
   },
   {
     company:

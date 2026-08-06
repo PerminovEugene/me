@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { FaThreads } from "react-icons/fa6";
+import { toShellPath } from "@/routing/shell-path";
 
 /**
  * The persistent bottom bar, borrowed from tmux: where you are on the left,
@@ -26,12 +27,6 @@ const pathHints: Record<string, string> = {
   "/career/CV-v3": "download the PDF from the tree",
   "/career/all-stack": "pick a technology to see where I used it",
   "/contacts/thank-you": "message received — I'll reply from Tallinn",
-};
-
-/** `/career/CV` reads as a shell path: `~/career/cv`. */
-const toShellPath = (pathname: string) => {
-  if (pathname === "/") return "~";
-  return "~" + pathname.toLowerCase();
 };
 
 const StatusBar = () => {

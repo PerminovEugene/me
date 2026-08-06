@@ -6,8 +6,43 @@ import {
   FaGlobe,
 } from "react-icons/fa";
 import { MdOutlineEmail } from "react-icons/md";
-import { cvData, CvExperience } from "./cv.data";
+import { cvData, CvExperience, CvPeriod } from "./cv.data";
 import Sheet from "../cv-sheet.component";
+
+/**
+ * CV v2 - Staff Full-Stack Engineer.
+ *
+ * The PDF is this page printed, so the markup is written to survive PDF text
+ * extraction, which is what an ATS actually reads:
+ *
+ *  - DOM order is reading order: name, title, contacts, summary, core
+ *    technologies, experience (newest first, unbroken across both sheets),
+ *    education, languages. Nothing is repositioned by CSS.
+ *  - No CSS columns, no `order`, no grid areas, no transforms, and no absolute
+ *    positioning of anything that carries text.
+ *  - Bullets are real `<ul>`/`<li>` markers, not text glyphs in the content.
+ *  - Tracking stays at or under 0.08em. Wide tracking extracts as spaced-out
+ *    single characters ("E X P E R I E N C E"), which parsers do not match.
+ *  - Contacts and dates are selectable text; icons are decoration only.
+ *
+ * The timeline spine is the one decorative device, and it is built from
+ * aria-hidden absolutely-positioned boxes with no text content, so it draws a
+ * career as a sequence on screen and contributes nothing to extraction.
+ *
+ * Colour note: `tailwind.config.ts` replaces the whole `teal` scale with a
+ * single CSS variable for the site's dark TUI theme, so `text-teal-600` and
+ * friends do not exist in the compiled CSS - using them silently produced no
+ * colour at all (which is why the old bullet dots were invisible on paper).
+ * The accent below is therefore a literal hex, picked dark enough to stay
+ * legible on white when a printer drops saturation:
+ *
+ *   ink #0f172a | body #334155 | muted #64748b | rule #cbd5e1
+ *   accent #0f766e  (>7:1 on white)
+ *
+ * Sheets are hard 794x1123px pages (see ../cv-sheet.component.tsx), so the
+ * screen is the PDF: what does not fit on a sheet here would not fit on paper.
+ * Fit is controlled by `cvData.layout`, never by deleting facts from the data.
+ */
 
 const contactIcon = {
   email: MdOutlineEmail,
@@ -18,187 +53,241 @@ const contactIcon = {
   website: FaGlobe,
 };
 
-const SectionLabel = ({
-  index,
-  children,
-}: {
-  index: string;
-  children: React.ReactNode;
-}) => (
-  <div className="mb-4 flex items-center gap-3">
-    <span className="font-mono text-[13px] font-semibold text-teal-600">
-      {index}
-    </span>
-    <h2 className="text-[15px] font-bold uppercase tracking-[0.2em] text-slate-900">
+const { sheetBreakAfter, roleBulletLimit } = cvData.layout;
+
+/** `limit: 0` means "print everything". */
+const capped = (items: string[], limit: number) =>
+  limit > 0 ? items.slice(0, limit) : items;
+
+/** The sheet's own margin - @page has none. */
+const sheetClass = "cv-v2 px-12 py-10 text-slate-800";
+
+const SectionLabel = ({ children }: { children: React.ReactNode }) => (
+  <div className="mb-2.5 flex items-center gap-2.5">
+    <span aria-hidden className="h-[11px] w-[3px] shrink-0 bg-[#0f766e]" />
+    <h2 className="text-[12.5px] font-bold uppercase tracking-[0.05em] text-slate-900">
       {children}
     </h2>
-    <span className="h-px flex-1 bg-slate-200" />
+    <span aria-hidden className="h-px flex-1 bg-slate-200" />
   </div>
 );
 
-const Chip = ({ text }: { text: string }) => (
-  <span className="rounded-full border border-slate-300 px-2.5 py-[2px] font-mono text-[12px] leading-tight text-slate-700">
-    {text}
-  </span>
+/** Prints as text, parses as data. An open range shows its word instead. */
+const Period = ({ period }: { period: CvPeriod }) => (
+  <>
+    <time dateTime={period.startISO}>{period.start}</time>
+    {" - "}
+    {period.endISO ? (
+      <time dateTime={period.endISO}>{period.end}</time>
+    ) : (
+      period.end
+    )}
+  </>
 );
 
 const Role = ({ item, last }: { item: CvExperience; last: boolean }) => (
-  <div className={`relative pl-7 ${last ? "" : "pb-5"}`}>
-    {/* timeline rail + node */}
+  <article className={`cv-entry relative pl-7 ${last ? "" : "pb-[22px]"}`}>
+    {/* Decoration only: the spine and its node carry no text, are hidden from
+        assistive tech, and never appear in extracted PDF text. The node is
+        filled solid on the current role and hollow on everything before it. */}
     {!last && (
-      <span className="absolute left-[6px] top-2.5 bottom-0 w-[2px] bg-slate-200 print:bg-slate-300" />
+      <span
+        aria-hidden
+        className="absolute bottom-0 left-[5px] top-[7px] w-[2px] bg-slate-300"
+      />
     )}
-    <span className="absolute left-0 top-[6px] h-[13px] w-[13px] rounded-full border-2 border-teal-500 bg-white" />
+    <span
+      aria-hidden
+      className={[
+        "absolute left-0 top-[5px] h-[12px] w-[12px] rounded-full border-2 border-[#0f766e]",
+        item.current ? "bg-[#0f766e]" : "bg-white",
+      ].join(" ")}
+    />
 
-    <div className="break-inside-avoid">
-      {/* The period is nowrap, so on a narrow phone it drops to its own
-          line rather than forcing the row past the page edge. */}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <h3 className="text-[16.5px] font-bold text-slate-900">
-          {item.role}
-          <span className="text-slate-400"> · </span>
-          {item.link ? (
-            <a
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-teal-700 hover:underline"
-            >
-              {item.company}
-            </a>
-          ) : (
-            <span className="font-bold text-slate-700">{item.company}</span>
-          )}
-        </h3>
-        <span className="shrink-0 whitespace-nowrap font-mono text-[13px] text-slate-600">
-          {item.period}
-        </span>
-      </div>
-
-      <div className="font-mono text-[12px] uppercase tracking-wide text-slate-500">
-        {item.location}
-      </div>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+      <h3 className="text-[15px] font-bold leading-snug text-slate-900">
+        {item.role}
+      </h3>
+      {/* Nowrap so a narrow screen drops the period to its own line instead of
+          pushing the row past the sheet edge. */}
+      <span className="shrink-0 whitespace-nowrap font-mono text-[11.5px] text-slate-600">
+        <Period period={item.period} />
+      </span>
     </div>
-    <div className="h-2" />
 
-    <ul className="space-y-2">
-      {item.bullets.map((b, i) => (
-        <li
-          key={i}
-          className="relative pl-4 text-[14px] leading-relaxed text-slate-700 before:absolute before:left-0 before:top-[9px] before:h-[5px] before:w-[5px] before:rounded-full before:bg-teal-500"
+    <p className="mt-[1px] font-mono text-[11.5px] leading-snug text-slate-600">
+      {item.link ? (
+        <a
+          href={item.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-[#0f766e] hover:underline"
         >
+          {item.company}
+        </a>
+      ) : (
+        <span className="font-medium text-slate-700">{item.company}</span>
+      )}
+      {/* Literal spaces around the pipe, not padding: a gap drawn with CSS is
+          not guaranteed to become a space character in extracted PDF text, and
+          "Clairbytes OU|Remote" is one token to a parser. */}
+      <span aria-hidden className="text-slate-400">
+        {" | "}
+      </span>
+      {item.location}
+    </p>
+
+    <ul className="mt-[7px] list-disc space-y-[5px] pl-[17px] marker:text-[#0f766e]">
+      {capped(item.bullets, roleBulletLimit).map((b) => (
+        <li key={b} className="text-[13.5px] leading-[1.5] text-slate-700">
           {b}
         </li>
       ))}
     </ul>
-
-    <div className="mt-3 flex flex-wrap gap-2">
-      {item.skills.map((s) => (
-        <Chip key={s} text={s} />
-      ))}
-    </div>
-  </div>
+  </article>
 );
 
-const { sheetBreakAfter } = cvData.layout;
-
 const CvV2 = () => {
-  const sheetOne = cvData.experience.slice(0, sheetBreakAfter);
-  const sheetTwo = cvData.experience.slice(sheetBreakAfter);
+  const rolesOnSheetOne = cvData.experience.slice(0, sheetBreakAfter);
+  const rolesOnSheetTwo = cvData.experience.slice(sheetBreakAfter);
+  const { education } = cvData;
 
   return (
-    <>
-      <Sheet className="cvv2-root px-12 py-10 text-slate-800">
-        {/* ---------- Header ---------- */}
-        <header className="border-b-2 border-slate-900 pb-4">
-          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-            <h1 className="text-[36px] font-extrabold leading-none tracking-tight text-slate-900">
+    <article className="cv-v2-root">
+      <Sheet className={sheetClass}>
+        {/* ---------- 1. Name, title, contacts ---------- */}
+        <header className="border-b-2 border-slate-900 pb-3.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h1 className="text-[34px] font-bold leading-none tracking-tight text-slate-900">
               {cvData.name}
             </h1>
-            <p className="font-mono text-[14px] font-medium uppercase tracking-[0.16em] text-teal-600">
+            <p className="font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-[#0f766e]">
               {cvData.title}
             </p>
           </div>
-          <p className="mt-2 text-[14px] text-slate-600">{cvData.tagline}</p>
+          <p className="mt-2 text-[13.5px] leading-snug text-slate-600">
+            {cvData.tagline}
+          </p>
 
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[13.5px]">
-            {cvData.contacts.map((c) => {
-              const Icon = contactIcon[c.icon];
-              return (
-                <a
-                  key={c.label}
-                  href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-slate-600 transition-colors hover:text-teal-700"
-                >
-                  <Icon className="shrink-0 text-teal-500" />
-                  <span>{c.label}</span>
-                </a>
-              );
-            })}
-          </div>
+          {/* A list, not a row of loose links: every contact is its own block
+              in the source, so no extractor can run two values together into
+              one token. Each value is plain text next to its icon, and the
+              icons are decoration - the address is readable without them. */}
+          <address className="mt-3 not-italic">
+            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[13px]">
+              {cvData.contacts.map((c) => {
+                const Icon = contactIcon[c.icon];
+                return (
+                  <li key={c.label}>
+                    <a
+                      href={c.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 text-slate-700 transition-colors hover:text-[#0f766e]"
+                    >
+                      <Icon aria-hidden className="shrink-0 text-[#0f766e]" />
+                      <span>{c.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </address>
         </header>
 
-        {/* ---------- Summary ---------- */}
-        <section className="mt-6">
-          <p className="text-[14.5px] leading-relaxed text-slate-700">
+        {/* ---------- 2. Summary ---------- */}
+        <section className="mt-5">
+          <SectionLabel>Summary</SectionLabel>
+          <p className="text-[13.5px] leading-[1.5] text-slate-700">
             {cvData.summary}
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {cvData.focus.map((f) => (
-              <span
-                key={f}
-                className="rounded bg-teal-50 px-2.5 py-[3px] font-mono text-[12px] font-medium text-teal-800"
-              >
-                {f}
-              </span>
-            ))}
-          </div>
         </section>
 
-        {/* ---------- Experience (continues on sheet two) ---------- */}
-        <section className="mt-7">
-          <SectionLabel index="01">Experience</SectionLabel>
-          {sheetOne.map((item) => (
-            <Role key={item.company} item={item} last={false} />
+        {/* ---------- 3. Core technologies ---------- */}
+        <section className="mt-5">
+          <SectionLabel>Core Technologies</SectionLabel>
+          <ul className="space-y-[3px]">
+            {cvData.coreTech.map((s) => (
+              <li
+                key={s.group}
+                className="cv-entry text-[12.5px] leading-[1.45] text-slate-700"
+              >
+                <span className="font-semibold text-slate-900">
+                  {s.group}:
+                </span>{" "}
+                {s.items}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ---------- 4. Experience (runs onto sheet two) ---------- */}
+        <section className="mt-5">
+          <SectionLabel>Experience</SectionLabel>
+          {rolesOnSheetOne.map((item, i) => (
+            <Role
+              key={item.company}
+              item={item}
+              last={i === rolesOnSheetOne.length - 1}
+            />
           ))}
         </section>
       </Sheet>
 
-      <Sheet className="cvv2-root px-12 py-10 text-slate-800" last>
+      <Sheet className={sheetClass} last>
         <section>
-          {sheetTwo.map((item, i) => (
+          <SectionLabel>Experience (continued)</SectionLabel>
+          {rolesOnSheetTwo.map((item, i) => (
             <Role
               key={item.company}
               item={item}
-              last={i === sheetTwo.length - 1}
+              last={i === rolesOnSheetTwo.length - 1}
             />
           ))}
         </section>
 
-        {/* ---------- Education & Languages ---------- */}
-        <section className="mt-7">
-          <SectionLabel index="02">Education &amp; Languages</SectionLabel>
-          <div className="flex flex-row items-baseline justify-between gap-2">
-            <div>
-              <a
-                href={cvData.education.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[14px] font-semibold text-teal-700 hover:underline"
-              >
-                {cvData.education.place}
-              </a>
-              <div className="text-[13px] text-slate-600">
-                {cvData.education.line}
-              </div>
-            </div>
-            <div className="text-[13px] text-slate-600">{cvData.languages}</div>
+        {/* ---------- 5. Education ---------- */}
+        <section className="cv-entry mt-6">
+          <SectionLabel>Education</SectionLabel>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <h3 className="text-[13.5px] font-bold leading-snug text-slate-900">
+              {education.degree}
+            </h3>
+            <span className="shrink-0 whitespace-nowrap font-mono text-[11.5px] text-slate-600">
+              <time dateTime={education.start}>{education.start}</time>
+              {" - "}
+              <time dateTime={education.end}>{education.end}</time>
+            </span>
           </div>
+          <p className="mt-[1px] font-mono text-[11.5px] leading-snug text-slate-600">
+            <a
+              href={education.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#0f766e] hover:underline"
+            >
+              {education.place}
+            </a>
+          </p>
+        </section>
+
+        {/* ---------- 6. Languages ---------- */}
+        <section className="cv-entry mt-6">
+          <SectionLabel>Languages</SectionLabel>
+          <ul className="space-y-[3px]">
+            {cvData.languages.map((l) => (
+              <li
+                key={l.name}
+                className="text-[13px] leading-[1.45] text-slate-700"
+              >
+                <span className="font-semibold text-slate-900">{l.name}:</span>{" "}
+                {l.level}
+              </li>
+            ))}
+          </ul>
         </section>
       </Sheet>
-    </>
+    </article>
   );
 };
 

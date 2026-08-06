@@ -4,6 +4,17 @@ export type UsedTechnology = {
   technology: Technologies;
 };
 
+/**
+ * A named product shipped under one employer. It exists so a company that
+ * ships more than one thing can say so on a single line.
+ */
+export type ExperienceProject = {
+  name: string;
+  link: string;
+  /** What kind of thing it is, in two or three words — the line has no more room. */
+  note: string;
+};
+
 export type Experience = {
   title: string;
   merged?: boolean;
@@ -12,6 +23,7 @@ export type Experience = {
   startDate: string;
   endDate: string;
   stack?: UsedTechnology[];
+  projects?: ExperienceProject[];
   responsibilities: string[];
   link: string | string[];
   months: number;

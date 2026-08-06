@@ -78,6 +78,18 @@ export const tracks: LearningTrack[] = [
  */
 export const learningItems: LearningItem[] = [
   {
+    title: "Stanford CS329A: Self-Improving AI Agents",
+    medium: Medium.Video,
+    status: Status.Running,
+    source: "Stanford Online · Autumn 2025",
+    language: Language.English,
+    link: "https://www.youtube.com/playlist?list=PLangBM27OtEA",
+    startDate: "August 2026",
+    progress: { done: 1, total: 9 },
+    track: "ai-engineering",
+    tags: ["llm", "ai", "agents"],
+  },
+  {
     title: "Stanford CME295: Transformers and Large Language Models",
     medium: Medium.Video,
     status: Status.Running,

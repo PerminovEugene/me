@@ -161,19 +161,64 @@ body {
 /* The CVs are laid out on fixed 794x1123px sheets (src/components/career/
    cv-sheet.component.tsx) and the print page box is declared at exactly that
    pixel size, so a sheet is a page — there is no reflow between screen and
-   PDF and nothing here needs to nudge the pagination. */
+   PDF and nothing here needs to nudge the pagination.
+
+   794x1123px at 96dpi *is* A4 (210x297mm). The page box is declared in px
+   rather than as `size: A4` on purpose: A4 in mm is 793.7px wide, and that
+   third of a pixel is enough for Chrome to call the sheet an overflow and
+   emit a blank page after every one of them. Margins are zero for the same
+   reason — the sheet's own padding is the margin, so the paper edge cannot
+   drift away from what the screen showed. */
 @media print {
   html,
   body {
     background: #fff;
     color: #000;
+    /* The shell sizes the body to the viewport and stacks it as a flex
+       column. On paper that is a screen-height slab of empty page after the
+       last sheet, and the utilities that set it are classes — an element
+       selector cannot outrank them. */
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  /* Chip fills, rules and accent colours are content, not decoration: they
-     must survive the print dialog's "background graphics" default. */
+  /* Rules, markers and accent colours are content, not decoration: they must
+     survive the print dialog's "background graphics" default. */
+  body,
   .cv-sheet,
   .cv-sheet * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  /* Defensive only: the sheets are hard-sized to the page box, so nothing
+     should ever reflow. If a font substitution ever pushes a line, an entry
+     moves whole to the next page instead of splitting a heading from its
+     bullets, and a heading never lands alone at the foot of a page. */
+  .cv-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-sheet h1,
+  .cv-sheet h2,
+  .cv-sheet h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv-sheet li,
+  .cv-sheet p {
+    orphans: 2;
+    widows: 2;
+  }
+
+  /* Links stay clickable in the PDF, and keep their own colour rather than
+     the UA's blue — but they are never reduced to colour alone, since the
+     surrounding text names every URL in full. */
+  .cv-sheet a {
+    text-decoration: none;
   }
 }

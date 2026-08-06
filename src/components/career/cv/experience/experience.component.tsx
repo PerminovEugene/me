@@ -1,5 +1,6 @@
+import { Fragment } from "react";
 import allExperience from "./experience.data";
-import { Experience } from "./experience.types";
+import { Experience, ExperienceProject } from "./experience.types";
 
 const onlyYear = (date: string) => date.split(" ")[1];
 
@@ -12,6 +13,35 @@ const CompanyLink = ({ experience }: { experience: Experience }) => {
     </h4>
   );
 };
+
+/**
+ * The products shipped under one company, on one line. The label is there
+ * because the line answers a question the company name raises — what did this
+ * company actually ship — and the sheet has no room to answer it twice.
+ */
+const Projects = ({ projects }: { projects: ExperienceProject[] }) => (
+  <div className="mt-0.5 flex items-baseline">
+    <span className="mr-2 shrink-0 text-[9px] font-semibold uppercase tracking-[0.14em] text-gray-500">
+      Projects
+    </span>
+    <span className="text-xs leading-snug text-gray-600">
+      {projects.map((project, index) => (
+        <Fragment key={project.link}>
+          {index > 0 && <span className="mx-1.5 text-gray-400">/</span>}
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href={project.link}
+            className="font-semibold text-blue-500 hover:underline"
+          >
+            {project.name}
+          </a>{" "}
+          <span>({project.note})</span>
+        </Fragment>
+      ))}
+    </span>
+  </div>
+);
 
 const isSameYear = (e: Experience) => {
   return onlyYear(e.startDate) === onlyYear(e.endDate);
@@ -49,6 +79,7 @@ const ExperienceEpisode = ({ experience }: { experience: Experience }) => {
 
         <span className="ml-1">{experience.location}</span>
       </div>
+      {experience.projects && <Projects projects={experience.projects} />}
       <div>
         <ul className="list-disc pl-5 mt-1">
           {experience.responsibilities.map((item, index) => (

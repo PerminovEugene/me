@@ -5,9 +5,9 @@ import { SheetPageRule } from "@/components/career/cv-sheet.component";
 
 export const metadata: Metadata = {
   ...metadataBase,
-  title: "Evgenii Perminov: CV — Full-stack Engineer, AI Systems",
+  title: "Evgenii Perminov: CV — Applied AI / Retrieval Engineer",
   description:
-    "CV of Evgenii Perminov — Staff Full-stack Engineer working on AI systems: RAG pipelines, hybrid search and retrieval evaluation, LLM and MCP integration, on top of 11 years of Node.js/TypeScript distributed backends.",
+    "CV of Evgenii Perminov — Applied AI / Retrieval Engineer: RAG pipelines, chunking and embeddings, hybrid dense and BM25 search, reranking and retrieval evaluation, on top of 11 years of Node.js/TypeScript distributed backends.",
 };
 
 const CVv3Page = () => {
