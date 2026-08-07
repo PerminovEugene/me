@@ -22,7 +22,7 @@ const paths: { href: string; blurb: string }[] = [
     blurb: "Eleven years, role by role — three CVs of it",
   },
   {
-    href: routes.career.next.allStack.link,
+    href: routes.career.next.techStack.link,
     blurb: "Every technology, mapped to where I actually used it",
   },
   {

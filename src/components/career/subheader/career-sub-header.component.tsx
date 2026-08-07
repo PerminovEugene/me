@@ -6,7 +6,7 @@ import { HeaderLevel } from "@/components/header/header-level.component";
 import { HeaderConfig, HeaderConfigItem } from "@/components/header/config";
 import CvVersionsSubHeader from "./cv-versions-sub-header.component";
 
-const { cv, allStack } = routes.career.next;
+const { cv, techStack } = routes.career.next;
 
 export const careerSubHeaderConfig: HeaderConfig = [
   {
@@ -18,9 +18,9 @@ export const careerSubHeaderConfig: HeaderConfig = [
     subHeaderComponent: CvVersionsSubHeader,
   },
   {
-    link: allStack.link,
-    text: allStack.text,
-    path: "all-stack",
+    link: techStack.link,
+    text: techStack.text,
+    path: "tech-stack",
     subHeaderComponent: null,
   },
 ];

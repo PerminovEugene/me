@@ -16,7 +16,7 @@ import { SITE_URL, excludedPaths } from "./crawl-policy";
  *
  *  2. Every URL that returns 200 and is worth reading must be listed. The
  *     previous version reached 3 of the 13 real pages — the three CVs and the
- *     all-stack chart were all missing, which is most of the evidence that
+ *     tech-stack chart were all missing, which is most of the evidence that
  *     this person can do the job.
  *
  * `excludedPaths` is applied as a filter at the end rather than trusted to
@@ -39,7 +39,7 @@ const updated = {
   home: "2026-08-04",
   cv: "2026-08-04",
   cvFullStack: "2026-08-03",
-  allStack: "2026-08-03",
+  techStack: "2026-08-03",
   blogIndex: "2026-08-04",
   learning: "2026-08-04",
   contacts: "2026-08-03",
@@ -76,7 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "monthly",
       0.8,
     ),
-    entry("/career/all-stack", updated.allStack, "monthly", 0.8),
+    entry("/career/tech-stack", updated.techStack, "monthly", 0.8),
 
     entry("/blog", updated.blogIndex, "weekly", 0.8),
 

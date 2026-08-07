@@ -7,14 +7,14 @@ argument-hint: "[v1 | v2 | v3 | all]"
 # Validate a CV
 
 Three CVs, one document written for three readers. Each is a stack of fixed
-794x1123px sheets — the screen *is* the PDF — so validation is arithmetic on a
+794x1123px sheets — the screen _is_ the PDF — so validation is arithmetic on a
 known box, not an opinion about whitespace.
 
-| CV | Route | Component | Data |
-| --- | --- | --- | --- |
-| v1 "Complete" | `/career/CV` | `src/app/career/CV/page.tsx` + `src/components/career/cv/**` | `cv/experience/experience.data.ts`, `cv/skills/skills.data.ts`, … |
-| v2 "Full_Stack" | `/career/CV-v2` | `career/cv-v2/cv-v2.component.tsx` | `career/cv-v2/cv.data.ts` |
-| v3 "AI_Engineer" | `/career/CV-v3` | `career/cv-v3/cv-v3.component.tsx` | `career/cv-v3/cv.data.ts` |
+| CV               | Route           | Component                                                    | Data                                                              |
+| ---------------- | --------------- | ------------------------------------------------------------ | ----------------------------------------------------------------- |
+| v1 "Complete"    | `/career/CV`    | `src/app/career/CV/page.tsx` + `src/components/career/cv/**` | `cv/experience/experience.data.ts`, `cv/skills/skills.data.ts`, … |
+| v2 "Full_Stack"  | `/career/CV-v2` | `career/cv-v2/cv-v2.component.tsx`                           | `career/cv-v2/cv.data.ts`                                         |
+| v3 "AI_Engineer" | `/career/CV-v3` | `career/cv-v3/cv-v3.component.tsx`                           | `career/cv-v3/cv.data.ts`                                         |
 
 No argument means validate all three.
 
@@ -44,11 +44,11 @@ You cannot open a browser (`CLAUDE.md`). Estimate instead:
 
 **Usable box** = sheet minus its own padding (the sheet's `className`):
 
-| CV | Padding | Usable box (w x h) |
-| --- | --- | --- |
-| v1 | `p-6` = 24px | 746 x 1075 |
-| v2 | `px-12 py-10` = 48/40px | 698 x 1043 |
-| v3 | `px-[42px] py-[34px]` | 710 x 1055 |
+| CV  | Padding                 | Usable box (w x h) |
+| --- | ----------------------- | ------------------ |
+| v1  | `p-6` = 24px            | 746 x 1075         |
+| v2  | `px-12 py-10` = 48/40px | 698 x 1043         |
+| v3  | `px-[42px] py-[34px]`   | 710 x 1055         |
 
 **Per text block**: `chars-per-line ≈ usable-width / (0.5 x font-size-px)`, then
 `height = ceil(chars / chars-per-line) x font-size x line-height`, plus the
@@ -70,12 +70,12 @@ not a violation — uneven column bottoms are what two columns look like — but
 report it when it exceeds ~200px, because that is space a section could move
 into.
 
-| Bottom gap | Fill | Verdict |
-| --- | --- | --- |
-| > 160px | < 85% | Underfilled — rule 1 violation |
-| 24–160px | 85–98% | Pass |
-| < 24px | > 98% | **Violation: no bottom padding.** Content sits flush against the paper edge |
-| negative | > 100% | Violation — clipped. Report the overshoot in px |
+| Bottom gap | Fill   | Verdict                                                                     |
+| ---------- | ------ | --------------------------------------------------------------------------- |
+| > 160px    | < 85%  | Underfilled — rule 1 violation                                              |
+| 24–160px   | 85–98% | Pass                                                                        |
+| < 24px     | > 98%  | **Violation: no bottom padding.** Content sits flush against the paper edge |
+| negative   | > 100% | Violation — clipped. Report the overshoot in px                             |
 
 The last two bands are the point of this rule and the reason it is not simply
 "fill the page". A sheet measured at 99% has no margin for error: the sheet's
@@ -85,8 +85,8 @@ added word pushes it into the `overflow-hidden` clip. **Aim for a bottom gap
 of roughly one blank line to a third of the sheet padding** — enough that the
 eye sees the page end deliberately.
 
-The estimate is ±5%, so a gap under ~50px is *"too close to call — run it
-yourself"*, not a verdict, and so is anything landing in 95–105%. The author's
+The estimate is ±5%, so a gap under ~50px is _"too close to call — run it
+yourself"_, not a verdict, and so is anything landing in 95–105%. The author's
 own check is
 `npm run cv:pdf` (renders all three through headless Chrome into
 `public/files/cv/`). **Do not run it** — it starts the dev server and a
@@ -153,12 +153,14 @@ Fix shape for v2/v3, keeping every value selectable text and DOM order intact:
 ```tsx
 <ul className="grid grid-cols-3 gap-x-6 gap-y-1">
   {cvData.contacts.map((c) => (
-    <li key={c.label} className="min-w-0 whitespace-nowrap">…</li>
+    <li key={c.label} className="min-w-0 whitespace-nowrap">
+      …
+    </li>
   ))}
 </ul>
 ```
 
-Grid fills row-wise, so order the six contacts so each *column* pairs sensibly
+Grid fills row-wise, so order the six contacts so each _column_ pairs sensibly
 (email/phone, github/linkedin, site/location reading across the two rows).
 
 ### 4a — every contact occupies exactly one line
@@ -199,22 +201,22 @@ text width   = column width - icon width - icon gap    (0 if no icon)
 budget chars ≈ text width / (0.5 x font-size-px)
 ```
 
-| CV | Usable w | gap-x | Column | Icon+gap | Font | Budget |
-| --- | --- | --- | --- | --- | --- | --- |
-| v1 | 746 | `gap-x-8` 32 | ~227 | ~19 | 14px (`text-sm`) | **~29 chars** |
-| v2 | 698 | `gap-x-6` 24 | ~217 | ~19 | 13px | **~30 chars** |
-| v3 | 710 | `gap-x-6` 24 | ~221 | none | 11px | **~40 chars** |
+| CV  | Usable w | gap-x        | Column | Icon+gap | Font             | Budget        |
+| --- | -------- | ------------ | ------ | -------- | ---------------- | ------------- |
+| v1  | 746      | `gap-x-8` 32 | ~227   | ~19      | 14px (`text-sm`) | **~29 chars** |
+| v2  | 698      | `gap-x-6` 24 | ~217   | ~19      | 13px             | **~30 chars** |
+| v3  | 710      | `gap-x-6` 24 | ~221   | none     | 11px             | **~40 chars** |
 
 Then count the characters of every rendered `label` / `text`. Today's values:
 
-| Contact | Chars |
-| --- | --- |
-| `linkedin.com/in/Eugene-Perminov` | 31 |
-| `github.com/PerminovEugene` | 25 |
-| `perminov.eugene@gmail.com` | 25 |
-| `dev.to/evgeniiperminov` | 22 |
-| `evgeniiperminov.dev` | 19 |
-| `+372-5368-5244` | 14 |
+| Contact                           | Chars |
+| --------------------------------- | ----- |
+| `linkedin.com/in/Eugene-Perminov` | 31    |
+| `github.com/PerminovEugene`       | 25    |
+| `perminov.eugene@gmail.com`       | 25    |
+| `dev.to/evgeniiperminov`          | 22    |
+| `evgeniiperminov.dev`             | 19    |
+| `+372-5368-5244`                  | 14    |
 
 The LinkedIn label is over budget in v1 and v2 — that is why it is the one that
 breaks. Anything within ~2 chars of the budget counts as over: the estimate is
@@ -223,19 +225,19 @@ breaks. Anything within ~2 chars of the budget counts as over: the estimate is
 **Fix an over-budget contact by shortening the visible label, never the
 `href`.** The link target stays the full canonical URL; only the text shrinks:
 
-| Instead of | Print | Chars |
-| --- | --- | --- |
-| `linkedin.com/in/Eugene-Perminov` | `in/Eugene-Perminov` | 18 |
-| `github.com/PerminovEugene` | `PerminovEugene` | 14 |
-| `dev.to/evgeniiperminov` | `dev.to/evgeniiperminov` | 22 (fits) |
+| Instead of                        | Print                    | Chars     |
+| --------------------------------- | ------------------------ | --------- |
+| `linkedin.com/in/Eugene-Perminov` | `in/Eugene-Perminov`     | 18        |
+| `github.com/PerminovEugene`       | `PerminovEugene`         | 14        |
+| `dev.to/evgeniiperminov`          | `dev.to/evgeniiperminov` | 22 (fits) |
 
 Dropping the domain is safe here because the icon already names the service and
 the `href` still carries it for anyone clicking. Shrinking the font or widening
 the column is not the fix — the font size is a last resort per **the one rule**,
 and the column width is fixed by the paper.
 
-Report an over-budget contact with both numbers, e.g. *"`linkedin.com/in/Eugene-Perminov`
-is 31 chars against a ~30-char column in v2 — wraps to a second line."*
+Report an over-budget contact with both numbers, e.g. _"`linkedin.com/in/Eugene-Perminov`
+is 31 chars against a ~30-char column in v2 — wraps to a second line."_
 
 ## Rule 5 — employment entries
 
@@ -263,7 +265,7 @@ Current state, so you know what you are looking at:
 - **v2** — no stack field anywhere; `CvExperience`/`CvRoleProject` end at
   `bullets`.
 - **v1** — `Experience.stack` is `UsedTechnology[]`, but
-  `experience.component.tsx` never renders it; it feeds `/career/all-stack`.
+  `experience.component.tsx` never renders it; it feeds `/career/tech-stack`.
 
 So rule 5 fails for most entries in all three CVs. Report it per entry, and
 recommend the fix as: add `stack` to the entry type, render one line after
@@ -313,4 +315,4 @@ npm run lint
 
 Run these after applying any fix, and again if the fix touched a shared type
 (`Experience`, `CvExperience`, `CvRoleProject`) — those are used by
-`/career/all-stack` and the projects page too.
+`/career/tech-stack` and the projects page too.

@@ -32,20 +32,20 @@ Types live in `learning.types.ts`; the content lives in `learning.data.ts`.
 
 One book, course, article or video.
 
-| Field | Required | Notes |
-| --- | --- | --- |
-| `title` | yes | What the thing is called. |
-| `medium` | yes | `Medium.Book \| Course \| Article \| Video`. Decides which medium page it appears on. |
-| `status` | yes | See below. |
-| `source` | no | Who made it — author, instructor, school, channel. |
-| `language` | yes | `Language.English \| Estonian`. What the material is *in*, not what it is about. Printed on the source line, but only where the list holds more than one — see §5. |
-| `link` | no | Where it lives, if public. Turns the title into an outbound link with a `↗`. |
-| `startDate` | no | `"September 2025"` — the same `Month YYYY` format the CV and the all-stack chart use — with an optional leading day, `"3 September 2025"`, for anything started on a day worth recording. Absent while queued. |
-| `endDate` | no | Same format. Absent while running. |
-| `track` | no | A `LearningTrack.id`. Absent means it serves nothing but itself. |
-| `tags` | yes | Free-form strings, lowercase. The filter chips are built from these. |
-| `progress` | no | `{ done, total }` for anything that comes in parts — a lecture series, a modular course, a book read by chapter. Renders as `1/9 watched` beside the source, verb from `MediumConfig.progressVerb`, followed by the meter (see §5) once `total > 1`. `running` says a thing is open; this says how far in. |
-| `note` | no | One line: why it is on the list, or what came out of it. |
+| Field       | Required | Notes                                                                                                                                                                                                                                                                                                      |
+| ----------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`     | yes      | What the thing is called.                                                                                                                                                                                                                                                                                  |
+| `medium`    | yes      | `Medium.Book \| Course \| Article \| Video`. Decides which medium page it appears on.                                                                                                                                                                                                                      |
+| `status`    | yes      | See below.                                                                                                                                                                                                                                                                                                 |
+| `source`    | no       | Who made it — author, instructor, school, channel.                                                                                                                                                                                                                                                         |
+| `language`  | yes      | `Language.English \| Estonian`. What the material is _in_, not what it is about. Printed on the source line, but only where the list holds more than one — see §5.                                                                                                                                         |
+| `link`      | no       | Where it lives, if public. Turns the title into an outbound link with a `↗`.                                                                                                                                                                                                                               |
+| `startDate` | no       | `"September 2025"` — the same `Month YYYY` format the CV and the tech-stack chart use — with an optional leading day, `"3 September 2025"`, for anything started on a day worth recording. Absent while queued.                                                                                            |
+| `endDate`   | no       | Same format. Absent while running.                                                                                                                                                                                                                                                                         |
+| `track`     | no       | A `LearningTrack.id`. Absent means it serves nothing but itself.                                                                                                                                                                                                                                           |
+| `tags`      | yes      | Free-form strings, lowercase. The filter chips are built from these.                                                                                                                                                                                                                                       |
+| `progress`  | no       | `{ done, total }` for anything that comes in parts — a lecture series, a modular course, a book read by chapter. Renders as `1/9 watched` beside the source, verb from `MediumConfig.progressVerb`, followed by the meter (see §5) once `total > 1`. `running` says a thing is open; this says how far in. |
+| `note`      | no       | One line: why it is on the list, or what came out of it.                                                                                                                                                                                                                                                   |
 
 ### `Status`
 
@@ -65,10 +65,10 @@ process has:
 A named pursuit — the "I am learning X" part, as opposed to the individual
 things being read.
 
-| Field | Notes |
-| --- | --- |
-| `id` | Referenced by `LearningItem.track`. |
-| `title` | Rendered as the pane title. |
+| Field   | Notes                               |
+| ------- | ----------------------------------- |
+| `id`    | Referenced by `LearningItem.track`. |
+| `title` | Rendered as the pane title.         |
 
 A track is **a name and nothing else**. It carries no dates, no counts and no
 prose: the numbers are derived from the items pointing at it (`trackStats`), and
@@ -79,13 +79,13 @@ The items are the evidence; the track only groups them.
 
 `mediaOrder` fixes the order; `mediaConfig` describes each one.
 
-| Field | Used for |
-| --- | --- |
-| `slug` | URL segment, and the `path` the nav row matches on. |
-| `label` | Nav row, page heading, sitemap. One name for the whole flow. |
-| `column` | The value printed in the log's MEDIUM column. |
-| `progressVerb` | Completes an item's `progress`: `read`, `done`, `watched`. |
-| `blurb` | Sits under that page's heading; also its meta description. |
+| Field          | Used for                                                     |
+| -------------- | ------------------------------------------------------------ |
+| `slug`         | URL segment, and the `path` the nav row matches on.          |
+| `label`        | Nav row, page heading, sitemap. One name for the whole flow. |
+| `column`       | The value printed in the log's MEDIUM column.                |
+| `progressVerb` | Completes an item's `progress`: `read`, `done`, `watched`.   |
+| `blurb`        | Sits under that page's heading; also its meta description.   |
 
 ---
 
@@ -120,9 +120,9 @@ Nothing below is typed into the config. All of it lives in `learning.lib.ts`.
 
 ## 4. Routes and navigation
 
-| Route | Renders |
-| --- | --- |
-| `/learning` | Tracks, then the full log. The **Search** row in the nav. |
+| Route                | Renders                                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------------------- |
+| `/learning`          | Tracks, then the full log. The **Search** row in the nav.                                      |
 | `/learning/[medium]` | The log, filtered to one medium. Statically generated from `mediaOrder`; an unknown slug 404s. |
 
 **The navigation is the medium filter.** Picking Books is the same act as
@@ -177,13 +177,13 @@ STATUS    TITLE                              MEDIUM   DATES
   on `/learning/books` it would print the same word down the page. The nav
   already said which slice you are in.
 - **The language disappears the same way.** It sits on the source line — it is
-  part of what the source *is* — and is printed only where the list in scope
+  part of what the source _is_ — and is printed only where the list in scope
   holds more than one, so `/learning/videos` never repeats "english" down the
   page. Scope is the whole list, not what survives the filter, so the line does
   not appear and vanish while you type.
 - **Progress in parts is drawn as well as counted.** Anything with more than
   one part carries a meter after its `1/9 watched` count: one cell per part,
-  the same character-cell strip the all-stack chart is built from, so how far
+  the same character-cell strip the tech-stack chart is built from, so how far
   in a thing is reads without arithmetic. Filled cells are amber while the item
   runs (matching its left rule), `--muted` once it is dropped and `--fg`
   otherwise; empty cells are `--rule`. The meter is `aria-hidden` — the count
@@ -193,16 +193,16 @@ STATUS    TITLE                              MEDIUM   DATES
   `lg:contents` on the meta wrapper so the same DOM serves both layouts and the
   reading order stays right on a phone.
 
-Explicitly **not** a second month strip. The all-stack chart already owns that
+Explicitly **not** a second month strip. The tech-stack chart already owns that
 instrument; a second timeline would read as the same chart twice.
 
 ### Filters
 
-| Control | Semantics |
-| --- | --- |
-| Search | Substring match over title, source, language, note, medium, status, track title and tags. `Escape` clears. |
-| Tags | **AND** — narrowing is what a reader wants once they have picked one. A chip that would empty the log is `disabled`, so the UI never hands back a blank page. Chips are built from everything in scope, not from what survives the current filter, so the row keeps its shape while you narrow. |
-| Tracks | Single-select, index page only. A medium page is already a slice; a track on top of it would be a filter of a filter. |
+| Control | Semantics                                                                                                                                                                                                                                                                                       |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Search  | Substring match over title, source, language, note, medium, status, track title and tags. `Escape` clears.                                                                                                                                                                                      |
+| Tags    | **AND** — narrowing is what a reader wants once they have picked one. A chip that would empty the log is `disabled`, so the UI never hands back a blank page. Chips are built from everything in scope, not from what survives the current filter, so the row keeps its shape while you narrow. |
+| Tracks  | Single-select, index page only. A medium page is already a slice; a track on top of it would be a filter of a filter.                                                                                                                                                                           |
 
 Tags also appear on each row as `#tag` and toggle the same filter. The row is
 never a link as a whole — the title is, when it has one — so the tag buttons

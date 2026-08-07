@@ -124,7 +124,7 @@ export const skills: Skills = [
     // Principal CV: unfalsifiable, unranked, and claimed by every candidate.
     // The other two were not soft skills at all and moved down into
     // Engineering Practices. The technologies stay in the enum and still carry
-    // their months on /career/all-stack; only this box stopped printing them.
+    // their months on /career/tech-stack; only this box stopped printing them.
     //
     // {
     //   technologies: [

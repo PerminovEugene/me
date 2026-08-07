@@ -17,7 +17,7 @@ Router application.
     — focused on TypeScript, Node.js, backend, and full-stack work.
   - [AI Engineer CV](https://www.evgeniiperminov.dev/career/cv/ai-engineer) —
     focused on applied AI, retrieval, and supporting backend experience.
-  - [All Stack](https://www.evgeniiperminov.dev/career/all-stack) — a timeline
+  - [Tech Stack](https://www.evgeniiperminov.dev/career/tech-stack) — a timeline
     of technologies and where they were used.
 - **Learning** (`/learning`) — a searchable, filterable log of books, courses,
   articles, and videos that are queued, in progress, completed, or dropped.
@@ -60,12 +60,12 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the local development server. |
-| `npm run build` | Create a production build. |
-| `npm run start` | Serve the production build. |
-| `npm run lint` | Run the project’s ESLint checks. |
+| Command          | Purpose                              |
+| ---------------- | ------------------------------------ |
+| `npm run dev`    | Start the local development server.  |
+| `npm run build`  | Create a production build.           |
+| `npm run start`  | Serve the production build.          |
+| `npm run lint`   | Run the project’s ESLint checks.     |
 | `npm run cv:pdf` | Regenerate all downloadable CV PDFs. |
 
 There is currently no automated test suite; linting and a production build are

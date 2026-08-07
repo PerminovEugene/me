@@ -110,7 +110,7 @@ STACK_CONFIG = {
     "uwp":              {"file": "stacks/uwp.csv"},
 }
 
-# Common columns for all stacks
+# Common columns for tech stacks
 _STACK_COLS = {
     "search_cols": ["Category", "Guideline", "Description", "Do", "Don't"],
     "output_cols": ["Category", "Guideline", "Description", "Do", "Don't", "Code Good", "Code Bad", "Severity", "Docs URL"]

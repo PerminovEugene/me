@@ -77,7 +77,7 @@ const CVPage = () => {
                   column, which is where sheet two runs out of paper, and the
                   section the Architecture group needed room for was this one.
                   Nothing was lost from the file: the projects still carry
-                  `visibleOnCv` and their full stacks feed /career/all-stack,
+                  `visibleOnCv` and their full stacks feed /career/tech-stack,
                   and `pet-projects.component.tsx` is intact - restoring the
                   section is this block and its import. */}
             </>

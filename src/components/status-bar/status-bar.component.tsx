@@ -25,7 +25,7 @@ const pathHints: Record<string, string> = {
   "/career/cv/hand-crafted": "download the PDF from the tree",
   "/career/cv/full-stack-engineer": "download the PDF from the tree",
   "/career/cv/ai-engineer": "download the PDF from the tree",
-  "/career/all-stack": "pick a technology to see where I used it",
+  "/career/tech-stack": "pick a technology to see where I used it",
   "/contacts/thank-you": "message received — I'll reply from Tallinn",
 };
 

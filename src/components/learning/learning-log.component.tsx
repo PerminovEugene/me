@@ -44,7 +44,7 @@ const haystack = (item: LearningItem, tracks: LearningTrack[]) =>
 
 /**
  * How far in, drawn. One cell per part, the same character-cell strip the
- * all-stack chart is built from — so a lecture series reads as nine boxes with
+ * tech-stack chart is built from — so a lecture series reads as nine boxes with
  * one filled rather than as a fraction you have to do arithmetic on. It is
  * `aria-hidden` on purpose: the count beside it already says the same thing in
  * words, and a screen reader does not need it twice.

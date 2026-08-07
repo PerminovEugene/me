@@ -41,9 +41,9 @@ export const routes = {
         link: "/career/cv/ai-engineer",
         text: "AI Engineer",
       },
-      allStack: {
-        link: "/career/all-stack",
-        text: "All Stack",
+      techStack: {
+        link: "/career/tech-stack",
+        text: "Tech Stack",
       },
       // resources: {
       //   link: "/career/resources",

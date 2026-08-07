@@ -73,7 +73,7 @@ export const tracks: LearningTrack[] = [
  * The log itself, newest first within each status — the order on the page is
  * computed, so this list only has to stay readable.
  *
- * Dates are "Month YYYY", the same format the CV and the all-stack chart use,
+ * Dates are "Month YYYY", the same format the CV and the tech-stack chart use,
  * with an optional day in front — "3 August 2026" — for anything started on a
  * day worth recording. A running item has no end date; a queued one has no
  * dates at all.

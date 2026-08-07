@@ -1,13 +1,13 @@
 ---
 name: add-technology
-description: Add a technology (or a whole technology category) to the site's stack — the Technologies enum, its category mapping, the experience entries that give it months, and the CV skill boxes. Use when asked to "add X to my stack", "add a technology", "add a new tech category", or when a new tool shows up in a job/pet project and has to appear on /career/all-stack.
+description: Add a technology (or a whole technology category) to the site's stack — the Technologies enum, its category mapping, the experience entries that give it months, and the CV skill boxes. Use when asked to "add X to my stack", "add a technology", "add a new tech category", or when a new tool shows up in a job/pet project and has to appear on /career/tech-stack.
 argument-hint: "[technology name] [where it was used]"
 ---
 
 # Add a technology
 
 The stack is one enum plus one exhaustive map, and everything on
-`/career/all-stack` — the chips, the groups, the ordering, the month totals, the
+`/career/tech-stack` — the chips, the groups, the ordering, the month totals, the
 timeline strip — is derived from it. Nothing about a technology is typed in twice
 except its category, and TypeScript enforces that.
 
@@ -26,13 +26,13 @@ used anywhere, it does not go in the enum.
 
 ## Files
 
-| File | What it holds |
-| --- | --- |
-| `src/components/career/cv/experience/technologies.ts` | `Technologies` enum, `TechType` enum, `technologyToType` map |
-| `src/components/career/cv/experience/experience.data.ts` | Which stint used it — the source of every month counted |
-| `src/components/career/stack-list/all-stack.component.tsx` | `techTypeColors` (categories only), chart, chips |
-| `src/components/career/cv/skills/skills.data.ts` | The CV v1 skill box — optional, curated |
-| `src/components/career/cv-v2/cv.data.ts`, `cv-v3/cv.data.ts` | CV v2/v3 skill lines — **plain strings, not the enum** |
+| File                                                         | What it holds                                                |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| `src/components/career/cv/experience/technologies.ts`        | `Technologies` enum, `TechType` enum, `technologyToType` map |
+| `src/components/career/cv/experience/experience.data.ts`     | Which stint used it — the source of every month counted      |
+| `src/components/career/stack-list/tech-stack.component.tsx`  | `techTypeColors` (categories only), chart, chips             |
+| `src/components/career/cv/skills/skills.data.ts`             | The CV v1 skill box — optional, curated                      |
+| `src/components/career/cv-v2/cv.data.ts`, `cv-v3/cv.data.ts` | CV v2/v3 skill lines — **plain strings, not the enum**       |
 
 ## Steps
 
@@ -72,7 +72,7 @@ every stint that actually used it.
 
 Reusable bundles live at the top of the file — `principles`, `appliedAi`,
 `retrievalCore`, `retrievalRanking`, `aiTools`. If the technology belongs to
-*every* build that spreads a bundle, add it to the bundle; if it belongs to some,
+_every_ build that spreads a bundle, add it to the bundle; if it belongs to some,
 name it in those entries. Do not do both "to be safe": within one stint a
 technology is counted once regardless (both `technologyMonths` and `collectStack`
 dedupe through a `Set`), but a bundle that overclaims is wrong on the page.
@@ -86,7 +86,7 @@ counts.
 ### 4. Only if it needs a new category
 
 1. Add the member to `TechType` — the value is the group heading text.
-2. Add a colour in `techTypeColors` in `all-stack.component.tsx`. That map is
+2. Add a colour in `techTypeColors` in `tech-stack.component.tsx`. That map is
    `Record<TechType, string>`, so TS will demand it. Pick a Tailwind
    `text-<hue>-300` not already in the map — the hue is the group's identity and
    two groups sharing one defeats the grouping.
@@ -116,8 +116,8 @@ in **both** places at once — see `// Elasticsearch` in the enum and
 compile error; leaving a `stack` reference to a commented member is also a
 compile error, so remove those first.
 
-Renaming the *value* changes the label everywhere (chips, chart title, CV skill
-box) and needs no other edit. Renaming the *key* touches every `stack` reference.
+Renaming the _value_ changes the label everywhere (chips, chart title, CV skill
+box) and needs no other edit. Renaming the _key_ touches every `stack` reference.
 
 ## Verify
 

@@ -153,7 +153,10 @@ const ROW_HEIGHT = 20;
  */
 const REST_BAR: Record<CellKind, Bar> = {
   idle: { height: "2px", color: "var(--rule)" },
-  pet: { height: "13px", color: "color-mix(in srgb, var(--fg) 32%, transparent)" },
+  pet: {
+    height: "13px",
+    color: "color-mix(in srgb, var(--fg) 32%, transparent)",
+  },
   work: { height: "13px", color: "var(--fg)" },
 };
 
@@ -167,7 +170,10 @@ const REST_BAR: Record<CellKind, Bar> = {
  * Height is the difference you can actually see; the amber only confirms it.
  */
 const READ_BAR: Record<"pet" | "work", Bar> = {
-  pet: { height: `${ROW_HEIGHT}px`, color: "color-mix(in srgb, var(--amber) 55%, transparent)" },
+  pet: {
+    height: `${ROW_HEIGHT}px`,
+    color: "color-mix(in srgb, var(--amber) 55%, transparent)",
+  },
   work: { height: `${ROW_HEIGHT}px`, color: "var(--amber)" },
 };
 
@@ -424,7 +430,9 @@ const TechnologyExperience = ({
             {/* "now" is the axis telling you where the strip stops, not a
                 highlight — the right edge is this month for every technology,
                 so it is set in the same muted chrome as the years. */}
-            <span className="chrome absolute right-0 top-0 text-muted">now</span>
+            <span className="chrome absolute right-0 top-0 text-muted">
+              now
+            </span>
             <span className="absolute bottom-0 right-0 h-1 w-px bg-rule" />
           </div>
 
@@ -509,13 +517,10 @@ const TechnologyExperience = ({
               tallest one. */}
           <ul
             className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(min(16rem,100%),1fr))] gap-x-2 gap-y-0.5"
-            onKeyDown={(event) =>
-              event.key === "Escape" && setPinnedSpan(null)
-            }
+            onKeyDown={(event) => event.key === "Escape" && setPinnedSpan(null)}
           >
             {spans.map((span, index) => {
-              const isPet =
-                span.experience.type === ExperienceType.PetProject;
+              const isPet = span.experience.type === ExperienceType.PetProject;
               const company = Array.isArray(span.experience.company)
                 ? span.experience.company.join(", ")
                 : span.experience.company;
@@ -530,9 +535,7 @@ const TechnologyExperience = ({
                   <button
                     type="button"
                     aria-pressed={isPinned}
-                    onClick={() =>
-                      setPinnedSpan(isPinned ? null : index)
-                    }
+                    onClick={() => setPinnedSpan(isPinned ? null : index)}
                     onMouseEnter={() => setHoveredSpan(index)}
                     onMouseLeave={() => setHoveredSpan(null)}
                     onFocus={() => setHoveredSpan(index)}
@@ -696,7 +699,7 @@ const groupedTechnologies = GROUP_ORDER.map((type) => ({
 /** Long enough to read as a movement, short enough not to be a wait. */
 const CHART_TRANSITION_MS = 260;
 
-const AllStackComponent = () => {
+const TechStackComponent = () => {
   const [selectedTechnology, setSelectedTechnology] =
     useState<Technologies | null>(null);
   // Selection is the intent; these two are the animation. The chart outlives
@@ -902,4 +905,4 @@ const AllStackComponent = () => {
   );
 };
 
-export default AllStackComponent;
+export default TechStackComponent;

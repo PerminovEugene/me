@@ -11,17 +11,17 @@ routes, the sitemap entries, the filters and the counts are all derived from
 `src/components/learning/learning.data.ts`. Adding an item is a one-file edit.
 
 **Read `src/components/learning/SPEC.md` first.** It is the feature's contract —
-§2 is the data model, §6 is the edit procedure, and it explains *why* the fields
+§2 is the data model, §6 is the edit procedure, and it explains _why_ the fields
 are shaped the way they are. This skill is the operational checklist on top of
 it; where the two disagree, the SPEC wins.
 
 ## Files
 
-| File | When you touch it |
-| --- | --- |
-| `src/components/learning/learning.data.ts` | Every item, track and medium config — usually the only edit |
-| `src/components/learning/learning.types.ts` | Only for a new `Medium`, `Status` or `Language` |
-| `src/components/learning/SPEC.md` | Update if you change the model or add a medium |
+| File                                        | When you touch it                                           |
+| ------------------------------------------- | ----------------------------------------------------------- |
+| `src/components/learning/learning.data.ts`  | Every item, track and medium config — usually the only edit |
+| `src/components/learning/learning.types.ts` | Only for a new `Medium`, `Status` or `Language`             |
+| `src/components/learning/SPEC.md`           | Update if you change the model or add a medium              |
 
 Nothing else needs touching. Routes, nav rows, `generateStaticParams` and the
 sitemap all come from `mediaConfig` via `learning.lib.ts`.
@@ -49,18 +49,18 @@ optional and absent rather than empty — there is no `""` or `null` in this fil
 
 ### Status decides which dates are allowed
 
-| Status | `startDate` | `endDate` | Renders as |
-| --- | --- | --- | --- |
-| `Queued` | absent | absent | `—` in the DATES column |
-| `Running` | optional | **absent** | `started: 3 Sep 2025`, amber left rule, `bg-pane-2` |
-| `Done` | yes | yes | `started: 3 Sep 2025` over `ended: 2 Nov 2025` |
-| `Dropped` | yes | yes | same, title sunk to `text-muted` |
+| Status    | `startDate` | `endDate`  | Renders as                                          |
+| --------- | ----------- | ---------- | --------------------------------------------------- |
+| `Queued`  | absent      | absent     | `—` in the DATES column                             |
+| `Running` | optional    | **absent** | `started: 3 Sep 2025`, amber left rule, `bg-pane-2` |
+| `Done`    | yes         | yes        | `started: 3 Sep 2025` over `ended: 2 Nov 2025`      |
+| `Dropped` | yes         | yes        | same, title sunk to `text-muted`                    |
 
 A `Running` item with an `endDate` typechecks and renders wrong. Check the pair
 every time you flip a status.
 
 Dates are `"Month YYYY"` — full month name, the same format the CV and the
-all-stack chart use — with an optional day in front, `"3 September 2025"`, for
+tech-stack chart use — with an optional day in front, `"3 September 2025"`, for
 anything that happened on a day worth recording. The column prints one labelled
 line per date and nothing else — never a range, never an elapsed-time count — so
 a missing date is a line that is not there rather than a dash inside an arrow.
@@ -68,8 +68,8 @@ a missing date is a line that is not there rather than a dash inside an arrow.
 ### The fields that carry judgement
 
 - **`source`** — who made it: author, instructor, school, channel. The site's
-  own style appends an edition or a term with ` · ` (`"Stanford Online · Autumn 2025"`).
-- **`language`** — what the material *is in*, not what it is about. It prints
+  own style appends an edition or a term with `·` (`"Stanford Online · Autumn 2025"`).
+- **`language`** — what the material _is in_, not what it is about. It prints
   only on lists holding more than one language, so it never repeats down a page.
 - **`link`** — only if public. Turns the title into an outbound link with `↗`.
 - **`progress`** — `{ done, total }`, only for things that come in parts. Prints
