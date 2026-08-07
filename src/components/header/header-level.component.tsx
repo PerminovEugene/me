@@ -1,12 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { createContext, useContext } from "react";
 import { HeaderConfig, HeaderConfigItem } from "./config";
 import classNames from "classnames";
 import { Connector, Pane } from "./design";
-import { useNavigationPath } from "./navigation-path.context";
+import {
+  useNavigationPath,
+  useNavigationTransition,
+} from "./navigation-path.context";
 
-export type NavigationTransitionPhase = "idle" | "exiting" | "entering";
+/**
+ * True once an ancestor level is already animating this subtree, so a nested
+ * level never fades a second time inside a fade that already covers it.
+ */
+const AnimatedBranchContext = createContext(false);
 
 /**
  * One level of the navigation tree. Each level is a pane; the selected row
@@ -18,22 +26,42 @@ export const HeaderLevel = ({
   text,
   level,
   onSelected,
-  transitionPhase,
 }: {
   headerConfig: HeaderConfig;
   level: number;
   text: string;
   onSelected: (item: HeaderConfigItem) => void;
-  transitionPhase?: NavigationTransitionPhase;
 }) => {
   const path = useNavigationPath();
-  const pathParts = path.split("/");
+  const { phase, fromPath, toPath } = useNavigationTransition();
+  const isInsideAnimatedBranch = useContext(AnimatedBranchContext);
+
   // A URL that stops short of this level is the level's own index — the row
   // that owns `""` (Learning → Search) rather than no row at all.
-  const levelPath = pathParts[level] ?? "";
+  const segmentOf = (candidate: string) => candidate.split("/")[level] ?? "";
+  const ownerOf = (segment: string) =>
+    headerConfig.find(
+      (item) => item.path === segment || !!item.matchPaths?.includes(segment),
+    );
+
+  const levelPath = segmentOf(path);
   const ownsLevelPath = (item: HeaderConfigItem) =>
     item.path === levelPath || !!item.matchPaths?.includes(levelPath);
-  const subHeaderConfig = headerConfig.find(ownsLevelPath);
+  const subHeaderConfig = ownerOf(levelPath);
+  // Rendered as an element, not called: the branch keeps its own hooks and
+  // its own state instead of folding them into this level's render.
+  const SubBranch = subHeaderConfig?.subHeaderComponent;
+
+  // The branch below this level only leaves the screen when the navigation
+  // actually replaces it. Picking a sibling deeper down — another CV version
+  // — keeps this branch open, so it must not flash out and back in; the level
+  // that owns the change animates instead.
+  const branchOf = (candidate: string) =>
+    ownerOf(segmentOf(candidate))?.subHeaderComponent ?? null;
+  const isAnimating =
+    phase !== "idle" &&
+    !isInsideAnimatedBranch &&
+    branchOf(fromPath) !== branchOf(toPath);
 
   return (
     <div className="w-full">
@@ -82,26 +110,19 @@ export const HeaderLevel = ({
         </nav>
       </Pane>
 
-      {transitionPhase === undefined ? (
-        subHeaderConfig?.subHeaderComponent && (
-          <div>
-            <Connector />
-            {subHeaderConfig.subHeaderComponent({ onSelected })}
-          </div>
-        )
-      ) : (
+      {SubBranch && (
         <div
           className={classNames("navigation-branch", {
-            "navigation-branch--exiting": transitionPhase === "exiting",
-            "navigation-branch--entering": transitionPhase === "entering",
+            "navigation-branch--exiting": isAnimating && phase === "exiting",
+            "navigation-branch--entering": isAnimating && phase === "entering",
           })}
         >
-          {subHeaderConfig?.subHeaderComponent && (
-            <>
-              <Connector />
-              {subHeaderConfig.subHeaderComponent({ onSelected })}
-            </>
-          )}
+          <AnimatedBranchContext.Provider
+            value={isInsideAnimatedBranch || isAnimating}
+          >
+            <Connector />
+            <SubBranch onSelected={onSelected} />
+          </AnimatedBranchContext.Provider>
         </div>
       )}
     </div>

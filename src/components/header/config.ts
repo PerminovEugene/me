@@ -20,7 +20,7 @@ export type HeaderConfigItem = {
         onSelected,
       }: {
         onSelected: (item: HeaderConfigItem) => void;
-      }) => React.JSX.Element)
+      }) => React.JSX.Element | null)
     | null;
 };
 

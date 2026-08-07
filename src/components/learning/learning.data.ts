@@ -103,11 +103,11 @@ export const learningItems: LearningItem[] = [
   {
     title: "Neural Networks: Zero to Hero",
     medium: Medium.Video,
-    status: Status.Running,
+    status: Status.Queued,
     source: "Andrej Karpathy",
     language: Language.English,
     link: "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
-    progress: { done: 1, total: 10 },
+    progress: { done: 0, total: 10 },
     track: "ai-engineering",
     tags: ["llm", "ai", "transformer"],
   },

@@ -48,6 +48,10 @@ full contrast and the verb from that medium's `progressVerb` — `read` for book
 and articles, `done` for courses, `watched` for videos. You do not write the
 verb; picking the medium picked it.
 
+Anything with more than one part also draws a meter after the count — one cell
+per part, filled to `done` (`progressMeter` in `learning.lib.ts`). It is
+derived, so a bump moves it on its own; `total: 1` draws nothing.
+
 If the total changed (a course added a module), edit `total` in the same change.
 
 ### 2. Start a queued item
@@ -58,8 +62,9 @@ startDate: "August 2026",
 ```
 
 `startDate` is `"Month YYYY"`, full month name. It is genuinely optional even
-while running — items with no start date print `—` in the WHEN column, and
-several currently do. Add it when the author names a month; do not guess one.
+while running — items with no start date print `— → now` in the DATES column,
+and several currently do. Add it when the author names a month; do not guess
+one.
 
 Add `progress: { done: 0, total: N }` only if the thing has parts and the total
 is known.

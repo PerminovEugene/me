@@ -7,6 +7,7 @@ import { LearningItem, LearningTrack, Status } from "./learning.types";
 import { mediaConfig } from "./learning.data";
 import {
   countByStatus,
+  progressMeter,
   sortItems,
   spanOf,
   statusLabel,
@@ -40,6 +41,51 @@ const haystack = (item: LearningItem, tracks: LearningTrack[]) =>
     .filter(Boolean)
     .join(" ")
     .toLowerCase();
+
+/**
+ * How far in, drawn. One cell per part, the same character-cell strip the
+ * all-stack chart is built from — so a lecture series reads as nine boxes with
+ * one filled rather than as a fraction you have to do arithmetic on. It is
+ * `aria-hidden` on purpose: the count beside it already says the same thing in
+ * words, and a screen reader does not need it twice.
+ */
+const ProgressMeter = ({
+  progress,
+  status,
+}: {
+  progress: { done: number; total: number };
+  status: Status;
+}) => {
+  const meter = progressMeter(progress);
+
+  if (meter === null) {
+    return null;
+  }
+
+  // Amber for what is running, matching the row's left rule and the month
+  // strip's "still going" cells; a dropped item's meter sinks with its title.
+  const fill =
+    status === Status.Running
+      ? "bg-amber"
+      : status === Status.Dropped
+        ? "bg-muted"
+        : "bg-fg";
+
+  return (
+    <span
+      aria-hidden="true"
+      className="ml-2 inline-grid w-24 translate-y-px gap-px align-middle"
+      style={{ gridTemplateColumns: `repeat(${meter.cells}, minmax(0, 1fr))` }}
+    >
+      {Array.from({ length: meter.cells }, (_, index) => (
+        <span
+          key={index}
+          className={classNames("h-2", index < meter.filled ? fill : "bg-rule")}
+        />
+      ))}
+    </span>
+  );
+};
 
 const LearningLog = ({
   items,
@@ -112,7 +158,7 @@ const LearningLog = ({
     template: showMedium
       ? "5.25rem minmax(0, 1fr) 5rem 13rem"
       : "5.25rem minmax(0, 1fr) 13rem",
-    when: showMedium ? 4 : 3,
+    dates: showMedium ? 4 : 3,
   };
 
   return (
@@ -314,7 +360,7 @@ const LearningLog = ({
         <span>status</span>
         <span>title</span>
         {showMedium && <span>medium</span>}
-        <span>when</span>
+        <span>dates</span>
       </div>
 
       {matched.items.length > 0 ? (
@@ -345,6 +391,10 @@ const LearningLog = ({
                     {item.progress.done}/{item.progress.total}
                   </span>{" "}
                   {mediaConfig[item.medium].progressVerb}
+                  <ProgressMeter
+                    progress={item.progress}
+                    status={item.status}
+                  />
                 </>,
               );
             }
@@ -398,7 +448,7 @@ const LearningLog = ({
                     </span>
                     <span
                       className="font-mono text-[12px] text-muted lg:row-start-1"
-                      style={{ gridColumnStart: columns.when }}
+                      style={{ gridColumnStart: columns.dates }}
                     >
                       {span.label}
                       {span.duration && (

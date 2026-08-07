@@ -44,7 +44,7 @@ One book, course, article or video.
 | `endDate` | no | Absent while running. |
 | `track` | no | A `LearningTrack.id`. Absent means it serves nothing but itself. |
 | `tags` | yes | Free-form strings, lowercase. The filter chips are built from these. |
-| `progress` | no | `{ done, total }` for anything that comes in parts — a lecture series, a modular course, a book read by chapter. Renders as `1/9 watched` beside the source, verb from `MediumConfig.progressVerb`. `running` says a thing is open; this says how far in. |
+| `progress` | no | `{ done, total }` for anything that comes in parts — a lecture series, a modular course, a book read by chapter. Renders as `1/9 watched` beside the source, verb from `MediumConfig.progressVerb`, followed by the meter (see §5) once `total > 1`. `running` says a thing is open; this says how far in. |
 | `note` | no | One line: why it is on the list, or what came out of it. |
 
 ### `Status`
@@ -95,14 +95,21 @@ Nothing below is typed into the config. All of it lives in `learning.lib.ts`.
 
 - **`learningRoutes`** — one route per medium, `{ medium, slug, label, column, blurb, link }`.
   Feeds the nav sub-header, `generateStaticParams`, and the sitemap.
-- **`spanOf(item)`** — `{ label, duration }`.
-  - No start date → `"—"`.
+- **`spanOf(item)`** — `{ label, duration }`. The DATES column prints both ends
+  of the span; an end it does not have is a dash, not a gap.
+  - No dates and not running → `"—"`. Two dashes where one does the job.
   - Start and end in the same month → `"Mar 2026"`. An arrow pointing from
     March to March says nothing.
-  - Running → `"Sep 2025 → now"`, counted against the current month.
-  - Otherwise → `"Sep 2025 → Nov 2025"`.
+  - Running → `"Sep 2025 → now"`, counted against the current month, and
+    `"— → now"` if no start was ever recorded.
+  - Finished → `"Sep 2025 → Nov 2025"`, or `"Sep 2025 → —"` if the end date is
+    missing.
   - `duration` is inclusive of both months and only appears once there is more
     than one to count (`"3 mo"`, `"1 yr 4 mo"`).
+- **`progressMeter(progress)`** — `{ cells, filled }`, or `null` for anything
+  with fewer than two parts. One cell per part up to 24; past that the cells
+  become a proportion rather than a count, so a forty-lecture series does not
+  draw forty hairlines. Any `done > 0` lights at least one cell.
 - **`sortItems`** — status rank first (`running → queued → done → dropped`),
   then most recent first within each group, keyed on `endDate ?? startDate`.
 - **`countByStatus`** — the readout above the log. Statuses with a count of zero
@@ -151,15 +158,15 @@ Wiring outside the feature folder:
 ### Shape
 
 A k9s-style resource list — the site is a TUI, and a list of processes is what
-a TUI shows. Columns: `status · title · medium · when`.
+a TUI shows. Columns: `status · title · medium · dates`.
 
 ```
-STATUS    TITLE                              MEDIUM   WHEN
+STATUS    TITLE                              MEDIUM   DATES
 ▍running  Settle in Estonia                  course   Apr 2026 → now · 5 mo
           Integratsiooni Sihtasutus │ estonian
           #estonian #language
-▍running  Neural Networks: Zero to Hero ↗    video    —
-          Andrej Karpathy │ english │ 1/10 watched
+ queued   Neural Networks: Zero to Hero ↗    video    —
+          Andrej Karpathy │ english │ 0/10 watched ░░░░░░░░░░
           #llm #ai #transformer
 ```
 
@@ -176,7 +183,14 @@ STATUS    TITLE                              MEDIUM   WHEN
   holds more than one, so `/learning/videos` never repeats "english" down the
   page. Scope is the whole list, not what survives the filter, so the line does
   not appear and vanish while you type.
-- **Columns only exist from `lg`.** Below that, status/medium/when collapse into
+- **Progress in parts is drawn as well as counted.** Anything with more than
+  one part carries a meter after its `1/9 watched` count: one cell per part,
+  the same character-cell strip the all-stack chart is built from, so how far
+  in a thing is reads without arithmetic. Filled cells are amber while the item
+  runs (matching its left rule), `--muted` once it is dropped and `--fg`
+  otherwise; empty cells are `--rule`. The meter is `aria-hidden` — the count
+  beside it already says the same thing in words.
+- **Columns only exist from `lg`.** Below that, status/medium/dates collapse into
   a single meta line above the title, separated by `│`. Implemented with
   `lg:contents` on the meta wrapper so the same DOM serves both layouts and the
   reading order stays right on a phone.

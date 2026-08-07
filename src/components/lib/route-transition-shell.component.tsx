@@ -12,8 +12,10 @@ import {
 import { usePathname } from "next/navigation";
 import { LayoutRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import Header from "@/components/header/header.component";
-import { NavigationPathProvider } from "@/components/header/navigation-path.context";
-import type { NavigationTransitionPhase } from "@/components/header/header-level.component";
+import {
+  NavigationPathProvider,
+  type NavigationTransitionPhase,
+} from "@/components/header/navigation-path.context";
 import StatusBar from "@/components/status-bar/status-bar.component";
 import Main from "./main.component";
 
@@ -31,6 +33,12 @@ const RouteTransitionShell = ({ children }: { children: ReactNode }) => {
   const displayedPathnameRef = useRef(pathname);
   const [transitionPhase, setTransitionPhase] =
     useState<NavigationTransitionPhase>("idle");
+  // Both ends of the current move, so the navigation tree can animate only
+  // the branch the move actually swaps.
+  const [transitionPaths, setTransitionPaths] = useState({
+    from: pathname,
+    to: pathname,
+  });
   const routerContext = useContext(LayoutRouterContext);
   const frozenRouterContextRef = useRef(routerContext);
   const hasPendingRoute = pathname !== displayedPathname;
@@ -49,6 +57,8 @@ const RouteTransitionShell = ({ children }: { children: ReactNode }) => {
     const outgoingPathname = displayedPathnameRef.current;
 
     if (pathname === outgoingPathname) return;
+
+    setTransitionPaths({ from: outgoingPathname, to: pathname });
 
     let exitTimer: number | undefined;
     let enterTimer: number | undefined;
@@ -86,8 +96,13 @@ const RouteTransitionShell = ({ children }: { children: ReactNode }) => {
   }, [pathname]);
 
   return (
-    <NavigationPathProvider pathname={displayedPathname}>
-      <Header transitionPhase={transitionPhase} />
+    <NavigationPathProvider
+      pathname={displayedPathname}
+      phase={transitionPhase}
+      fromPath={transitionPaths.from}
+      toPath={transitionPaths.to}
+    >
+      <Header />
       <Main>
         <LayoutRouterContext.Provider value={contentRouterContext}>
           <div

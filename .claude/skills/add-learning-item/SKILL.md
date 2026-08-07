@@ -51,8 +51,8 @@ optional and absent rather than empty — there is no `""` or `null` in this fil
 
 | Status | `startDate` | `endDate` | Renders as |
 | --- | --- | --- | --- |
-| `Queued` | absent | absent | `—` in the WHEN column |
-| `Running` | optional | **absent** | `Sep 2025 → now · 5 mo`, amber left rule, `bg-pane-2` |
+| `Queued` | absent | absent | `—` in the DATES column |
+| `Running` | optional | **absent** | `Sep 2025 → now · 5 mo` (`— → now` with no start), amber left rule, `bg-pane-2` |
 | `Done` | yes | yes | `Sep 2025 → Nov 2025 · 3 mo` |
 | `Dropped` | yes | yes | same, title sunk to `text-muted` |
 
@@ -72,8 +72,8 @@ to count.
   only on lists holding more than one language, so it never repeats down a page.
 - **`link`** — only if public. Turns the title into an outbound link with `↗`.
 - **`progress`** — `{ done, total }`, only for things that come in parts. Prints
-  as `1/9 watched`, verb from that medium's `progressVerb`. `Running` says the
-  thing is open; this says how far in.
+  as `1/9 watched`, verb from that medium's `progressVerb`, plus a cell meter
+  once `total > 1`. `Running` says the thing is open; this says how far in.
 - **`note`** — one line, and honest. On a `Dropped` item this is the whole point
   of keeping the status: why it did not stick.
 - **`tags`** — lowercase, free-form, multi-word allowed (`"distributed systems"`).
