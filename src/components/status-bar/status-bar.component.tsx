@@ -14,19 +14,20 @@ import { useNavigationPath } from "@/components/header/navigation-path.context";
 // What each section offers, in the bar's own voice. Keyed by first path
 // segment; the CV pages get their action called out by full path.
 const hints: Record<string, string> = {
-  "": "five sections · pick one from the tree",
-  career: "eleven years, laid out end to end",
-  learning: "what I'm working through · filter by tag",
-  blog: "notes from the things I broke first",
-  contacts: "the form reaches my inbox directly",
+  "": "Four sections · pick one from the navigation on the left",
+  career: "Eleven years, laid out end to end",
+  learning: "What I'm working through · filter by tag",
+  blog: "Notes from the things I broke first",
+  contacts: "The form reaches my inbox directly",
 };
 
 const pathHints: Record<string, string> = {
-  "/career/cv/hand-crafted": "download the PDF from the tree",
-  "/career/cv/full-stack-engineer": "download the PDF from the tree",
-  "/career/cv/ai-engineer": "download the PDF from the tree",
-  "/career/tech-stack": "pick a technology to see where I used it",
-  "/contacts/thank-you": "message received — I'll reply from Tallinn",
+  "/career/cv/hand-crafted": "Download this CV as a PDF from the Actions pane",
+  "/career/cv/full-stack-engineer":
+    "Download this CV as a PDF from the Actions pane",
+  "/career/cv/ai-engineer": "Download this CV as a PDF from the Actions pane",
+  "/career/tech-stack": "Pick a technology to see where I used it",
+  "/contacts/thank-you": "Message received — I'll reply from Tallinn",
 };
 
 const StatusBar = () => {
