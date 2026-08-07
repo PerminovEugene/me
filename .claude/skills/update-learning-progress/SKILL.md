@@ -61,10 +61,10 @@ status: Status.Running,
 startDate: "August 2026",
 ```
 
-`startDate` is `"Month YYYY"`, full month name. It is genuinely optional even
-while running — items with no start date print `— → now` in the DATES column,
-and several currently do. Add it when the author names a month; do not guess
-one.
+`startDate` is `"Month YYYY"`, full month name, optionally with a day in front
+(`"3 August 2026"`). It is genuinely optional even while running — an item with
+no start date simply prints no `started:` line. Add it when the author names a
+date; do not guess one, and do not invent a day when only a month was given.
 
 Add `progress: { done: 0, total: N }` only if the thing has parts and the total
 is known.
@@ -76,9 +76,10 @@ status: Status.Done,
 endDate: "August 2026",
 ```
 
-Both, together. A `Done` item without an `endDate` sorts to the bottom of its
-group (`recencyOf` falls back to `-Infinity`) and prints `—` where its span
-should be.
+Both, together. A `Done` item without an `endDate` sorts by its start date
+instead (`recencyOf`, falling back to `-Infinity` when it has neither), prints
+no `ended:` line at all — a finished thing with no end date reads as one nobody
+bothered to close.
 
 Then decide about the `progress` field. The SPEC does not rule on this, so it is
 a judgement call: **default to removing it** once the item is `Done` — `done`
@@ -117,7 +118,7 @@ to keep them in sync:
 | --- | --- |
 | Status counts above the log | `countByStatus` — statuses only |
 | Row order | `sortItems` — status rank, then `endDate ?? startDate` |
-| The `Sep 2025 → now · 5 mo` span | `spanOf` — dates and status, counted against the current month |
+| The `started:` / `ended:` lines | `spanOf` — the two date fields, formatted |
 | Track totals and `since` | `trackStats` — the items pointing at the track |
 | Tag chips | `tagsOf` |
 

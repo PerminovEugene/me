@@ -52,17 +52,18 @@ optional and absent rather than empty — there is no `""` or `null` in this fil
 | Status | `startDate` | `endDate` | Renders as |
 | --- | --- | --- | --- |
 | `Queued` | absent | absent | `—` in the DATES column |
-| `Running` | optional | **absent** | `Sep 2025 → now · 5 mo` (`— → now` with no start), amber left rule, `bg-pane-2` |
-| `Done` | yes | yes | `Sep 2025 → Nov 2025 · 3 mo` |
+| `Running` | optional | **absent** | `started: 3 Sep 2025`, amber left rule, `bg-pane-2` |
+| `Done` | yes | yes | `started: 3 Sep 2025` over `ended: 2 Nov 2025` |
 | `Dropped` | yes | yes | same, title sunk to `text-muted` |
 
 A `Running` item with an `endDate` typechecks and renders wrong. Check the pair
 every time you flip a status.
 
 Dates are `"Month YYYY"` — full month name, the same format the CV and the
-all-stack chart use. Same month for start and end prints as one month, not an
-arrow. Duration is inclusive and only appears once there is more than one month
-to count.
+all-stack chart use — with an optional day in front, `"3 September 2025"`, for
+anything that happened on a day worth recording. The column prints one labelled
+line per date and nothing else — never a range, never an elapsed-time count — so
+a missing date is a line that is not there rather than a dash inside an arrow.
 
 ### The fields that carry judgement
 
@@ -96,7 +97,7 @@ track, and per the SPEC that is deliberate.
 **Use the `update-learning-progress` skill** — it covers starting, bumping,
 finishing and dropping in detail. The short version:
 
-- **Finished** — set `endDate`, flip `status` to `Status.Done`. The duration, the
+- **Finished** — set `endDate`, flip `status` to `Status.Done`. The row order, the
   track stats, the status counts and every readout follow automatically.
 - **Abandoned** — `Status.Dropped`, set `endDate`, and add a `note` saying why.
   Do not delete it; the SPEC keeps `Dropped` first-class so the log is a record

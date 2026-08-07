@@ -73,8 +73,10 @@ export const tracks: LearningTrack[] = [
  * The log itself, newest first within each status — the order on the page is
  * computed, so this list only has to stay readable.
  *
- * Dates are "Month YYYY", the same format the CV and the all-stack chart use.
- * A running item has no end date; a queued one has no dates at all.
+ * Dates are "Month YYYY", the same format the CV and the all-stack chart use,
+ * with an optional day in front — "3 August 2026" — for anything started on a
+ * day worth recording. A running item has no end date; a queued one has no
+ * dates at all.
  */
 export const learningItems: LearningItem[] = [
   {
@@ -84,7 +86,7 @@ export const learningItems: LearningItem[] = [
     source: "Stanford Online · Autumn 2025",
     language: Language.English,
     link: "https://www.youtube.com/playlist?list=PLangBM27OtEA",
-    startDate: "August 2026",
+    startDate: "5 August 2026",
     progress: { done: 1, total: 9 },
     track: "ai-engineering",
     tags: ["llm", "ai", "agents"],
@@ -96,6 +98,7 @@ export const learningItems: LearningItem[] = [
     source: "Stanford Online · Autumn 2025",
     language: Language.English,
     link: "https://www.youtube.com/playlist?list=PLoROMvodv4rOCXd21gf0CF4xr35yINeOy",
+    startDate: "3 August 2026",
     progress: { done: 1, total: 9 },
     track: "ai-engineering",
     tags: ["llm", "ai", "transformer"],
@@ -118,6 +121,7 @@ export const learningItems: LearningItem[] = [
     source: "Smrt English · Neal",
     language: Language.English,
     link: "https://www.youtube.com/playlist?list=PLD-YxwW2jAGzJKDuiLQ6HFI0nOUwoMLoD",
+    startDate: "1 August 2026",
     track: "languages",
     tags: ["english", "language"],
   },
@@ -127,7 +131,7 @@ export const learningItems: LearningItem[] = [
     status: Status.Running,
     source: "Integratsiooni Sihtasutus",
     language: Language.Estonian,
-    startDate: "April 2026",
+    startDate: "6 April 2026",
     track: "languages",
     tags: ["estonian", "language"],
     note: "The state adaptation programme — language plus how the country actually works.",

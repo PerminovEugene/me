@@ -40,8 +40,8 @@ One book, course, article or video.
 | `source` | no | Who made it — author, instructor, school, channel. |
 | `language` | yes | `Language.English \| Estonian`. What the material is *in*, not what it is about. Printed on the source line, but only where the list holds more than one — see §5. |
 | `link` | no | Where it lives, if public. Turns the title into an outbound link with a `↗`. |
-| `startDate` | no | `"September 2025"` — the same `Month YYYY` format the CV and the all-stack chart use. Absent while queued. |
-| `endDate` | no | Absent while running. |
+| `startDate` | no | `"September 2025"` — the same `Month YYYY` format the CV and the all-stack chart use — with an optional leading day, `"3 September 2025"`, for anything started on a day worth recording. Absent while queued. |
+| `endDate` | no | Same format. Absent while running. |
 | `track` | no | A `LearningTrack.id`. Absent means it serves nothing but itself. |
 | `tags` | yes | Free-form strings, lowercase. The filter chips are built from these. |
 | `progress` | no | `{ done, total }` for anything that comes in parts — a lecture series, a modular course, a book read by chapter. Renders as `1/9 watched` beside the source, verb from `MediumConfig.progressVerb`, followed by the meter (see §5) once `total > 1`. `running` says a thing is open; this says how far in. |
@@ -95,17 +95,15 @@ Nothing below is typed into the config. All of it lives in `learning.lib.ts`.
 
 - **`learningRoutes`** — one route per medium, `{ medium, slug, label, column, blurb, link }`.
   Feeds the nav sub-header, `generateStaticParams`, and the sitemap.
-- **`spanOf(item)`** — `{ label, duration }`. The DATES column prints both ends
-  of the span; an end it does not have is a dash, not a gap.
-  - No dates and not running → `"—"`. Two dashes where one does the job.
-  - Start and end in the same month → `"Mar 2026"`. An arrow pointing from
-    March to March says nothing.
-  - Running → `"Sep 2025 → now"`, counted against the current month, and
-    `"— → now"` if no start was ever recorded.
-  - Finished → `"Sep 2025 → Nov 2025"`, or `"Sep 2025 → —"` if the end date is
-    missing.
-  - `duration` is inclusive of both months and only appears once there is more
-    than one to count (`"3 mo"`, `"1 yr 4 mo"`).
+- **`spanOf(item)`** — `{ started, ended }`, either `null` when there is nothing
+  to print. The DATES column prints one labelled line per date the item actually
+  has: `started: 3 Sep 2025`, then `ended: 2 Nov 2025`. An item with neither
+  prints a single `—`.
+  - **Not a range.** An arrow needs both ends to mean anything, and most of the
+    log has one end at most, so `"— → now"` was a range pretending to be a fact.
+  - **No elapsed time.** The column carried a `· 5 mo` count and it was noise —
+    the dates are the fact, and how long ago that was is the reader's arithmetic
+    to do or ignore.
 - **`progressMeter(progress)`** — `{ cells, filled }`, or `null` for anything
   with fewer than two parts. One cell per part up to 24; past that the cells
   become a proportion rather than a count, so a forty-lecture series does not
@@ -162,7 +160,7 @@ a TUI shows. Columns: `status · title · medium · dates`.
 
 ```
 STATUS    TITLE                              MEDIUM   DATES
-▍running  Settle in Estonia                  course   Apr 2026 → now · 5 mo
+▍running  Settle in Estonia                  course   started: 6 Apr 2026
           Integratsiooni Sihtasutus │ estonian
           #estonian #language
  queued   Neural Networks: Zero to Hero ↗    video    —
@@ -236,7 +234,7 @@ array does not matter; the page sorts. Minimum viable entry:
 ```
 
 **Finish an item** — set `endDate` and flip `status` to `Status.Done`. The
-duration, the track's stats, the counts and the home page readout all follow.
+`ended:` line, the row's order, the track's stats and the counts all follow.
 
 **Add a track** — append to `tracks`, then point items at it with
 `track: "<id>"`. A title is all it gets: no dates, no counts, no blurb.

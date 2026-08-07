@@ -29,15 +29,26 @@ const MONTHS = [
   "Dec",
 ];
 
-/** "September 2025" -> an absolute month number, the CV's own date format. */
-export const toMonthIndex = (date?: string): number | null => {
-  if (!date) {
+/**
+ * `"September 2025"` — the CV's own date format — with an optional leading day
+ * on top of it: `"3 September 2025"`. A book gets read over months and a
+ * lecture gets watched on a Tuesday, so the day is there when it is known and
+ * absent when it is not, rather than being invented as the 1st.
+ */
+const DATE = /^(?:(\d{1,2})\s+)?([A-Za-z]+)\s+(\d{4})$/;
+
+const parseDate = (
+  date?: string,
+): { day: number | null; month: number; year: number } | null => {
+  const match = date?.trim().match(DATE);
+
+  if (!match) {
     return null;
   }
 
-  const [monthName, year] = date.trim().split(" ");
+  const [, day, monthName, year] = match;
   const month = MONTHS.findIndex(
-    (m) => m.toLowerCase() === monthName?.slice(0, 3).toLowerCase(),
+    (m) => m.toLowerCase() === monthName.slice(0, 3).toLowerCase(),
   );
   const parsedYear = parseInt(year, 10);
 
@@ -45,65 +56,50 @@ export const toMonthIndex = (date?: string): number | null => {
     return null;
   }
 
-  return parsedYear * 12 + month;
+  return {
+    day: day === undefined ? null : parseInt(day, 10),
+    month,
+    year: parsedYear,
+  };
+};
+
+/** An absolute month number. Sorting and track stats count in months only. */
+export const toMonthIndex = (date?: string): number | null => {
+  const parsed = parseDate(date);
+
+  return parsed === null ? null : parsed.year * 12 + parsed.month;
+};
+
+/** What the log prints: `"3 Aug 2026"`, or `"Aug 2026"` with no day recorded. */
+export const formatDate = (date?: string): string | null => {
+  const parsed = parseDate(date);
+
+  if (parsed === null) {
+    return null;
+  }
+
+  return [parsed.day, MONTHS[parsed.month], parsed.year]
+    .filter((part) => part !== null)
+    .join(" ");
 };
 
 export const formatMonth = (index: number) =>
   `${MONTHS[index % 12]} ${Math.floor(index / 12)}`;
 
 /**
- * Read once per load rather than once per render, so a memoised list never
- * rebuilds itself just because the clock object changed identity.
- */
-const nowMonthIndex = (() => {
-  const now = new Date();
-
-  return now.getFullYear() * 12 + now.getMonth();
-})();
-
-const formatDuration = (months: number) => {
-  const years = Math.trunc(months / 12);
-  const rest = months % 12;
-
-  return [years > 0 && `${years} yr`, rest > 0 && `${rest} mo`]
-    .filter(Boolean)
-    .join(" ");
-};
-
-/**
- * When it ran, and for how long. The column prints both ends of the span — a
- * date it does not have is a dash rather than a gap, so a running item with no
- * recorded start still reads as "→ now" instead of as nothing at all. A thing
- * that started and finished inside one month is that month, since an arrow
- * pointing from March to March says nothing, and a duration only appears once
- * there is more than one month to count.
+ * When it ran: two labelled dates, and nothing computed on top of them. Not a
+ * range — an arrow needs both ends to mean anything, and most of the log has
+ * one end at most — and no elapsed time either. The dates are the fact; how
+ * long ago that was is the reader's arithmetic to do or ignore.
+ *
+ * A missing date is simply a line that is not printed.
  */
 export const spanOf = (
   item: LearningItem,
-): { label: string; duration: string | null } => {
-  const start = toMonthIndex(item.startDate);
-  const end = toMonthIndex(item.endDate);
-  const running = item.status === Status.Running;
-
-  // Nothing to say: a queued item has no dates, and printing "— → —" would be
-  // two dashes where one does the job.
-  if (start === null && end === null && !running) {
-    return { label: "—", duration: null };
-  }
-
-  const last = end ?? (running ? nowMonthIndex : null);
-
-  const label =
-    start !== null && last === start
-      ? formatMonth(start)
-      : `${start === null ? "—" : formatMonth(start)} → ${
-          end !== null ? formatMonth(end) : running ? "now" : "—"
-        }`;
-
-  const months = start === null || last === null ? 1 : last - start + 1;
-
-  return { label, duration: months > 1 ? formatDuration(months) : null };
-};
+): { started: string | null; ended: string | null } => ({
+  started: formatDate(item.startDate),
+  ended: formatDate(item.endDate),
+});
 
 /**
  * The widest a meter gets. Up to this many parts every cell *is* a part, so
@@ -159,7 +155,8 @@ const recencyOf = (item: LearningItem) =>
 export const sortItems = (items: LearningItem[]): LearningItem[] =>
   [...items].sort(
     (a, b) =>
-      statusRank[a.status] - statusRank[b.status] || recencyOf(b) - recencyOf(a),
+      statusRank[a.status] - statusRank[b.status] ||
+      recencyOf(b) - recencyOf(a),
   );
 
 export const statusLabel: Record<Status, string> = {
@@ -193,8 +190,9 @@ export const tagsOf = (items: LearningItem[]): string[] => {
   );
 
   return [...counts.entries()]
-    .sort(([aTag, aCount], [bTag, bCount]) =>
-      bCount - aCount || aTag.localeCompare(bTag),
+    .sort(
+      ([aTag, aCount], [bTag, bCount]) =>
+        bCount - aCount || aTag.localeCompare(bTag),
     )
     .map(([tag]) => tag);
 };

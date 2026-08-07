@@ -446,15 +446,28 @@ const LearningLog = ({
                     <span aria-hidden="true" className="text-rule lg:hidden">
                       │
                     </span>
+                    {/* One labelled line per date it actually has, and
+                        nothing else — no elapsed time, no range. */}
                     <span
-                      className="font-mono text-[12px] text-muted lg:row-start-1"
+                      className="flex flex-wrap items-baseline gap-x-2 font-mono text-[12px] text-muted lg:row-start-1 lg:block"
                       style={{ gridColumnStart: columns.dates }}
                     >
-                      {span.label}
-                      {span.duration && (
+                      {span.started === null && span.ended === null ? (
+                        "—"
+                      ) : (
                         <>
-                          <span className="px-2 text-rule">·</span>
-                          {span.duration}
+                          {span.started && (
+                            <span className="block">
+                              started:{" "}
+                              <span className="text-fg">{span.started}</span>
+                            </span>
+                          )}
+                          {span.ended && (
+                            <span className="block">
+                              ended:{" "}
+                              <span className="text-fg">{span.ended}</span>
+                            </span>
+                          )}
                         </>
                       )}
                     </span>
