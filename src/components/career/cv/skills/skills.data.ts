@@ -18,11 +18,18 @@ export const skills: Skills = [
       ],
       title: "Programming Languages",
     },
+    // Runtimes and frameworks first, then what they speak and how they are
+    // shaped. Express and FastAPI take the box from two chip rows to three -
+    // the row the group had spare - and they are the two the old list was
+    // missing outright: Express carries the earlier Node work and FastAPI is
+    // the Python service behind the RAG pipeline, so a reader scanning for
+    // either found neither.
     {
       technologies: [
         Technologies.NodeJs,
-        // Technologies.Express,
         Technologies.NestJs,
+        Technologies.Express,
+        Technologies.FastAPI,
         Technologies.REST,
         Technologies.Microservices,
         Technologies.GRPC,
@@ -44,10 +51,15 @@ export const skills: Skills = [
         Technologies.Zustand,
         Technologies.Tailwind,
         Technologies.Vite,
+        // The data layer closes the group, and it is the one row that was
+        // missing: framework, state, build and styling were all covered, but
+        // nothing said how the client talks to a server. Appended rather than
+        // interleaved so the two rows above keep the chips they already have
+        // and the box grows by exactly the one row it had spare.
+        Technologies.GraphQL,
+        Technologies.ApolloClient,
         // Technologies.MetaMaskSDK,
         // Technologies.EthersJs,
-        // Technologies.GraphQL,
-        // Technologies.ApolloClient,
       ],
       title: "Front-end",
     },

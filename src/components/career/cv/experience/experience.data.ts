@@ -116,8 +116,8 @@ const allExperience: AllExperience = [
         link: "https://offer-inspector.com/",
         note: "SaaS, in production",
         bullets: [
-          "Built and launched Offer Inspector, a full-stack salary comparison SaaS using Next.js, React, NestJS, PostgreSQL and Go workers, covering authentication, billing, tax logic, localization and production infrastructure.",
-          "Designed an AST-based tax engine for salary calculations across Estonia and Poland, supporting multiple legal forms, net-to-gross calculations, employer costs, paid leave and effective salary comparisons.",
+          "Built a full-stack SaaS for comparing job offers by net income, taxes, PTO, and benefits across different employment and contracting models.",
+          "Designed an AI agent–driven compensation analysis engine combining RAG with an AST-based calculation system for tax-aware net-to-gross, employer cost, paid leave, and effective salary calculations.",
           "Set up GitOps-based deployment on a self-hosted k3s cluster with Argo CD, blue-green releases, automated database migrations and encrypted secrets.",
           "Added application and infrastructure observability using OpenTelemetry, Prometheus, Grafana, Loki and Tempo, including database metrics, tracing, dashboards and Slack alerts.",
           "Integrated Creem subscriptions with server-side entitlements, usage quotas, idempotent webhook processing, feature flags and daily exchange-rate synchronization.",
@@ -138,14 +138,16 @@ const allExperience: AllExperience = [
         link: "https://github.com/PerminovEugene/Embeddorium",
         note: "open source",
         bullets: [
-          "Built an actor-based RAG workbench with UI and MCP for AI agents.",
-          "Added retrieval evaluation and interactive vector visualization.",
-          "Selectable dense/BM25/hybrid search, reranking and fusion.",
+          "Built an actor-based RAG workbench with UI and MCP integration.",
+          "Added retrieval evaluation with relevance annotation and Recall@K, MRR, and nDCG metrics.",
+          "Implemented configurable dense, BM25, and hybrid search with reranking and fusion.",
+          "Built a plugin-based architecture for extending retrievers, rerankers, chunkers, and providers.",
+          "Added interactive vector-space visualization for exploring embeddings, clusters, similarity, and retrieval results.",
         ],
         // These three pitches are intentionally one line each: together they
         // take roughly the same sheet height as the previous three-line
         // pipeline bullet while telling the complete product story.
-        cvBulletLimit: 3,
+        cvBulletLimit: 5,
       },
     ],
     responsibilities: [],
@@ -210,9 +212,8 @@ const allExperience: AllExperience = [
       "Built and optimized microservices in a distributed system (~100 services) using Kafka and PostgreSQL.",
       "Delivered cross-team features including API gateway, webhooks, sales orders, and inventory planner.",
       "Improved manufacturing planning logic, significantly reducing calculation time and errors.",
-      "Led and participated in technical investigations, estimations, and epic planning.",
-      // "Enhanced database schemas and queries to improve performance across key services.",
-      "Improved CI/CD pipelines with faster tests and more reliable deployments.",
+      "Led technical investigations, estimation, and epic planning.",
+      "Improved CI/CD pipelines for faster, more reliable delivery.",
     ],
     months: calculateMonths("August 2021", "September 2024"),
     stack: [
@@ -275,8 +276,9 @@ const allExperience: AllExperience = [
     startDate: "August 2020",
     endDate: "June 2021",
     responsibilities: [
-      "Front-End Development: Built the front-end of an IDE for C/C++ developers using Visual Studio Code API, Node.js, Svelte, and TypeScript.",
-      "Remote Debugging & CI/CD: Implemented a remote debugging server, set up CI/CD pipelines for packaging and delivering new versions of the extension, and integrated gRPC protocol for communication.",
+      "Built the front end of a C/C++ IDE using the Visual Studio Code API, Svelte, Node.js, and TypeScript.",
+      "Implemented a remote debugging server and gRPC-based communication.",
+      "Built CI/CD pipelines for packaging and delivering IDE extensions.",
     ],
     stack: [
       { technology: Technologies.NodeJs },
@@ -316,10 +318,10 @@ const allExperience: AllExperience = [
     startDate: "May 2018",
     endDate: "August 2020",
     responsibilities: [
-      "Developed user-focused front-end features using React, Redux, and TypeScript.",
-      "Built scalable back-end services with Node.js, Express/Nest.js, and PostgreSQL.",
-      "Collaborated with clients and product teams to refine requirements and deliver reliable solutions.",
-      "Implemented CI/CD pipelines and containerized deployments using Docker and AWS.",
+      "Built production front-end features using React, Redux, and TypeScript.",
+      "Developed back-end services with Node.js, Nest.js/Express, and PostgreSQL, Ruby on Rails and go.",
+      "Worked directly with clients and product teams on requirements, technical design, and delivery.",
+      "Built CI/CD pipelines and containerized deployments using Docker and AWS.",
       // "Contributed to architecture design and technical planning across multiple projects.",
       // "Maintained code quality with unit and integration tests (Jest, Enzyme).",
     ],
@@ -435,10 +437,8 @@ const allExperience: AllExperience = [
     endDate: "March 2017",
     merged: true,
     responsibilities: [
-      "Built front-end and back-end features using JavaScript and Node.js.",
-      "Implemented UI components and business logic under senior supervision.",
-      "Maintained legacy codebases and fixed bugs across multiple small projects.",
-      "Collaborated with senior developers to learn best practices and improve code quality.",
+      "Developed a Facebook chatbot using Node.js, Express, and PostgreSQL, and integrated Stripe API for payment processing.",
+      "Contributed to front-end development for banking and medical applications using React and Redux.",
     ],
     months: calculateMonths("September 2014", "March 2017"),
     items: [
