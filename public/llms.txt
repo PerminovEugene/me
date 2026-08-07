@@ -4,7 +4,7 @@
 > production backends, now working full time on retrieval and LLM systems: RAG
 > pipelines, chunking and embedding strategy, hybrid search, reranking, and the
 > evaluation harness that proves one configuration beats another. Founder and
-> principal engineer at Clairbytes OÜ. Previously senior engineer at Katana
+> Principal Software Engineer at Clairbytes OÜ. Previously senior engineer at Katana
 > Cloud Inventory and Huawei R&D Lab.
 
 This file is the machine-readable index of https://www.evgeniiperminov.dev.
@@ -48,7 +48,7 @@ Eugene Perminov, PerminovEugene, evgeniiperminov.
 
 ## Optional
 
-- [Complete CV, PDF](https://www.evgeniiperminov.dev/files/cv/CV_Evgenii_Perminov_Complete.pdf)
+- [Complete CV, PDF](https://www.evgeniiperminov.dev/files/cv/CV_Evgenii_Perminov.pdf)
 - [AI Engineer CV, PDF](https://www.evgeniiperminov.dev/files/cv/CV_Evgenii_Perminov_AI_Engineer.pdf)
 - [Full-stack CV, PDF](https://www.evgeniiperminov.dev/files/cv/CV_Evgenii_Perminov_Full_Stack.pdf)
 - [Embeddorium](https://github.com/PerminovEugene/Embeddorium): Open-source local-first retrieval-engineering workbench — the most detailed public example of this author's RAG work.

@@ -28,10 +28,14 @@ import puppeteer from "puppeteer-core";
 /**
  * The three CVs are one document written for three readers, so the file name
  * carries the reader — a recruiter sees `..._AI_Engineer.pdf`, not `..._v3`.
- * Keep in sync with `routes.career.next` in src/routing/routing.tsx.
+ * The canonical, unabridged one carries no suffix at all.
+ *
+ * These names are the download targets in
+ * src/components/career/subheader/cv-versions-sub-header.component.tsx — change
+ * one and change the other.
  */
 const CVS = [
-  { route: "/career/hand-crafted", version: "Complete" },
+  { route: "/career/hand-crafted", version: "" },
   { route: "/career/full-stack-engineer", version: "Full_Stack" },
   { route: "/career/ai-engineer", version: "AI_Engineer" },
 ];
@@ -79,7 +83,10 @@ const startDevServer = async () => {
 
 const renderCv = async (browser, { route, version }) => {
   const url = `${BASE_URL}${route}`;
-  const file = path.join(OUT_DIR, `CV_Evgenii_Perminov_${version}.pdf`);
+  const file = path.join(
+    OUT_DIR,
+    `CV_Evgenii_Perminov${version ? `_${version}` : ""}.pdf`,
+  );
   const page = await browser.newPage();
   try {
     // The sheets are wider than a default viewport; give the page room so

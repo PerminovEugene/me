@@ -18,20 +18,23 @@ export const skills: Skills = [
       ],
       title: "Programming Languages",
     },
-    // Runtimes and frameworks first, then what they speak and how they are
-    // shaped. Express and FastAPI take the box from two chip rows to three -
-    // the row the group had spare - and they are the two the old list was
-    // missing outright: Express carries the earlier Node work and FastAPI is
-    // the Python service behind the RAG pipeline, so a reader scanning for
-    // either found neither.
+    // Runtimes and frameworks, then what they speak. Express carries the
+    // earlier Node work and FastAPI the Python service behind the RAG
+    // pipeline - the two the old list was missing outright. Microservices left
+    // for the Architecture group on sheet two: it was the one chip here that
+    // named a topology rather than something you write code in.
+    //
+    // The order is packing, not taxonomy: these six chips fall into two full
+    // rows this way, where listing the frameworks together strands gRPC alone
+    // on a third row, and a lone chip in a `grow` row prints as one 217px-wide
+    // "gRPC".
     {
       technologies: [
         Technologies.NodeJs,
         Technologies.NestJs,
+        Technologies.REST,
         Technologies.Express,
         Technologies.FastAPI,
-        Technologies.REST,
-        Technologies.Microservices,
         Technologies.GRPC,
         // Technologies.RubyOnRails,
         // Technologies.Gin,
@@ -75,18 +78,18 @@ export const skills: Skills = [
       ],
       title: "Databases",
     },
-    // AI and Soft sit on sheet one because sheet one is the sheet that always
-    // gets read, and because the skills column beside the experience column is
-    // shorter than it - leaving them on sheet two wasted roughly 200px of
-    // paper here and told the reader nothing about the AI work until page two.
+    // AI sits on sheet one because sheet one is the sheet that always gets
+    // read, and because the skills column beside the experience column is
+    // shorter than it - leaving it on sheet two wasted roughly 200px of paper
+    // here and told the reader nothing about the AI work until page two.
     //
-    // They are last in the column and the AI labels are the longest strings in
+    // It is last in the column and the AI labels are the longest strings in
     // the file - "Retrieval-Augmented Generation (RAG)" is wider than the
     // ~217px inner column on its own, so every AI chip wraps to two lines and
-    // the group costs roughly 260px where a plain one costs 96. Principles and
-    // DevOps therefore start sheet two (below): they are the two groups a
-    // reader never looks for on page one, and moving them buys the AI group
-    // the room it needs to land clear of the paper edge.
+    // the group costs roughly 260px where a plain one costs 96. Engineering
+    // Practices and DevOps therefore start sheet two (below): they are the two
+    // groups a reader never looks for on page one, and moving them buys the AI
+    // group the room it needs to land clear of the paper edge.
     {
       technologies: [
         Technologies.MCP,
@@ -99,23 +102,51 @@ export const skills: Skills = [
     },
   ],
   [
-    // Principles and DevOps open sheet two - they came off sheet one so the AI
-    // group there could sit clear of the paper edge. Nothing was dropped in the
-    // move: the sheet-one DevOps box was a five-chip subset of the box below,
-    // and the two chips it had that this one lacked (ArgoCd, CI/CD) are now in
-    // it. One DevOps box per page is also a hard requirement, not a tidiness
-    // one - `SkillsBlock` keys its groups by `title`.
+    // Architecture opens sheet two rather than joining the technical groups on
+    // sheet one: the skills column there measures ~710px against the ~750px the
+    // two-column band has under the summary, and this group is ~200px. It leads
+    // its own sheet instead, ahead of Engineering Practices, because it is the
+    // senior claim on this page.
+    //
+    // Every label here is wider than half the ~217px column, so each chip takes
+    // a row of its own whatever the order - the group reads as a list of bars,
+    // like the AI group on sheet one, and reordering buys nothing.
     {
       technologies: [
-        Technologies.CriticalThinking,
-        Technologies.Scrum,
-        Technologies.Adaptability,
-        Technologies.Leadership,
-        Technologies.TimeManagement,
-        Technologies.Agile,
+        Technologies.DistributedSystems,
+        Technologies.Microservices,
+        Technologies.EventDrivenArchitecture,
+        Technologies.SystemDesign,
+        Technologies.APIDesign,
       ],
-      title: "Soft",
+      title: "Architecture",
     },
+    // The Soft group is gone from the print. Four of its six chips - Critical
+    // Thinking, Adaptability, Leadership, Time Management - are filler on a
+    // Principal CV: unfalsifiable, unranked, and claimed by every candidate.
+    // The other two were not soft skills at all and moved down into
+    // Engineering Practices. The technologies stay in the enum and still carry
+    // their months on /career/all-stack; only this box stopped printing them.
+    //
+    // {
+    //   technologies: [
+    //     Technologies.CriticalThinking,
+    //     Technologies.Adaptability,
+    //     Technologies.Leadership,
+    //     Technologies.TimeManagement,
+    //   ],
+    //   title: "Soft",
+    // },
+
+    // Was "Principles". Scrum and Agile are how a team works, not character
+    // traits, so they belong beside TDD and Design Patterns rather than in a
+    // soft-skills box - and the heading had to widen to stay honest about what
+    // is now inside it.
+    //
+    // Order is the packing: the four short principles fill row one exactly, the
+    // two process chips pair on row two, and Design Patterns - the widest label
+    // here - closes the group across the full column the way the Architecture
+    // and AI groups do.
     {
       technologies: [
         Technologies.SOLID,
@@ -123,10 +154,18 @@ export const skills: Skills = [
         // Technologies.YAGNI,
         Technologies.KISS,
         Technologies.DRY,
+        Technologies.Scrum,
+        Technologies.Agile,
         Technologies.DesignPatterns,
       ],
-      title: "Principles",
+      title: "Engineering Practices",
     },
+    // DevOps came off sheet one so the AI group there could sit clear of the
+    // paper edge. Nothing was dropped in the move: the sheet-one DevOps box was
+    // a five-chip subset of the box below, and the two chips it had that this
+    // one lacked (Argo CD, CI/CD) are now in it. One DevOps box per page is
+    // also a hard requirement, not a tidiness one - `SkillsBlock` keys its
+    // groups by `title`.
     {
       technologies: [
         Technologies.Kafka,
@@ -152,7 +191,8 @@ export const skills: Skills = [
         Technologies.Jest,
         Technologies.Mocha,
         Technologies.Chai,
-        // Technologies.Cypress,
+        Technologies.Cypress,
+        Technologies.Supertest,
       ],
       title: "Testing",
     },

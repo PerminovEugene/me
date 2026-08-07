@@ -35,7 +35,7 @@ export enum Technologies {
   // Back-end
   NodeJs = "Node.js",
   Express = "Express",
-  NestJs = "Nest.js",
+  NestJs = "NestJS",
   FastAPI = "FastAPI",
   Dramatiq = "Dramatiq",
   LoopBack3 = "LoopBack 3",
@@ -43,8 +43,16 @@ export enum Technologies {
   RubyOnRails = "Ruby on Rails",
   Gin = "Gin",
   SocketIO = "Socket.io",
-  Microservices = "Microservices",
   DesignPatterns = "Design Patterns",
+
+  // Architecture — the shape of a system, not the thing it is built with.
+  // Microservices used to sit in Back-end above, where it was the only entry
+  // that named a topology rather than a runtime or a framework.
+  DistributedSystems = "Distributed Systems",
+  Microservices = "Microservices",
+  EventDrivenArchitecture = "Event-Driven Architecture",
+  SystemDesign = "System Design",
+  APIDesign = "API Design",
 
   // ORM
   Mongoose = "Mongoose",
@@ -76,10 +84,12 @@ export enum Technologies {
   DockerCompose = "Docker Compose",
   Kubernetes = "Kubernetes",
   GitOps = "GitOps",
-  ArgoCd = "ArgoCd",
+  // Vendor spelling, not ours: these two print on a CV that a recruiter greps
+  // for the exact product name.
+  ArgoCd = "Argo CD",
   AWS = "AWS",
   CICD = "CI/CD",
-  GithubActions = "Github actions",
+  GithubActions = "GitHub Actions",
   Aptible = "Aptible",
   Okteto = "Okteto",
   Datadog = "Datadog",
@@ -109,14 +119,16 @@ export enum Technologies {
   MagentoAPI = "Magento API",
 
   // Soft Skills
-  Scrum = "Scrum",
   Adaptability = "Adaptability",
-  Agile = "Agile",
   Leadership = "Leadership",
   CriticalThinking = "Critical Thinking",
   TimeManagement = "Time Management",
 
-  // Principles
+  // Engineering Practices
+  // Scrum and Agile were filed under Soft Skills, where a way of running a team
+  // sat next to a personality trait. They are practices, like TDD.
+  Scrum = "Scrum",
+  Agile = "Agile",
   SOLID = "SOLID",
   DRY = "DRY",
   KISS = "KISS",
@@ -181,7 +193,8 @@ export enum TechType {
   ThirdPartyIntegrations = "3rd-Party Integrations",
   SoftSkills = "Soft Skills",
   Protocols = "Protocols",
-  Principles = "Principle",
+  Principles = "Engineering Practices",
+  Architecture = "Architecture",
   // What the AI work is, what makes retrieval work, and what it was built with:
   // three claims that used to sit in one "AI" bucket, where a vector-search
   // metric and an API key read as the same kind of skill.
@@ -236,7 +249,6 @@ export const technologyToType: { [key in Technologies]: TechType } = {
   [Technologies.RubyOnRails]: TechType.BackEnd,
   [Technologies.Gin]: TechType.BackEnd,
   [Technologies.SocketIO]: TechType.BackEnd,
-  [Technologies.Microservices]: TechType.BackEnd,
   [Technologies.Sequelize]: TechType.BackEnd,
   [Technologies.Typeorm]: TechType.BackEnd,
   [Technologies.Prizma]: TechType.BackEnd,
@@ -289,9 +301,7 @@ export const technologyToType: { [key in Technologies]: TechType } = {
   [Technologies.MagentoAPI]: TechType.ThirdPartyIntegrations,
 
   // Soft Skills
-  [Technologies.Scrum]: TechType.SoftSkills,
   [Technologies.Adaptability]: TechType.SoftSkills,
-  [Technologies.Agile]: TechType.SoftSkills,
   [Technologies.Leadership]: TechType.SoftSkills,
   [Technologies.CriticalThinking]: TechType.SoftSkills,
   [Technologies.TimeManagement]: TechType.SoftSkills,
@@ -302,7 +312,16 @@ export const technologyToType: { [key in Technologies]: TechType } = {
   [Technologies.GRPC]: TechType.Protocols,
   [Technologies.REST]: TechType.Protocols,
 
-  // Principles
+  // Architecture
+  [Technologies.DistributedSystems]: TechType.Architecture,
+  [Technologies.Microservices]: TechType.Architecture,
+  [Technologies.EventDrivenArchitecture]: TechType.Architecture,
+  [Technologies.SystemDesign]: TechType.Architecture,
+  [Technologies.APIDesign]: TechType.Architecture,
+
+  // Engineering Practices
+  [Technologies.Scrum]: TechType.Principles,
+  [Technologies.Agile]: TechType.Principles,
   [Technologies.SOLID]: TechType.Principles,
   [Technologies.DRY]: TechType.Principles,
   [Technologies.KISS]: TechType.Principles,

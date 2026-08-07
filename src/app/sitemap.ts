@@ -90,12 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Articles carry their own dates, which are the only accurate ones on the
   // site — an article's publication date is a fact, not an estimate.
   const articlePages: Entry[] = articles.map((article) =>
-    entry(
-      article.link,
-      article.lastModified ?? article.date,
-      "yearly",
-      0.7,
-    ),
+    entry(article.link, article.lastModified ?? article.date, "yearly", 0.7),
   );
 
   // The CVs are also served as PDFs, and PDFs are indexed as documents in
@@ -103,7 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // actually wants, so they belong in the sitemap rather than being left for a
   // crawler to stumble into.
   const documents: Entry[] = [
-    "/files/cv/CV_Evgenii_Perminov_Complete.pdf",
+    "/files/cv/CV_Evgenii_Perminov.pdf",
     "/files/cv/CV_Evgenii_Perminov_AI_Engineer.pdf",
     "/files/cv/CV_Evgenii_Perminov_Full_Stack.pdf",
   ].map((path) => entry(path, updated.cvPdfs, "monthly", 0.5));

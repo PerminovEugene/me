@@ -126,7 +126,7 @@ export const cvData = {
     {
       group: "Backend",
       items:
-        "Node.js, TypeScript, Python, Nest.js, Express, FastAPI, REST, GraphQL, gRPC, WebSockets, microservices, event-driven architecture",
+        "Node.js, TypeScript, Python, NestJS, Express, FastAPI, REST, GraphQL, gRPC, WebSockets, microservices, event-driven architecture",
     },
     {
       group: "Data & Messaging",
@@ -157,7 +157,7 @@ export const cvData = {
 
   experience: [
     {
-      role: "Founder & Principal Engineer",
+      role: "Founder & Principal Software Engineer",
       company: "Clairbytes OÜ",
       // Deliberately unlinked: the company has no site of its own, and pointing
       // the employer at Offer Inspector made the product's URL do duty as the
@@ -244,7 +244,7 @@ export const cvData = {
       location: "Remote",
       period: "May 2018 – Aug 2020",
       bullets: [
-        "Built Node.js, Express and Nest.js backends on PostgreSQL with React, Redux and TypeScript frontends for client products.",
+        "Built Node.js, Express and NestJS backends on PostgreSQL with React, Redux and TypeScript frontends for client products.",
         "Delivered GraphQL APIs, real-time features over WebSockets, and containerized deployments with Docker on AWS.",
         "Worked with clients and product teams to refine requirements and keep several projects delivering reliably in parallel.",
       ],

@@ -31,7 +31,7 @@ export const projects = [
   {
     name: "NFT Open Marketplace",
     description:
-      "Simple NFT Marketplace based on Solidity, Hardhat and custom indexer on Nest.js, Postgres.",
+      "Simple NFT Marketplace based on Solidity, Hardhat and custom indexer on NestJS, Postgres.",
     githubLink: "https://github.com/PerminovEugene/nft-open-marketplace",
     projectLink: "not available",
     status: "In Progress",

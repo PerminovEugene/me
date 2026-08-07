@@ -84,19 +84,19 @@ Written up in a four-part dev.to series on RAG and embeddings:
 - Real One Chess King — chess platform focused on custom game modes.
   https://github.com/Real-One-Chess-King/monorepo
 - NFT Open Marketplace — NFT marketplace on Solidity and Hardhat with a custom
-  indexer in Nest.js and PostgreSQL.
+  indexer in NestJS and PostgreSQL.
   https://github.com/PerminovEugene/nft-open-marketplace
 
 ## Experience
 
-### Founder & Principal Engineer — Clairbytes OÜ (Feb 2025 — Present)
+### Founder & Principal Software Engineer — Clairbytes OÜ (Feb 2025 — Present)
 Tallinn, Estonia · Remote · https://offer-inspector.com/
 
 - Founded an Estonian company and took an AI offer-inspection product from zero
   to production: architecture, backend, AI pipeline, frontend, infrastructure.
 - Designed an AST-driven tax-calculation engine and the PostgreSQL data model;
   profiled and rewrote hot queries.
-- Built the Nest.js API and the Next.js / React client, including the Zustand
+- Built the NestJS API and the Next.js / React client, including the Zustand
   state architecture behind the product's document and offer flows.
 - Delivered on Kubernetes with Argo CD / GitOps for zero-downtime releases,
   plus end-to-end observability (Prometheus, Loki, Tempo, Grafana).
@@ -104,7 +104,7 @@ Tallinn, Estonia · Remote · https://offer-inspector.com/
   project conventions in CLAUDE.md, custom MCP servers.
 
 Stack: Python, RAG, Qdrant, Ollama, MCP, Claude Code, RabbitMQ, Node.js,
-TypeScript, Nest.js, Next.js, React, Zustand, PostgreSQL, Kubernetes, Argo CD,
+TypeScript, NestJS, Next.js, React, Zustand, PostgreSQL, Kubernetes, Argo CD,
 Grafana.
 
 ### Senior Software Engineer — Katana Cloud Inventory (Aug 2021 — Sep 2024)
@@ -134,11 +134,11 @@ Stack: Node.js, TypeScript, Svelte, VS Code API, gRPC, Webpack, Mocha.
 ### Full-stack Developer — Diversido (May 2018 — Aug 2020)
 Remote · https://www.diversido.io/
 
-- Built Node.js / Nest.js + PostgreSQL backends and React / Redux frontends for
+- Built Node.js / NestJS + PostgreSQL backends and React / Redux frontends for
   client products, including real-time features over WebSockets, GraphQL APIs
   and Docker / AWS deployments.
 
-Stack: Node.js, Nest.js, PostgreSQL, React, Redux, GraphQL, WebSockets, Docker,
+Stack: Node.js, NestJS, PostgreSQL, React, Redux, GraphQL, WebSockets, Docker,
 AWS.
 
 ### Full-stack Developer — Ecombix (Jul 2017 — Apr 2018)
@@ -163,7 +163,7 @@ AI & Retrieval: RAG pipeline design, chunking strategies, embeddings, hybrid
   search (dense + BM25), fusion (RRF, DBSF, weighted), reranking, retrieval
   evaluation (Recall@K, MRR, nDCG), Qdrant, Ollama, OpenAI API, LangChain,
   LangGraph, MCP servers, Claude Code / agent-assisted development, local-first.
-Backend: Node.js, TypeScript, Python, Nest.js, Express, FastAPI, REST, GraphQL,
+Backend: Node.js, TypeScript, Python, NestJS, Express, FastAPI, REST, GraphQL,
   gRPC, WebSockets, microservices, event-driven architecture, transactional
   outbox, domain modelling.
 Data & Messaging: PostgreSQL (modelling, indexing, query tuning), Qdrant, Redis,

@@ -15,7 +15,7 @@ export const metadataBase: Metadata = {
     "Vector Search",
     "LLM",
     "Tech Enthusiast",
-    "Hire Principal Engineer",
+    "Hire Principal Software Engineer",
     "Node.js",
     "React.js",
     "TypeScript",
@@ -42,7 +42,8 @@ export const metadataBase: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Evgenii Perminov | Principal Software Engineer",
-    description: "Software engineer specializing in AI/ML engineering — RAG pipelines, embeddings and vector search — on top of TypeScript, Node.js and React.",
+    description:
+      "Software engineer specializing in AI/ML engineering — RAG pipelines, embeddings and vector search — on top of TypeScript, Node.js and React.",
     images: ["/files/design/me.jpg"],
   },
   authors: [
@@ -54,11 +55,11 @@ export const metadataBase: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    }
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   alternates: {
-    canonical: 'https://www.evgeniiperminov.dev',
+    canonical: "https://www.evgeniiperminov.dev",
   },
 };

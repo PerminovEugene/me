@@ -98,7 +98,7 @@ const aiTools = [
 
 const allExperience: AllExperience = [
   {
-    title: "Principal Engineer",
+    title: "Principal Software Engineer",
     company: "Clairbytes OÜ",
     location: "Remote",
     // Deliberately unlinked: the company has no site of its own, and pointing
@@ -185,6 +185,13 @@ const allExperience: AllExperience = [
       { technology: Technologies.Tempo },
       { technology: Technologies.RabbitMQ },
       { technology: Technologies.Python },
+      // The k3s cluster, the RabbitMQ/Dramatiq pipeline and the data model are
+      // the evidence for these four; no service split is claimed, so
+      // Microservices is not among them.
+      { technology: Technologies.DistributedSystems },
+      { technology: Technologies.EventDrivenArchitecture },
+      { technology: Technologies.SystemDesign },
+      { technology: Technologies.APIDesign },
       ...appliedAi,
       ...retrievalCore,
       ...retrievalRanking,
@@ -228,6 +235,12 @@ const allExperience: AllExperience = [
       { technology: Technologies.Docker },
       { technology: Technologies.DockerCompose },
       { technology: Technologies.Microservices },
+      // "~100 services using Kafka", Debezium change capture and the API
+      // gateway/webhooks work - the strongest architecture claim in the file.
+      { technology: Technologies.DistributedSystems },
+      { technology: Technologies.EventDrivenArchitecture },
+      { technology: Technologies.SystemDesign },
+      { technology: Technologies.APIDesign },
       { technology: Technologies.Debezium },
       { technology: Technologies.Datadog },
       { technology: Technologies.AWS },
@@ -285,6 +298,10 @@ const allExperience: AllExperience = [
       { technology: Technologies.TypeScript },
       { technology: Technologies.VSCodeAPI },
       { technology: Technologies.GRPC },
+      // The remote debugging server and its gRPC contract. A protocol between
+      // two processes is API design; it is not a distributed system, so that
+      // one is not claimed here.
+      { technology: Technologies.APIDesign },
       { technology: Technologies.CICD },
       { technology: Technologies.Svelte },
       { technology: Technologies.CriticalThinking },
@@ -319,7 +336,7 @@ const allExperience: AllExperience = [
     endDate: "August 2020",
     responsibilities: [
       "Built production front-end features using React, Redux, and TypeScript.",
-      "Developed back-end services with Node.js, Nest.js/Express, and PostgreSQL, Ruby on Rails and go.",
+      "Developed back-end services with Node.js, NestJS/Express, and PostgreSQL, Ruby on Rails and Go.",
       "Worked directly with clients and product teams on requirements, technical design, and delivery.",
       "Built CI/CD pipelines and containerized deployments using Docker and AWS.",
       // "Contributed to architecture design and technical planning across multiple projects.",
@@ -372,6 +389,11 @@ const allExperience: AllExperience = [
       { technology: Technologies.Websockets },
       { technology: Technologies.SocketIO },
       { technology: Technologies.RabbitMQ },
+      // RabbitMQ between the services, REST and GraphQL out to the clients, and
+      // the "requirements, technical design and delivery" bullet above.
+      { technology: Technologies.EventDrivenArchitecture },
+      { technology: Technologies.SystemDesign },
+      { technology: Technologies.APIDesign },
       { technology: Technologies.Typeorm },
       { technology: Technologies.Prizma },
       ...principles,
@@ -412,6 +434,11 @@ const allExperience: AllExperience = [
       { technology: Technologies.MaterialUI },
       { technology: Technologies.REST },
       { technology: Technologies.Microservices },
+      // The RabbitMQ integration system fanning out to Shopify, Magento and
+      // WooCommerce: services, a broker between them, and an API per platform.
+      { technology: Technologies.DistributedSystems },
+      { technology: Technologies.EventDrivenArchitecture },
+      { technology: Technologies.APIDesign },
       { technology: Technologies.Redis },
       { technology: Technologies.Chai },
       { technology: Technologies.Supertest },
@@ -531,6 +558,11 @@ const allExperience: AllExperience = [
       { technology: Technologies.SQL },
       { technology: Technologies.SQLAlchemy },
       { technology: Technologies.Qdrant },
+      // Dramatiq actors over RabbitMQ, a plugin architecture for retrievers and
+      // rerankers, and the REST/MCP surface the UI and agents talk to.
+      { technology: Technologies.EventDrivenArchitecture },
+      { technology: Technologies.SystemDesign },
+      { technology: Technologies.APIDesign },
       ...appliedAi,
       ...retrievalCore,
       ...retrievalRanking,
@@ -579,7 +611,7 @@ const allExperience: AllExperience = [
   },
   {
     company:
-      "Chess platform focusing on custom rules and unique game modes. Using Websockets, Nest.js, MongoDB and Docker.",
+      "Chess platform focusing on custom rules and unique game modes. Using Websockets, NestJS, MongoDB and Docker.",
     link: "https://github.com/Real-One-Chess-King/monorepo",
     status: ProductStatus.InProgress,
     title: "Real One Chess King",

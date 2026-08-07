@@ -43,7 +43,7 @@ export const cvVersionsConfig: HeaderConfig = [
     link: cv.link,
     text: cv.text,
     path: "hand-crafted",
-    subHeaderComponent: cvFile("CV_Evgenii_Perminov_Complete.pdf"),
+    subHeaderComponent: cvFile("CV_Evgenii_Perminov.pdf"),
   },
   {
     link: cvV2.link,

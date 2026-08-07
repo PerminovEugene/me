@@ -6,7 +6,6 @@ import Skills from "@/components/career/cv/skills/skills.component";
 import Education from "@/components/career/cv/education/education.component";
 import Languages from "@/components/career/cv/languages/languages.component";
 import Summary from "@/components/career/cv/summary/summary.component";
-import PetProjects from "@/components/career/cv/pet-projects/pet-projects.component";
 import Content from "@/components/career/cv/content-block/content-block.component";
 import Sheet, { SheetPageRule } from "@/components/career/cv-sheet.component";
 
@@ -74,9 +73,13 @@ const CVPage = () => {
               <Content title="Languages">
                 <Languages />
               </Content>
-              <Content title="Pet Projects">
-                <PetProjects />
-              </Content>
+              {/* Pet Projects is deliberately not printed. It sat last in this
+                  column, which is where sheet two runs out of paper, and the
+                  section the Architecture group needed room for was this one.
+                  Nothing was lost from the file: the projects still carry
+                  `visibleOnCv` and their full stacks feed /career/all-stack,
+                  and `pet-projects.component.tsx` is intact - restoring the
+                  section is this block and its import. */}
             </>
           }
         />
