@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
-import Header from "../components/header/header.component";
-import StatusBar from "@/components/status-bar/status-bar.component";
-import Main from "@/components/lib/main.component";
+import RouteTransitionShell from "@/components/lib/route-transition-shell.component";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import CookieConsentBanner from "@/components/ga/cookie-consent-banner";
 import GAComponent from "@/components/ga/ga.component";
@@ -141,9 +139,7 @@ export default function RootLayout({
       <body
         className={`${jbMono.variable} ${plexSans.variable} antialiased min-h-screen flex flex-col`}
       >
-        <Header />
-        <Main>{children}</Main>
-        <StatusBar />
+        <RouteTransitionShell>{children}</RouteTransitionShell>
         <CookieConsentBanner />
         <SpeedInsights />
         <GAComponent />

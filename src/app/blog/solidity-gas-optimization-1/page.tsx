@@ -9,7 +9,7 @@ import Section from "@/components/lib/section/section.component";
 import Accordion from "@/components/lib/accordion/accordion.component";
 import Image from "next/image";
 
-const HowToCreatePetProjectPage = () => {
+const SolidityGasOptimizationPage = () => {
   return (
     <Article data={SolidityGasOptimizationArticleData}>
       <Section>
@@ -161,4 +161,4 @@ function sumUnchecked(uint256[] memory numbers) public pure returns (uint256) {
   );
 };
 
-export default HowToCreatePetProjectPage;
+export default SolidityGasOptimizationPage;

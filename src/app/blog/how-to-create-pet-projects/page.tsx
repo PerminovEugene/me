@@ -1,7 +1,7 @@
 import Article from "@/components/lib/article/article.component";
 import howToCreatePetProjectsArticleData from "./data";
 
-const HowToCreatePetProjectPage = () => {
+const PetProjectsArticlePage = () => {
   return (
     <Article data={howToCreatePetProjectsArticleData}>
       <p className="text-gray-300 leading-relaxed">
@@ -14,4 +14,4 @@ const HowToCreatePetProjectPage = () => {
   );
 };
 
-export default HowToCreatePetProjectPage;
+export default PetProjectsArticlePage;

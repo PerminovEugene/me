@@ -35,9 +35,9 @@ import puppeteer from "puppeteer-core";
  * one and change the other.
  */
 const CVS = [
-  { route: "/career/hand-crafted", version: "" },
-  { route: "/career/full-stack-engineer", version: "Full_Stack" },
-  { route: "/career/ai-engineer", version: "AI_Engineer" },
+  { route: "/career/cv/hand-crafted", version: "" },
+  { route: "/career/cv/full-stack-engineer", version: "Full_Stack" },
+  { route: "/career/cv/ai-engineer", version: "AI_Engineer" },
 ];
 
 const BASE_URL = (

@@ -30,15 +30,15 @@ export const routes = {
       // The three CVs are versions of one document, so they are named by the
       // reader they are written for, not by a revision number.
       cv: {
-        link: "/career/hand-crafted",
+        link: "/career/cv/hand-crafted",
         text: "Hand-crafted",
       },
       cvV2: {
-        link: "/career/full-stack-engineer",
+        link: "/career/cv/full-stack-engineer",
         text: "Full-stack Engineer",
       },
       cvV3: {
-        link: "/career/ai-engineer",
+        link: "/career/cv/ai-engineer",
         text: "AI Engineer",
       },
       allStack: {
@@ -58,22 +58,18 @@ export const routes = {
     link: "/learning",
     text: "Learning",
   },
-  articles: {
-    link: "/articles",
+  blog: {
+    link: "/blog",
     text: "Blog",
     next: {
       solidityGasOptimizationArticleData: {
-        link: "/articles/solidity-gas-optimization-1",
+        link: "/blog/solidity-gas-optimization-1",
         text: "Solidity Gas Optimization: Part 1",
       },
       howToCreatePetProjects: {
-        link: "/articles/how-to-create-pet-projects",
+        link: "/blog/how-to-create-pet-projects",
         text: "How to create pet projects and not give up",
       },
-      // projects: {
-      //   link: "/career/projects",
-      //   text: "Projects",
-      // },
     },
   },
   // hobbies

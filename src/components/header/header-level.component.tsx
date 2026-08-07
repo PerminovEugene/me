@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { HeaderConfig, HeaderConfigItem } from "./config";
 import classNames from "classnames";
 import { Connector, Pane } from "./design";
+import { useNavigationPath } from "./navigation-path.context";
+
+export type NavigationTransitionPhase = "idle" | "exiting" | "entering";
 
 /**
  * One level of the navigation tree. Each level is a pane; the selected row
@@ -16,13 +18,15 @@ export const HeaderLevel = ({
   text,
   level,
   onSelected,
+  transitionPhase,
 }: {
   headerConfig: HeaderConfig;
   level: number;
   text: string;
   onSelected: (item: HeaderConfigItem) => void;
+  transitionPhase?: NavigationTransitionPhase;
 }) => {
-  const path = usePathname();
+  const path = useNavigationPath();
   const pathParts = path.split("/");
   // A URL that stops short of this level is the level's own index — the row
   // that owns `""` (Learning → Search) rather than no row at all.
@@ -78,10 +82,26 @@ export const HeaderLevel = ({
         </nav>
       </Pane>
 
-      {subHeaderConfig?.subHeaderComponent && (
-        <div className="animate-fadeIn">
-          <Connector />
-          {subHeaderConfig.subHeaderComponent({ onSelected })}
+      {transitionPhase === undefined ? (
+        subHeaderConfig?.subHeaderComponent && (
+          <div>
+            <Connector />
+            {subHeaderConfig.subHeaderComponent({ onSelected })}
+          </div>
+        )
+      ) : (
+        <div
+          className={classNames("navigation-branch", {
+            "navigation-branch--exiting": transitionPhase === "exiting",
+            "navigation-branch--entering": transitionPhase === "entering",
+          })}
+        >
+          {subHeaderConfig?.subHeaderComponent && (
+            <>
+              <Connector />
+              {subHeaderConfig.subHeaderComponent({ onSelected })}
+            </>
+          )}
         </div>
       )}
     </div>

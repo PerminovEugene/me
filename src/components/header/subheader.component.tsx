@@ -3,12 +3,12 @@
 import { isRoute, Routes } from "@/routing/routing";
 import Link from "next/link";
 import React from "react";
-import { usePathname } from "next/navigation";
 import classNames from "classnames";
+import { useNavigationPath } from "./navigation-path.context";
 
 export const SubHeader = ({ config }: { config: Routes }) => {
   const routes = Object.values(config);
-  const pathParts = usePathname().split("/");
+  const pathParts = useNavigationPath().split("/");
   return (
     <ul className="flex flex-col items-start p-2">
       {routes.map((route) => {

@@ -23,16 +23,15 @@ Eugene Perminov, PerminovEugene, evgeniiperminov.
 
 ## Career
 
-- [Complete CV](https://www.evgeniiperminov.dev/career/CV): Full résumé — every role, project and technology, unabridged. The canonical version of the three.
-- [AI Engineer CV](https://www.evgeniiperminov.dev/career/CV-v3): The same career written for AI/RAG engineering roles, leading with retrieval work.
-- [Full-stack CV](https://www.evgeniiperminov.dev/career/CV-v2): The same career written for full-stack roles, leading with TypeScript and Node.js.
+- [Complete CV](https://www.evgeniiperminov.dev/career/cv/hand-crafted): Full résumé — every role, project and technology, unabridged. The canonical version of the three.
+- [AI Engineer CV](https://www.evgeniiperminov.dev/career/cv/ai-engineer): The same career written for AI/RAG engineering roles, leading with retrieval work.
+- [Full-stack CV](https://www.evgeniiperminov.dev/career/cv/full-stack-engineer): The same career written for full-stack roles, leading with TypeScript and Node.js.
 - [All Stack](https://www.evgeniiperminov.dev/career/all-stack): Every technology used in production, with the months of experience and the company where each was used.
-- [Pet projects](https://www.evgeniiperminov.dev/career/projects): Personal projects, with source links.
 
 ## Writing
 
-- [Blog index](https://www.evgeniiperminov.dev/articles): Everything written, here and on dev.to, newest first.
-- [Solidity Gas Optimization: Part 1](https://www.evgeniiperminov.dev/articles/solidity-gas-optimization-1): Techniques for reducing gas costs in Solidity smart contracts on Ethereum and EVM chains.
+- [Blog index](https://www.evgeniiperminov.dev/blog): Everything written, here and on dev.to, newest first.
+- [Solidity Gas Optimization: Part 1](https://www.evgeniiperminov.dev/blog/solidity-gas-optimization-1): Techniques for reducing gas costs in Solidity smart contracts on Ethereum and EVM chains.
 
 ## Learning
 

@@ -30,7 +30,7 @@ const paths: { href: string; blurb: string }[] = [
     blurb: "Books, courses and videos — running, finished, dropped",
   },
   {
-    href: routes.articles.link,
+    href: routes.blog.link,
     blurb: "Notes from the things I broke first",
   },
   {

@@ -2,7 +2,7 @@ import Article from "@/components/lib/article/article.component";
 import SolidityGasOptimizationArticleData from "./data";
 import Section from "@/components/lib/section/section.component";
 
-const HowToCreatePetProjectPage = () => {
+const FilesSortingArticlePage = () => {
   return (
     <Article data={SolidityGasOptimizationArticleData}>
       <Section>
@@ -23,4 +23,4 @@ const HowToCreatePetProjectPage = () => {
   );
 };
 
-export default HowToCreatePetProjectPage;
+export default FilesSortingArticlePage;

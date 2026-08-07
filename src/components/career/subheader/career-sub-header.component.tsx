@@ -4,20 +4,17 @@ import { routes } from "@/routing/routing";
 import React from "react";
 import { HeaderLevel } from "@/components/header/header-level.component";
 import { HeaderConfig, HeaderConfigItem } from "@/components/header/config";
-import CvVersionsSubHeader, {
-  cvVersionPaths,
-} from "./cv-versions-sub-header.component";
+import CvVersionsSubHeader from "./cv-versions-sub-header.component";
 
 const { cv, allStack } = routes.career.next;
 
 export const careerSubHeaderConfig: HeaderConfig = [
   {
-    // One CV in this pane. Picking a version is the next step down the tree,
-    // so all three version routes keep this row selected.
+    // The next URL segment owns the CV branch; the pane below selects the
+    // individual version from the following segment.
     link: cv.link,
     text: "CV",
-    path: "hand-crafted",
-    matchPaths: cvVersionPaths,
+    path: "cv",
     subHeaderComponent: CvVersionsSubHeader,
   },
   {

@@ -7,7 +7,7 @@ const howToCreatePetProjectsArticleData: ArticleData = {
   tags: ["Pet Project", "Programming"],
   preview:
     "It might be excited at the begining, but staying consistent requires a plan.",
-  link: routes.articles.next.howToCreatePetProjects.link,
+  link: routes.blog.next.howToCreatePetProjects.link,
 };
 
 export default howToCreatePetProjectsArticleData;

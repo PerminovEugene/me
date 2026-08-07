@@ -29,10 +29,10 @@ export const metadata: Metadata = {
     title: "Blog by Evgenii Perminov | AI/ML, RAG & Web Development",
     description:
       "Read articles on RAG, embeddings, clustering, Solidity gas optimization and other tech topics by Evgenii Perminov.",
-    url: "https://www.evgeniiperminov.dev/articles",
+    url: "https://www.evgeniiperminov.dev/blog",
   },
   alternates: {
-    canonical: "https://www.evgeniiperminov.dev/articles",
+    canonical: "https://www.evgeniiperminov.dev/blog",
   },
 };
 

@@ -143,9 +143,87 @@ body {
   }
 }
 
+/* Route-specific navigation leaves before its replacement is mounted. This
+   avoids the abrupt tree swap that otherwise happens when usePathname updates. */
+.navigation-branch {
+  transform-origin: top left;
+  will-change: opacity, transform;
+}
+
+.navigation-branch--exiting {
+  pointer-events: none;
+  animation: navigation-branch-out 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.navigation-branch--entering {
+  animation: navigation-branch-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.route-content {
+  transform-origin: top center;
+  will-change: opacity, transform;
+}
+
+.route-content--exiting {
+  pointer-events: none;
+  animation: route-content-out 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.route-content--entering {
+  animation: route-content-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes navigation-branch-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes navigation-branch-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes route-content-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes route-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .paint,
-  .cursor-block {
+  .cursor-block,
+  .navigation-branch--exiting,
+  .navigation-branch--entering,
+  .route-content--exiting,
+  .route-content--entering {
     animation: none !important;
   }
   *,

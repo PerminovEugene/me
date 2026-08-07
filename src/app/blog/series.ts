@@ -56,7 +56,7 @@ const ragResearchSeries: SeriesData = {
 };
 
 /**
- * Newest series first. The parts *inside* a series keep their written order —
+ * Newest series first. The parts *inside* a series keep their reading order —
  * part 2 assumes part 1, so that sequence carries information and reversing it
  * would break the argument.
  */

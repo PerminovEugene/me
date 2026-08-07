@@ -1,4 +1,4 @@
-import { metadataBase } from "../../metadata";
+import { metadataBase } from "../../../metadata";
 import { Metadata } from "next";
 import CvV2 from "@/components/career/cv-v2/cv-v2.component";
 import { SheetPageRule } from "@/components/career/cv-sheet.component";

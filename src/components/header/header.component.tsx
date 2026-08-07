@@ -4,10 +4,17 @@ import { headerConfig } from "./config";
 import classNames from "classnames";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { HeaderLevel } from "./header-level.component";
+import {
+  HeaderLevel,
+  type NavigationTransitionPhase,
+} from "./header-level.component";
 import HiddenArea from "./hidden-area.component";
 
-const Header = () => {
+const Header = ({
+  transitionPhase,
+}: {
+  transitionPhase: NavigationTransitionPhase;
+}) => {
   // Desktop keeps the tree open permanently — this only drives the drawer
   // below `md`, so the server can render it closed without a flash.
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -60,6 +67,7 @@ const Header = () => {
           text="Navigation"
           level={1}
           onSelected={() => setIsDrawerOpen(false)}
+          transitionPhase={transitionPhase}
         />
 
       </header>

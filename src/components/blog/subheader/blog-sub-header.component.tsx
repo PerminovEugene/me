@@ -5,14 +5,14 @@ import { HeaderLevel } from "@/components/header/header-level.component";
 import { HeaderConfig, HeaderConfigItem } from "@/components/header/config";
 import { Connector } from "@/components/header/design";
 import { LinkPane, PaneLink } from "@/components/header/link-pane.component";
-import { series } from "@/app/articles/series";
-import { articles } from "@/app/articles/articles";
+import { series } from "@/app/blog/series";
+import { articles } from "@/app/blog/articles";
 
 /**
  * Written here, on the site — built from the same newest-first list the index
  * page renders, so the tree and the page can never fall out of order.
  */
-export const articlesSubHeaderConfig: HeaderConfig = articles.map((article) => ({
+export const blogSubHeaderConfig: HeaderConfig = articles.map((article) => ({
   link: article.link,
   text: article.title,
   path: article.link.split("/").pop(),
@@ -33,14 +33,14 @@ const seriesLinks: PaneLink[] = series.flatMap((s) =>
   })),
 );
 
-const ArticlesSubHeader = ({
+const BlogSubHeader = ({
   onSelected,
 }: {
   onSelected: (item: HeaderConfigItem) => void;
 }) => (
   <>
     <HeaderLevel
-      headerConfig={articlesSubHeaderConfig}
+      headerConfig={blogSubHeaderConfig}
       text="Blog"
       level={2}
       onSelected={onSelected}
@@ -53,4 +53,4 @@ const ArticlesSubHeader = ({
   </>
 );
 
-export default ArticlesSubHeader;
+export default BlogSubHeader;

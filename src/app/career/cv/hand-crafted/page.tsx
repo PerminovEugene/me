@@ -1,4 +1,4 @@
-import { metadataBase } from "../../metadata";
+import { metadataBase } from "../../../metadata";
 import { Metadata } from "next";
 import Experience from "@/components/career/cv/experience/experience.component";
 import BaseInfo from "@/components/career/cv/base-info/base-info";

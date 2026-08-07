@@ -36,7 +36,7 @@ const destinations = [
   },
   {
     title: "Blog",
-    href: routes.articles.link,
+    href: routes.blog.link,
     body: "Things I learned the expensive way. RAG and embeddings research, and pet projects that survived contact with me.",
   },
   {

@@ -1,6 +1,6 @@
 import { routes } from "@/routing/routing";
 import CareerSubHeader from "../career/subheader/career-sub-header.component";
-import ArticlesSubHeader from "../articles/subheader/articles-sub-header.component";
+import BlogSubHeader from "../blog/subheader/blog-sub-header.component";
 import LearningSubHeader from "../learning/subheader/learning-sub-header.component";
 import ContactsSubHeader from "../contacts/subheader/contacts-sub-header.component";
 // import HobbiesSubHeader from "../hobbies/subheader/sub-header.component";
@@ -46,12 +46,10 @@ export const headerConfig: HeaderConfig = [
     subHeaderComponent: LearningSubHeader,
   },
   {
-    path: "articles",
-    link: routes.articles.link,
-    // The section is named for what it is; the route stays `/articles`
-    // because the published URLs are already out in the world.
+    path: "blog",
+    link: routes.blog.link,
     text: "Blog",
-    subHeaderComponent: ArticlesSubHeader,
+    subHeaderComponent: BlogSubHeader,
   },
   // {
   //   path: "hobbies",

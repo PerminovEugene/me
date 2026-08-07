@@ -39,11 +39,11 @@ export const excludedPaths = [
   // Ollama context windows to Solidity's `unchecked` keyword; its data file is
   // a copy of the Solidity article's, so the page also carries the wrong title
   // and a canonical link pointing at a different article.
-  "/articles/llm-for-files-sorting",
+  "/blog/llm-for-files-sorting",
 
   // Four sentences of generic advice, already commented out of the article
   // index. Too thin to earn a snippet.
-  "/articles/how-to-create-pet-projects",
+  "/blog/how-to-create-pet-projects",
 
   // Post-submit confirmation. No standalone value, and it is reachable only
   // after a form POST.

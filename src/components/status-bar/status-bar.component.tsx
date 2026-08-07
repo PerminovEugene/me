@@ -1,9 +1,9 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { FaThreads } from "react-icons/fa6";
 import { toShellPath } from "@/routing/shell-path";
+import { useNavigationPath } from "@/components/header/navigation-path.context";
 
 /**
  * The persistent bottom bar, borrowed from tmux: where you are on the left,
@@ -17,20 +17,20 @@ const hints: Record<string, string> = {
   "": "five sections · pick one from the tree",
   career: "eleven years, laid out end to end",
   learning: "what I'm working through · filter by tag",
-  articles: "notes from the things I broke first",
+  blog: "notes from the things I broke first",
   contacts: "the form reaches my inbox directly",
 };
 
 const pathHints: Record<string, string> = {
-  "/career/hand-crafted": "download the PDF from the tree",
-  "/career/full-stack-engineer": "download the PDF from the tree",
-  "/career/ai-engineer": "download the PDF from the tree",
+  "/career/cv/hand-crafted": "download the PDF from the tree",
+  "/career/cv/full-stack-engineer": "download the PDF from the tree",
+  "/career/cv/ai-engineer": "download the PDF from the tree",
   "/career/all-stack": "pick a technology to see where I used it",
   "/contacts/thank-you": "message received — I'll reply from Tallinn",
 };
 
 const StatusBar = () => {
-  const pathname = usePathname();
+  const pathname = useNavigationPath();
   const section = pathname.split("/")[1] ?? "";
   const hint = pathHints[pathname] ?? hints[section] ?? "";
 

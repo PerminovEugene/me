@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { articles } from "./articles/articles";
+import { articles } from "./blog/articles";
 import { learningRoutes } from "@/components/learning/learning.lib";
 import { SITE_URL, excludedPaths } from "./crawl-policy";
 
@@ -15,9 +15,9 @@ import { SITE_URL, excludedPaths } from "./crawl-policy";
  *     contains, so errors in it discount the rest of the file.
  *
  *  2. Every URL that returns 200 and is worth reading must be listed. The
- *     previous version reached 3 of the 13 real pages — the three CVs, the
- *     all-stack chart and the pet-projects page were all missing, which is
- *     most of the evidence that this person can do the job.
+ *     previous version reached 3 of the 13 real pages — the three CVs and the
+ *     all-stack chart were all missing, which is most of the evidence that
+ *     this person can do the job.
  *
  * `excludedPaths` is applied as a filter at the end rather than trusted to
  * hand-editing, so a page can never be blocked in robots.txt and advertised
@@ -40,8 +40,7 @@ const updated = {
   cv: "2026-08-04",
   cvFullStack: "2026-08-03",
   allStack: "2026-08-03",
-  projects: "2026-08-03",
-  articlesIndex: "2026-08-04",
+  blogIndex: "2026-08-04",
   learning: "2026-08-04",
   contacts: "2026-08-03",
   cvPdfs: "2026-08-03",
@@ -69,13 +68,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // everything except the front door. The three CVs are one document written
     // for three readers; the complete one is the canonical version and the
     // other two are ranked below it to make that clear.
-    entry("/career/hand-crafted", updated.cv, "monthly", 0.9),
-    entry("/career/ai-engineer", updated.cv, "monthly", 0.8),
-    entry("/career/full-stack-engineer", updated.cvFullStack, "monthly", 0.8),
+    entry("/career/cv/hand-crafted", updated.cv, "monthly", 0.9),
+    entry("/career/cv/ai-engineer", updated.cv, "monthly", 0.8),
+    entry(
+      "/career/cv/full-stack-engineer",
+      updated.cvFullStack,
+      "monthly",
+      0.8,
+    ),
     entry("/career/all-stack", updated.allStack, "monthly", 0.8),
-    entry("/career/projects", updated.projects, "monthly", 0.6),
 
-    entry("/articles", updated.articlesIndex, "weekly", 0.8),
+    entry("/blog", updated.blogIndex, "weekly", 0.8),
 
     entry("/learning", updated.learning, "weekly", 0.7),
     // One entry per medium, from the config that generates the pages, so a new
