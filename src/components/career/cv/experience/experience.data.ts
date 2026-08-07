@@ -56,7 +56,6 @@ const appliedAi = [
   { technology: Technologies.StructuredOutputs },
   { technology: Technologies.MCP },
   { technology: Technologies.LocalLLMInference },
-  { technology: Technologies.AiAssistedDev },
 ];
 
 /** Retrieval every one of those builds needed to get an answer out at all. */
@@ -100,7 +99,7 @@ const allExperience: AllExperience = [
   {
     title: "Principal Software Engineer",
     company: "Clairbytes OÜ",
-    location: "Remote",
+    location: "Tallinn, Estonia | Remote",
     // Deliberately unlinked: the company has no site of its own, and pointing
     // the employer at Offer Inspector made the product's URL do duty as the
     // company's. The products carry their own links in `projects` below.
@@ -117,18 +116,14 @@ const allExperience: AllExperience = [
         note: "SaaS, in production",
         bullets: [
           "Built a full-stack SaaS for comparing job offers by net income, taxes, PTO, and benefits across different employment and contracting models.",
-          "Designed an AI agent–driven compensation analysis engine combining RAG with an AST-based calculation system for tax-aware net-to-gross, employer cost, paid leave, and effective salary calculations.",
+          "Designed an AST-based tax engine for salary calculations across Estonia and Poland, supporting multiple legal forms, net-to-gross calculations, employer costs, paid leave and effective salary comparisons.",
           "Set up GitOps-based deployment on a self-hosted k3s cluster with Argo CD, blue-green releases, automated database migrations and encrypted secrets.",
           "Added application and infrastructure observability using OpenTelemetry, Prometheus, Grafana, Loki and Tempo, including database metrics, tracing, dashboards and Slack alerts.",
           "Integrated Creem subscriptions with server-side entitlements, usage quotas, idempotent webhook processing, feature flags and daily exchange-rate synchronization.",
-          // Below the print cut-off, kept because they are true and because the
-          // stack pages read this file: the RAG pipeline inside the SaaS, and
-          // the two bullets the first one above now summarises.
-          "Built a Python RAG pipeline using RabbitMQ/Dramatiq actors, PostgreSQL and Qdrant to process documents, persist chunks and metadata, generate embeddings, and upsert vectors for search.",
           "Designed a scalable PostgreSQL data model and optimized critical queries for performance and maintainability.",
           "Built the frontend state architecture with Zustand, focusing on predictable state management and scalable UI flows.",
         ],
-        // Three of eight print. Sheet one of this CV is over budget on its own
+        // Three of seven print. Sheet one of this CV is over budget on its own
         // (see the note on the Embeddorium block below), so this block is held
         // to three bullets of the 57.75px each costs in a 467px column.
         cvBulletLimit: 3,
@@ -210,7 +205,7 @@ const allExperience: AllExperience = [
   },
   {
     title: "Senior Software Engineer",
-    company: "Katana cloud inventory",
+    company: "Katana Cloud Inventory",
     location: "Tallinn, Estonia | Remote",
     link: "https://katanamrp.com/",
     startDate: "August 2021",
@@ -218,7 +213,7 @@ const allExperience: AllExperience = [
     responsibilities: [
       "Built and optimized microservices in a distributed system (~100 services) using Kafka and PostgreSQL.",
       "Delivered cross-team features including API gateway, webhooks, sales orders, and inventory planner.",
-      "Improved manufacturing planning logic, significantly reducing calculation time and errors.",
+      "Re-architected manufacturing planning logic to reduce calculation time and eliminate recurring calculation errors.",
       "Led technical investigations, estimation, and epic planning.",
       "Improved CI/CD pipelines for faster, more reliable delivery.",
     ],
@@ -276,7 +271,6 @@ const allExperience: AllExperience = [
       { technology: Technologies.GithubActions },
       { technology: Technologies.ShopifyAPI },
       { technology: Technologies.Heroku },
-      { technology: Technologies.AiAssistedDev },
       ...principles,
     ],
     type: ExperienceType.Commercial,
@@ -285,7 +279,7 @@ const allExperience: AllExperience = [
   {
     title: "Senior Software Engineer",
     company: "Huawei R&D Lab",
-    location: "Saint-Petersburg, Russia | Remote",
+    location: "Saint Petersburg, Russia | Remote",
     startDate: "August 2020",
     endDate: "June 2021",
     responsibilities: [
@@ -328,7 +322,7 @@ const allExperience: AllExperience = [
     status: ProductStatus.InProduction,
   },
   {
-    title: "Full-stack Developer",
+    title: "Full-Stack Developer",
     company: "Diversido",
     location: "Remote",
     link: "https://www.diversido.io/",
@@ -336,7 +330,7 @@ const allExperience: AllExperience = [
     endDate: "August 2020",
     responsibilities: [
       "Built production front-end features using React, Redux, and TypeScript.",
-      "Developed back-end services with Node.js, NestJS/Express, and PostgreSQL, Ruby on Rails and Go.",
+      "Developed back-end services using Node.js, NestJS, Express, PostgreSQL, Ruby on Rails, and Go.",
       "Worked directly with clients and product teams on requirements, technical design, and delivery.",
       "Built CI/CD pipelines and containerized deployments using Docker and AWS.",
       // "Contributed to architecture design and technical planning across multiple projects.",
@@ -403,9 +397,9 @@ const allExperience: AllExperience = [
   },
   {
     link: "https://sellbery.com/",
-    title: "Full-stack Developer",
+    title: "Full-Stack Developer",
     company: "Ecombix",
-    location: "Saint-Petersburg, Russia",
+    location: "Saint Petersburg, Russia",
     startDate: "July 2017",
     endDate: "April 2018",
     responsibilities: [
@@ -457,7 +451,7 @@ const allExperience: AllExperience = [
   {
     type: ExperienceType.Commercial,
     title: "Early Career (Junior Roles)",
-    company: ["BurningButtons", "7Bits & Avelix"],
+    company: ["Burning Buttons", "7Bits & Avelix"],
     location: "Omsk, Russia",
     link: ["https://burningbuttons.com/", "https://7bits.it/"],
     startDate: "September 2014",
@@ -470,8 +464,8 @@ const allExperience: AllExperience = [
     months: calculateMonths("September 2014", "March 2017"),
     items: [
       {
-        title: "Junior Back-end Developer",
-        company: "BurningButtons",
+        title: "Junior Backend Developer",
+        company: "Burning Buttons",
         location: "Omsk, Russia",
         link: "https://burningbuttons.com/",
         startDate: "September 2016",
@@ -505,7 +499,7 @@ const allExperience: AllExperience = [
         status: ProductStatus.InProduction,
       },
       {
-        title: "Junior Front-End Developer",
+        title: "Junior Frontend Developer",
         link: "https://7bits.it/",
         company: "7Bits and Avelix",
         location: "Omsk, Russia",
@@ -611,7 +605,7 @@ const allExperience: AllExperience = [
   },
   {
     company:
-      "Chess platform focusing on custom rules and unique game modes. Using Websockets, NestJS, MongoDB and Docker.",
+      "Chess platform focusing on custom rules and unique game modes. Using WebSockets, NestJS, MongoDB and Docker.",
     link: "https://github.com/Real-One-Chess-King/monorepo",
     status: ProductStatus.InProgress,
     title: "Real One Chess King",

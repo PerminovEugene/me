@@ -18,16 +18,17 @@ import Sheet from "../cv-sheet.component";
  *  - DOM order is reading order: name, title, contacts, summary, core
  *    technologies, experience (newest first, unbroken across both sheets),
  *    education, languages. Nothing is repositioned by CSS.
- *  - No CSS columns, no `order`, no grid areas, no transforms, and no absolute
- *    positioning of anything that carries text.
+ *  - No CSS columns, `order`, grid areas, transforms or positioned experience
+ *    blocks. Paint order therefore remains the same as DOM order.
  *  - Bullets are real `<ul>`/`<li>` markers, not text glyphs in the content.
  *  - Tracking stays at or under 0.08em. Wide tracking extracts as spaced-out
  *    single characters ("E X P E R I E N C E"), which parsers do not match.
  *  - Contacts and dates are selectable text; icons are decoration only.
  *
- * The timeline spine is the one decorative device, and it is built from
- * aria-hidden absolutely-positioned boxes with no text content, so it draws a
- * career as a sequence on screen and contributes nothing to extraction.
+ * Experience uses a normal-flow left rule instead of positioned timeline
+ * decoration. Positioned ancestors can be painted after later siblings by
+ * Chromium, which moves Education and Languages ahead of Experience in raw
+ * PDF extraction even when the DOM order is correct.
  *
  * Colour note: `tailwind.config.ts` replaces the whole `teal` scale with a
  * single CSS variable for the site's dark TUI theme, so `text-teal-600` and
@@ -79,7 +80,7 @@ const SectionLabel = ({ children }: { children: React.ReactNode }) => (
 const Period = ({ period }: { period: CvPeriod }) => (
   <>
     <time dateTime={period.startISO}>{period.start}</time>
-    {" - "}
+    {" – "}
     {period.endISO ? (
       <time dateTime={period.endISO}>{period.end}</time>
     ) : (
@@ -121,7 +122,7 @@ const RoleProject = ({ project }: { project: CvRoleProject }) => (
       )}
       {/* Literal separator, for the same reason as the company line below. */}
       <span className="font-mono font-medium text-slate-500">
-        {" - "}
+        {" – "}
         {project.note}
       </span>
     </h4>
@@ -132,31 +133,13 @@ const RoleProject = ({ project }: { project: CvRoleProject }) => (
 const Role = ({
   item,
   last,
-  continuesOnNextSheet = false,
 }: {
   item: CvExperience;
   last: boolean;
-  /** Keeps the timeline visible when a page break separates consecutive roles. */
-  continuesOnNextSheet?: boolean;
 }) => (
-  <article className={`cv-entry relative pl-7 ${last ? "" : "pb-[22px]"}`}>
-    {/* Decoration only: the spine and its node carry no text, are hidden from
-        assistive tech, and never appear in extracted PDF text. The node is
-        filled solid on the current role and hollow on everything before it. */}
-    {(!last || continuesOnNextSheet) && (
-      <span
-        aria-hidden
-        className="absolute bottom-0 left-[5px] top-[7px] w-[2px] bg-slate-300"
-      />
-    )}
-    <span
-      aria-hidden
-      className={[
-        "absolute left-0 top-[5px] h-[12px] w-[12px] rounded-full border-2 border-[#0f766e]",
-        item.current ? "bg-[#0f766e]" : "bg-white",
-      ].join(" ")}
-    />
-
+  <article
+    className={`cv-entry border-l-2 border-slate-300 pl-5 ${last ? "" : "pb-[22px]"}`}
+  >
     <div className="flex flex-wrap items-baseline justify-between gap-x-3">
       <h3 className="text-[15px] font-bold leading-snug text-slate-900">
         {item.role}
@@ -289,9 +272,6 @@ const CvV2 = () => {
               key={item.company}
               item={item}
               last={i === rolesOnSheetOne.length - 1}
-              continuesOnNextSheet={
-                i === rolesOnSheetOne.length - 1 && rolesOnSheetTwo.length > 0
-              }
             />
           ))}
         </section>
@@ -312,16 +292,9 @@ const CvV2 = () => {
         {/* ---------- 5. Education ---------- */}
         <section className="cv-entry mt-5">
           <SectionLabel>Education</SectionLabel>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-            <h3 className="text-[13.5px] font-bold leading-snug text-slate-900">
-              {education.degree}
-            </h3>
-            <span className="shrink-0 whitespace-nowrap font-mono text-[11.5px] text-slate-600">
-              <time dateTime={education.start}>{education.start}</time>
-              {" - "}
-              <time dateTime={education.end}>{education.end}</time>
-            </span>
-          </div>
+          <h3 className="text-[13.5px] font-bold leading-snug text-slate-900">
+            {education.degree}
+          </h3>
           <p className="mt-[1px] font-mono text-[11.5px] leading-snug text-slate-600">
             <a
               href={education.link}
@@ -331,6 +304,12 @@ const CvV2 = () => {
             >
               {education.place}
             </a>
+            <span aria-hidden className="text-slate-400">
+              {" | "}
+            </span>
+            <time dateTime={education.start}>{education.start}</time>
+            {" – "}
+            <time dateTime={education.end}>{education.end}</time>
           </p>
         </section>
 

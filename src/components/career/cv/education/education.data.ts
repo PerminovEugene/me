@@ -12,7 +12,7 @@ export const allEducation: AllEducation = [
   {
     place: "Dostoevsky Omsk State University",
     link: "http://www.univer.omsk.su/departs/math/index.htm",
-    degree: "Bachelor",
+    degree: "Bachelor’s Degree in Applied Mathematics and IT",
     startDate: "2011",
     endDate: "2015",
     description: "Applied Mathematics and IT",

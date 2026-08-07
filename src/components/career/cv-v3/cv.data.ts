@@ -1,4 +1,4 @@
-// CV v3 — Applied AI / Retrieval Engineer (EU remote + UK/US contract).
+// CV v3 — Applied AI / Retrieval Engineer.
 //
 // This file is written for two readers at once: a recruiter skimming the PDF,
 // and the ATS that parses it before the recruiter ever sees it. That second
@@ -6,7 +6,7 @@
 // decorated fragments — whatever survives PDF text extraction is the CV.
 //
 // Positioning: one identity, not five. An experienced backend engineer who
-// now specialises in production retrieval and LLM systems. Nothing here
+// now specializes in retrieval and LLM systems. Nothing here
 // claims model training, fine-tuning or classical ML, because there is no
 // professional experience behind such a claim.
 //
@@ -115,13 +115,13 @@ export const cvData = {
   ] as CvContact[],
 
   summary:
-    "Software engineer with 11 years in production systems, now specialising in retrieval and LLM applications. Eight of those years were spent on Node.js and TypeScript distributed backends, including a roughly 100-service Kafka platform on PostgreSQL. I build ingestion and chunking pipelines, embeddings, hybrid dense and BM25 search, reranking, and the evaluation harnesses that measure them, and I own the Kubernetes, GitOps and observability the services run on.",
+    "Software engineer with 11 years in production systems, specializing in retrieval and LLM applications. Eight of those years were spent on Node.js and TypeScript distributed backends, including a roughly 100-service Kafka platform on PostgreSQL. I build ingestion and chunking pipelines, embeddings, hybrid dense and BM25 search, reranking, and the evaluation harnesses that measure them, and I own the Kubernetes, GitOps and observability the services run on.",
 
   skills: [
     {
       group: "AI & Retrieval",
       items:
-        "RAG pipeline design, chunking strategies, embeddings, dense retrieval, BM25, hybrid search, RRF, DBSF, weighted fusion, reranking, Recall@K, MRR, nDCG, Qdrant, Ollama, OpenAI API, LangChain, LangGraph, MCP",
+        "RAG, ingestion pipelines, chunking strategies, embeddings, dense retrieval, BM25, hybrid retrieval, RRF, DBSF, weighted score fusion, cross-encoder reranking, retrieval evaluation, Recall@K, MRR, nDCG, Qdrant, Ollama, OpenAI API, LangChain, LangGraph, MCP",
     },
     {
       group: "Backend",
@@ -152,21 +152,19 @@ export const cvData = {
   sideProject: {
     name: "messy-folder-reorganizer-ai",
     link: "https://github.com/PerminovEugene/messy-folder-reorganizer-ai",
-    line: "Local-first Rust CLI that sorts folders by embedding file names and content signals with a local LLM and matching them against a target taxonomy. Rust, Ollama, embeddings. 2024–2025.",
+    line: "Local-first Rust CLI that uses a local LLM and embeddings to match file names and content signals against a target folder taxonomy. Rust, Ollama, embeddings. 2024–2025.",
   },
 
   experience: [
     {
-      role: "Founder & Principal Software Engineer",
+      role: "Principal Software Engineer",
       company: "Clairbytes OÜ",
       // Deliberately unlinked: the company has no site of its own, and pointing
       // the employer at Offer Inspector made the product's URL do duty as the
       // company's. The products carry their own links in `projects` below.
       location: "Tallinn, Estonia",
       period: "Feb 2025 – Present",
-      bullets: [
-        "Founded and operate an Estonian software company, shipping both products below as the sole engineer.",
-      ],
+      bullets: [],
       // Two products under one company, each with its own block. This is where
       // both of them live now: an applied-AI reader wants Embeddorium in full,
       // and it reads better as one of the two things this company shipped than
@@ -206,7 +204,7 @@ export const cvData = {
             "Implemented dense, BM25 and hybrid retrieval with RRF, DBSF, weighted score fusion and optional cross-encoder reranking.",
             "Built a chunker-independent evaluation system using document character spans, with Recall@K, MRR, nDCG, Hit Rate and Passage Coverage metrics.",
             "Added auto-discovered plugins for parsers, chunkers, fetchers, filters and model providers.",
-            "Built an MCP server exposing dataset ingestion, indexing, search and evaluation workflows to AI agents.",
+            "Built an MCP server exposing provider, dataset preparation, indexing and staged search workflows to AI agents.",
           ],
         },
       ],
@@ -215,7 +213,7 @@ export const cvData = {
       role: "Senior Software Engineer",
       company: "Katana Cloud Inventory",
       link: "https://katanamrp.com/",
-      location: "Tallinn, Estonia",
+      location: "Tallinn, Estonia | Remote",
       period: "Aug 2021 – Sep 2024",
       bullets: [
         "Built and scaled Node.js and TypeScript services inside a roughly 100-service, Kafka-driven event platform on PostgreSQL, serving manufacturing customers worldwide.",
@@ -230,7 +228,7 @@ export const cvData = {
       role: "Senior Software Engineer",
       company: "Huawei R&D Lab",
       link: "https://career.huawei.ru/rri/en/",
-      location: "Saint Petersburg, Russia",
+      location: "Saint Petersburg, Russia | Remote",
       period: "Aug 2020 – Jun 2021",
       bullets: [
         "Built a VS Code-based IDE for C/C++ developers using the VS Code API, Node.js, TypeScript and Svelte.",
@@ -238,7 +236,7 @@ export const cvData = {
       ],
     },
     {
-      role: "Full-stack Developer",
+      role: "Full-Stack Developer",
       company: "Diversido",
       link: "https://www.diversido.io/",
       location: "Remote",
@@ -250,7 +248,7 @@ export const cvData = {
       ],
     },
     {
-      role: "Full-stack Developer",
+      role: "Full-Stack Developer",
       company: "Ecombix",
       link: "https://sellbery.com/",
       location: "Saint Petersburg, Russia",
@@ -262,7 +260,7 @@ export const cvData = {
     },
     {
       role: "Software Engineer",
-      company: "7Bits, Avelix, BurningButtons",
+      company: "7Bits, Avelix, Burning Buttons",
       location: "Omsk, Russia",
       period: "Sep 2014 – Mar 2017",
       bullets: [
@@ -275,7 +273,7 @@ export const cvData = {
   education: {
     place: "Dostoevsky Omsk State University",
     link: "http://www.univer.omsk.su/departs/math/index.htm",
-    degree: "BSc, Applied Mathematics & Information Technologies",
+    degree: "Bachelor’s Degree in Applied Mathematics and IT",
     period: "2011–2015",
   },
 

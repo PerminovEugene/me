@@ -42,7 +42,7 @@ export enum Technologies {
   LoopBack4 = "LoopBack 4",
   RubyOnRails = "Ruby on Rails",
   Gin = "Gin",
-  SocketIO = "Socket.io",
+  SocketIO = "Socket.IO",
   DesignPatterns = "Design Patterns",
 
   // Architecture — the shape of a system, not the thing it is built with.
@@ -57,7 +57,7 @@ export enum Technologies {
   // ORM
   Mongoose = "Mongoose",
   Prizma = "Prizma",
-  Typeorm = "Typeorm",
+  Typeorm = "TypeORM",
   Sequelize = "Sequelize",
   SQLAlchemy = "SQLAlchemy",
 
@@ -112,7 +112,7 @@ export enum Technologies {
   Hardhat = "Hardhat",
 
   // 3rd-Party Integrations
-  StripeAPI = "Stripe Api",
+  StripeAPI = "Stripe API",
   PaddleAPI = "Paddle API",
   EtsyAPI = "Etsy API",
   ShopifyAPI = "Shopify API",
@@ -136,7 +136,7 @@ export enum Technologies {
   YAGNI = "YAGNI",
 
   // Protocols
-  Websockets = "Websockets",
+  Websockets = "WebSockets",
   FHIR = "FHIR",
   GRPC = "gRPC",
   REST = "REST",
@@ -153,7 +153,6 @@ export enum Technologies {
   StructuredOutputs = "Structured Outputs",
   MCP = "Model Context Protocol (MCP)",
   LocalLLMInference = "Local LLM Inference",
-  AiAssistedDev = "AI-Augmented Software Development",
 
   // Retrieval Engineering
   InformationRetrieval = "Information Retrieval",
@@ -350,7 +349,6 @@ export const technologyToType: { [key in Technologies]: TechType } = {
   [Technologies.StructuredOutputs]: TechType.AppliedAI,
   [Technologies.MCP]: TechType.AppliedAI,
   [Technologies.LocalLLMInference]: TechType.AppliedAI,
-  [Technologies.AiAssistedDev]: TechType.AppliedAI,
 
   // Retrieval Engineering
   [Technologies.InformationRetrieval]: TechType.RetrievalEngineering,

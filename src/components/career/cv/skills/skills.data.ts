@@ -71,7 +71,6 @@ export const skills: Skills = [
         Technologies.PostgreSQL,
         Technologies.MongoDB,
         Technologies.Redis,
-        Technologies.Kafka,
         Technologies.Qdrant,
         // Technologies.RabbitMQ,
         // Technologies.Elasticsearch,
@@ -95,8 +94,7 @@ export const skills: Skills = [
         Technologies.MCP,
         Technologies.RAG,
         Technologies.LLM,
-        Technologies.AiAssistedDev,
-        // Technologies.AiAssistedDev,
+        Technologies.RetrievalEvaluation,
       ],
       title: "AI",
     },
@@ -168,10 +166,8 @@ export const skills: Skills = [
     // groups by `title`.
     {
       technologies: [
-        Technologies.Kafka,
         Technologies.Docker,
         Technologies.AWS,
-        Technologies.Debezium,
         Technologies.Kubernetes,
         Technologies.GithubActions,
         Technologies.ArgoCd,
@@ -185,6 +181,14 @@ export const skills: Skills = [
         Technologies.Grafana,
       ],
       title: "DevOps",
+    },
+    {
+      technologies: [
+        Technologies.Kafka,
+        Technologies.RabbitMQ,
+        Technologies.Debezium,
+      ],
+      title: "Messaging & Streaming",
     },
     {
       technologies: [

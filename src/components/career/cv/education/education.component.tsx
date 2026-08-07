@@ -9,13 +9,9 @@ const EducationEpisode = ({ education }: { education: Education }) => {
           {education.place}
         </a>
       </h4>
-      <h4 className="text-md font-semibold">Degree: {education.degree}</h4>
+      <h4 className="text-md font-semibold">{education.degree}</h4>
       <div className="text-sm">
-        {education.startDate} - {education.endDate}
-      </div>
-      <div className="flex">
-        <h5 className="font-semibold text-sm">Field of Study:</h5>
-        <p className="text-sm ml-2">{education.description}</p>
+        {education.startDate} – {education.endDate}
       </div>
     </div>
   );

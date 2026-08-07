@@ -57,7 +57,7 @@ const CVPage = () => {
         <Columns
           main={
             <>
-              <Content title="Experience">
+              <Content title="Experience (continued)">
                 <Experience page={1} />
               </Content>
               <Content title="Education">
@@ -67,7 +67,7 @@ const CVPage = () => {
           }
           side={
             <>
-              <Content title="Skills">
+              <Content title="Skills (continued)">
                 <Skills page={1} />
               </Content>
               <Content title="Languages">

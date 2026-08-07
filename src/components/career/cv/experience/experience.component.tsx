@@ -125,10 +125,10 @@ const ExperienceEpisode = ({ experience }: { experience: Experience }) => {
         <h4 className="font-semibold">{experience.title}</h4>,
         <span className="ml-1">
           {!isSameYear(experience)
-            ? `${onlyYear(experience.startDate)} - ${
+            ? `${onlyYear(experience.startDate)} – ${
                 experience.endDate ? onlyYear(experience.endDate) : "Present"
               }`
-            : `${experience.startDate} - ${experience.endDate ? experience.endDate : "Present"}
+            : `${experience.startDate} – ${experience.endDate ? experience.endDate : "Present"}
 `}
         </span>
       </div>

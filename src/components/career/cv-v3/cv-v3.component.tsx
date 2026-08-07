@@ -82,7 +82,7 @@ const RoleProject = ({ project }: { project: CvRoleProject }) => (
         project.name
       )}
       <span className="font-mono font-normal text-slate-600">
-        {" - "}
+        {" – "}
         {project.note}
       </span>
     </h4>
